@@ -502,7 +502,7 @@ const cmdBox=()=>`<details class="tool"${impErr||MAC?' open':''}><summary>${u('m
 // ---- device, routing and storage ----
 const IPH=/iPhone/.test(navigator.userAgent||'');
 const here=()=>D=='ip'?IPH:MAC;
-const COFFEE=''; // Buy Me a Coffee link; the button stays hidden while this is empty
+const COFFEE='https://buymeacoffee.com/nazmul_hoque'; // empty hides the button
 const HASH={mac:'#mac',ip:'#iphone'};
 const keyOf=d=>d=='ip'?'mbi-ip-v1':'mbi-v1';
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
