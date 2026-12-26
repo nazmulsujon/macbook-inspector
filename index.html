@@ -2,9 +2,11 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MacBook inspector</title>
-<meta name="claude:search" content="A step-by-step checklist that helps a buyer inspect a used MacBook Air or MacBook Pro before paying, in Bangla with an English toggle. Each check explains where to click in macOS, has built-in screen colour, keyboard, trackpad and speaker tests, and takes a pass, minor issue, fail or skip answer. It ends with a condition score, a buy, negotiate or walk away verdict and a copyable list of issues. Also called a used laptop buying checklist or second-hand Mac inspection guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>iPhone and MacBook inspector</title>
+<meta name="description" content="A free step-by-step checklist for checking a used iPhone or MacBook before you pay. পুরনো iPhone বা MacBook কেনার আগে ধাপে ধাপে চেক করুন।">
+<meta name="claude:search" content="A step-by-step checklist that helps a buyer inspect a used iPhone, MacBook Air or MacBook Pro before paying, in Bangla with an English toggle. Each check explains where to click in macOS, has built-in screen colour, keyboard, trackpad and speaker tests, and takes a pass, minor issue, fail or skip answer. It ends with a condition score, a buy, negotiate or walk away verdict and a copyable list of issues. Also called a used laptop buying checklist or second-hand Mac inspection guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +26,7 @@ header{background:#000;color:#fff;padding:14px max(4vw,16px) 0}
 .top{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
 .top h1{font-size:clamp(24px,4.5vw,36px);flex:1 1 220px}
 .top p{margin:2px 0 0;color:#bdbdbd;font-size:14px}
-#lang{background:transparent;border:1.5px solid #fff;border-radius:999px;padding:8px 16px;min-height:44px;color:#fff;font-weight:600}
+#lang,#dev{background:transparent;border:1.5px solid #fff;border-radius:999px;padding:8px 16px;min-height:44px;color:#fff;font-weight:600}
 .prog{max-width:1240px;margin:12px auto 0;height:6px;background:#2a2a2a;border-radius:3px 3px 0 0;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
 main{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
@@ -99,6 +101,11 @@ input[type=number]{font:600 22px Inter,sans-serif;width:9em;max-width:100%;paddi
 .q{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.q p{margin:0 0 8px;font-weight:600}
 #camv{display:none;width:100%;max-width:420px;border-radius:12px;background:#000;transform:scaleX(-1);margin-bottom:10px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pk{display:flex;align-items:center;gap:16px;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:18px 16px;margin:0 0 12px}.pk:hover{border-color:var(--ink)}.pk svg{width:80px;height:64px;flex:none;background:var(--field);color:var(--fieldink);border-radius:12px;padding:6px}.pk b{font:700 24px/1.2 "Space Grotesk",sans-serif}.pk em{display:block;font-style:normal;color:var(--soft);font-size:15px}.pk em.go{color:var(--pass);font-weight:600}
+body.pick .side,body.pick #dev,body.pick .prog i{display:none}body.pick main{grid-template-columns:minmax(0,680px);justify-content:center}
+#tg{position:fixed;inset:0;z-index:9999;display:grid;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}#tg i{border:1px solid #333}#tg i.on{background:#b8f5d0;border-color:#8fd9ae}#tg p{position:absolute;left:16px;right:16px;top:38%;margin:0;text-align:center;color:#fff;font-weight:600;font-size:20px;pointer-events:none}#tg button{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#000;border-color:#000}
+.qr{display:block;width:100%;max-width:260px;border-radius:12px;margin:12px 0}#sbox{width:140px;height:140px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;margin:12px 0}#sdot{width:24px;height:24px;border-radius:50%;background:var(--pass)}#recau{display:none;width:100%;margin-top:10px}a.btn{display:inline-block;text-decoration:none}
+.im{width:100%;max-width:340px;font:600 18px Inter,sans-serif;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink);min-height:48px;margin-bottom:12px}
 .mac{margin:16px 0 4px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
 .mac h4{margin:0 0 6px}.mac p{margin:4px 0}
 .mac dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}.mac dt{color:var(--soft)}.mac dd{margin:0;font-weight:600;overflow-wrap:anywhere}
@@ -122,6 +129,11 @@ body.home .hint,body.home .list{display:none}
 .tips{background:light-dark(#f5f5f5,#111);border-radius:14px;padding:4px 16px 8px}
 .tips ul{padding-inline-start:1.2em;margin:8px 0}
 #copyout{width:100%;min-height:120px;margin-top:8px;display:none;font:14px/1.4 inherit;font-family:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px}
+button,a,summary{touch-action:manipulation}
+/* Phones: the step comes first, the drawing only on the start screen, and Back/Next stay in reach. */
+@media(max-width:899px){.side{display:contents}.card{order:1}.list{order:2;margin-top:0}.hint{order:3;margin:0 2px}main{padding-top:12px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+body:not(.home) .art{display:none}.art svg{max-height:20vh}.top h1{font-size:22px;flex-basis:auto}.top p{font-size:13px}#lang,#dev{padding:8px 12px}
+body:not(.home) .nav{position:sticky;bottom:0;z-index:2;background:var(--card);margin-bottom:-8px;padding:10px 0 max(10px,env(safe-area-inset-bottom))}.nav .btn{flex:1 1 120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -132,6 +144,7 @@ body.home .hint,body.home .list{display:none}
       <h1 id="ttl">ম্যাকবুক ইন্সপেক্টর</h1>
       <p id="sub">পুরনো MacBook কেনার আগে ধাপে ধাপে চেক করুন</p>
     </div>
+    <button id="dev" type="button"></button>
     <button id="lang" type="button">English</button>
   </div>
   <div class="prog"><i id="bar"></i></div>
@@ -139,7 +152,7 @@ body.home .hint,body.home .list{display:none}
 <main>
   <div class="side">
     <div class="art">
-      <svg class="lap" viewBox="0 0 400 250" role="img" aria-label="MacBook">
+      <svg class="lap" id="svgm" viewBox="0 0 400 250" role="img" aria-label="MacBook">
         <rect class="b" x="58" y="8" width="284" height="180" rx="14"/>
         <rect class="z" id="z-screen" x="70" y="20" width="260" height="156" rx="4"/>
         <g id="win" opacity="0"><rect x="120" y="52" width="160" height="96" rx="8" fill="var(--mint)" stroke="#0b0b0b" stroke-width="2"/><circle cx="134" cy="64" r="4" fill="#e5484d"/><circle cx="146" cy="64" r="4" fill="#f2a516"/><circle cx="158" cy="64" r="4" fill="#17803d"/><rect x="134" y="80" width="40" height="56" rx="3" fill="#0b0b0b" opacity=".2"/><rect x="184" y="82" width="80" height="8" rx="3" fill="#0b0b0b" opacity=".5"/><rect x="184" y="98" width="64" height="8" rx="3" fill="#0b0b0b" opacity=".3"/><rect x="184" y="114" width="72" height="8" rx="3" fill="#0b0b0b" opacity=".3"/></g>
@@ -150,6 +163,10 @@ body.home .hint,body.home .list{display:none}
         <rect class="z" id="z-portl" x="20" y="226" width="22" height="7" rx="3"/>
         <rect class="z" id="z-portr" x="358" y="226" width="22" height="7" rx="3"/>
         <circle class="z" id="z-cam" cx="200" cy="14" r="3"/>
+      </svg>
+      <svg class="lap" id="svgi" viewBox="0 0 400 250" role="img" aria-label="iPhone" style="display:none">
+        <rect class="b" x="98" y="8" width="112" height="234" rx="22"/><rect class="z" id="zi-screen" x="106" y="16" width="96" height="218" rx="15"/><rect class="z" id="zi-top" x="136" y="22" width="36" height="11" rx="5.5"/><rect class="z" id="zi-port" x="138" y="238" width="32" height="8" rx="4"/><rect class="z" id="zi-side" x="208" y="78" width="7" height="42" rx="3"/>
+        <rect class="b" id="zi-back" x="232" y="8" width="112" height="234" rx="22"/><rect class="z" id="zi-cam" x="242" y="18" width="46" height="46" rx="13"/><circle class="b" cx="256" cy="32" r="7"/><circle class="b" cx="274" cy="50" r="7"/>
       </svg>
       <p class="cap" id="cap"></p>
     </div>
@@ -231,7 +248,36 @@ mChg:['The charger wasn\'t connected','Charger connected, not charging at the ti
 mLoad:'Speed after 2 minutes of load, compared with the start',mPan:'System crashes in the last 90 days',mPan2:'System crashes were found. Ask why.',mSmart:'The storage reports that it is failing (SMART: Failing).'}
 };
 const G={papers:['কাগজ ও বিক্রেতা','Papers and seller'],lock:['পরিচয় আর লক','Identity and locks'],bat:['ব্যাটারি','Battery'],io:['স্ক্রিন, কীবোর্ড, সাউন্ড','Screen, keys and sound'],body:['বডি আর ভেতরের অবস্থা','Body and inside'],end:['শেষ ধাপ','Final step']};
-const C=[
+// iPhone wording that replaces the Mac wording
+const UI={
+bn:{ttl:'আইফোন ইন্সপেক্টর',sub:'পুরনো iPhone কেনার আগে ধাপে ধাপে চেক করুন',other:'MacBook',hint:'উত্তর এই ব্রাউজারেই থাকে, কোথাও পাঠানো হয় না।',crit:'ডিল-ব্রেকার: এখানে সমস্যা পেলে ফোনটা কিনবেন না।',
+notMac:'এই টেস্ট যে iPhone কিনবেন সেটায় চালান। এই ডিভাইসে চালালে ফলাফলে ধরা হবে না।',ovp:'ট্যাপ করুন: পরের রঙ',capS:'কোনো সতর্কবার্তা আছে?',svcN:'Normal',svcS:'Service বা সতর্কবার্তা',
+hNewT:'২৩টা ধাপে ফোনের লক, IMEI, ব্যাটারি, স্ক্রিন, ক্যামেরা আর বডি দেখে নিন। শেষে একটা ফলাফল আর দর কষাকষির তালিকা পাবেন।',hL:['যে iPhone কিনবেন, সেটার Safari-তেই এই পেজ খুলুন। টাচ, স্ক্রিন, ক্যামেরা আর সাউন্ড টেস্ট সেখানেই চলবে।','নিজের একটা চালু SIM আর চার্জার সাথে রাখুন।','লাল (!) ধাপগুলো বাদ দেবেন না। এগুলো শেষ না হলে অ্যাপ "কেনা যায়" বলবে না।'],hOldT:'এই ব্রাউজারে একটা অসমাপ্ত বা পুরনো ইন্সপেকশন আছে। অন্য ফোন দেখলে নতুন করে শুরু করুন।'},
+en:{ttl:'iPhone inspector',sub:'Check a used iPhone step by step before you pay',other:'MacBook',hint:'Your answers stay in this browser and are never sent anywhere.',crit:'Deal-breaker: a problem here means don\'t buy this phone.',
+notMac:'Run this test on the iPhone you\'re buying. Running it on this device won\'t count towards the result.',ovp:'Tap: next colour',capS:'Is there a warning?',svcN:'Normal',svcS:'Service or a warning',
+hNewT:'Check an iPhone\'s locks, IMEI, battery, screen, cameras and body in 23 steps. You get a result and a negotiation list at the end.',hL:['Open this page in Safari on the iPhone you\'re buying. The touch, screen, camera and sound tests run right there.','Bring a working SIM of your own and a charger.','Don\'t skip the red (!) steps. Until they\'re done, the app won\'t say "Good to buy".'],hOldT:'This browser has a saved inspection. If you\'re looking at a different phone, start a new one.'}};
+Object.assign(U.bn,{other:'iPhone',svcN:'Normal',svcS:'Service Recommended',
+pTtl:'iPhone ও MacBook ইন্সপেক্টর',pSub:'পুরনো ডিভাইস কেনার আগে ধাপে ধাপে চেক করুন',pH:'কোনটা কিনতে যাচ্ছেন?',pT:'বেছে নিন, সেই অনুযায়ী চেক শুরু হবে।',pI:'লক, IMEI, ব্যাটারি, স্ক্রিন, ক্যামেরা',pM:'লক, ব্যাটারি, স্ক্রিন, কীবোর্ড, পোর্ট',pOld:'চলমান',pFoot:'ফ্রি, সাইন ইন লাগে না। উত্তর আপনার ব্রাউজারেই থাকে। এটা Apple-এর তৈরি বা অনুমোদিত না।',
+openH:'যে iPhone কিনবেন সেটায় খুলুন',openT:'ওই iPhone-এর ক্যামেরা দিয়ে এই কোড স্ক্যান করলে পেজটা সেখানে খুলবে।',
+xH:'রিসেটের আগে ফলাফল নিজের ফোনে নিন',xT:'রিসেট করলে এই iPhone থেকে আপনার উত্তরও মুছে যাবে। নিজের ফোনের ক্যামেরা দিয়ে এই কোড স্ক্যান করে শেষ ধাপটা সেখানে সারুন। আপনার লেখা নোট সাথে যাবে না।',xIn:'iPhone-এর ফলাফল পাওয়া গেছে',xInT:'কেনার iPhone থেকে আনা উত্তরগুলো এই ফোনে রাখা হবে, তারপর বাকি ধাপ এখানেই শেষ করতে পারবেন।',xHave:'এই ব্রাউজারে আগের একটা iPhone ইন্সপেকশন আছে, সেটা মুছে যাবে।',xGo:'এই ফোনে চালিয়ে যান',xOpen:'লিংক কপি করুন',xBad:'ফলাফলের কোডটা পড়া গেল না। আবার স্ক্যান করুন।',
+im1:'Settings → General → About-এর IMEI',im2:'*#06# চাপলে যে IMEI আসে, বা বক্সের IMEI',imErr:'IMEI-তে ১৫টা সংখ্যা থাকে। একটা সংখ্যা ভুল আছে, আবার মিলিয়ে লিখুন।',imNo:'দুইটা IMEI মেলেনি। আবার দেখে লিখুন। সত্যিই না মিললে "সমস্যা" দিন। দুই SIM-এর ফোনে IMEI আর IMEI2 আলাদা, একই নামেরটা মেলান।',imOk:'দুইটা IMEI মিলেছে',
+tGo:'টাচ টেস্ট শুরু করুন',tHow:'আঙুল না তুলে পুরো স্ক্রিন ঘষুন, সব ঘর সবুজ হবে',tEnd:'বন্ধ করুন',tDone:'সব ঘরে টাচ কাজ করছে',tMiss:'টা ঘর সাড়া দেয়নি। আবার চালান, একই জায়গায় আটকালে "সমস্যা" দিন।',blkTouch:'টাচ টেস্টে কিছু ঘর বাকি। আবার চালিয়ে সব ঘর সবুজ করুন।',
+rTone:'টোন বাজান',rGo:'৪ সেকেন্ড রেকর্ড করুন',rRun:'রেকর্ড হচ্ছে, কথা বলুন…',rPlay:'এবার শুনুন। শেষ পর্যন্ত শুনলে প্রশ্ন আসবে।',rInfo:'সাইলেন্ট মোড বন্ধ করুন, ভলিউম বাড়ান।',rNo:'এই ব্রাউজারে রেকর্ড করা যায় না। Voice Memos অ্যাপে রেকর্ড করে শুনুন।',qRec:'শব্দ খরখরে, খুব আস্তে বা অস্পষ্ট লেগেছে?',
+cF:'সামনের ক্যামেরা',cB:'পেছনের ক্যামেরা',cLeft:'এবার অন্য ক্যামেরাটাও চালান।',
+sGo2:'সেন্সর টেস্ট শুরু করুন',sTilt:'ফোনটা ডানে-বাঁয়ে আর সামনে-পেছনে কাত করুন…',sDone:'মোশন সেন্সর কাজ করছে',sNone:'সেন্সর থেকে সাড়া আসেনি। অনুমতি দিয়ে আবার চালান।',qSense:'কলের সময় কানের কাছে ধরলে স্ক্রিন জ্বলেই থাকে?',
+cofH:'কাজে লেগেছে?',cofT:'টুলটা ফ্রি। আপনার উপকার হয়ে থাকলে চাইলে এক কাপ কফি খাওয়াতে পারেন।',cofB:'Buy me a coffee'});
+Object.assign(U.en,{other:'iPhone',svcN:'Normal',svcS:'Service Recommended',
+pTtl:'iPhone and MacBook inspector',pSub:'Check a used device step by step before you pay',pH:'What are you buying?',pT:'Pick one and the right checks will start.',pI:'Locks, IMEI, battery, screen, cameras',pM:'Locks, battery, screen, keyboard, ports',pOld:'In progress',pFoot:'Free, no sign-in. Your answers stay in your browser. Not made or endorsed by Apple.',
+openH:'Open it on the iPhone you\'re buying',openT:'Scan this code with that iPhone\'s camera and the page opens there.',
+xH:'Move the result to your own phone before the erase',xT:'Erasing this iPhone also deletes your answers. Scan this code with your own phone\'s camera and finish the last step there. Notes you typed don\'t come along.',xIn:'iPhone result found',xInT:'The answers from the iPhone you\'re buying will be kept on this phone, so you can finish the remaining steps here.',xHave:'This browser already has an iPhone inspection. It will be replaced.',xGo:'Continue on this phone',xOpen:'Copy the link',xBad:'Couldn\'t read that result code. Scan it again.',
+im1:'IMEI in Settings → General → About',im2:'IMEI shown by *#06#, or printed on the box',imErr:'An IMEI has 15 digits. One of them is wrong, so check and type it again.',imNo:'The two IMEIs don\'t match. Check them again; if they really differ, mark it a Problem. Dual SIM phones have IMEI and IMEI2, so compare the same one.',imOk:'Both IMEIs match',
+tGo:'Start the touch test',tHow:'Rub the whole screen without lifting your finger until every square is green',tEnd:'Stop',tDone:'Touch works in every square',tMiss:'squares didn\'t respond. Try again; if the same spot fails, mark it a Problem.',blkTouch:'Some squares are left in the touch test. Run it again until all are green.',
+rTone:'Play a tone',rGo:'Record for 4 seconds',rRun:'Recording, say something…',rPlay:'Now listen. A question appears once it has played to the end.',rInfo:'Turn silent mode off and the volume up.',rNo:'This browser can\'t record. Record and play something in the Voice Memos app instead.',qRec:'Did it sound crackly, very quiet or unclear?',
+cF:'Front camera',cB:'Back camera',cLeft:'Now run the other camera too.',
+sGo2:'Start the sensor test',sTilt:'Tilt the phone left and right, then forward and back…',sDone:'The motion sensors work',sNone:'No signal from the sensors. Allow access and try again.',qSense:'Does the screen stay on when you hold the phone to your ear in a call?',
+cofH:'Did this help?',cofT:'This tool is free. If it was useful, you can buy me a coffee.',cofB:'Buy me a coffee'});
+Object.assign(G,{test:['স্ক্রিন, ক্যামেরা, সাউন্ড','Screen, cameras and sound']});
+const CM=[
 {id:'papers',g:'papers',z:'body',w:1,
 bn:{t:'বক্স, রসিদ আর বিক্রেতা',why:'মালিকানার প্রমাণ থাকলে চুরি করা বা লক করা ম্যাক কেনার ঝুঁকি অনেক কমে যায়।',how:['আসল রসিদ বা ইনভয়েস, বক্স, কিংবা কেনার ইমেইল আছে কিনা জিজ্ঞেস করুন।','বক্সের গায়ের সিরিয়াল নম্বরের ছবি তুলে রাখুন, পরে ম্যাকের সাথে মেলাবেন।','সাথে রাখুন: ফোন (হটস্পটের জন্য), একটা USB-C কেবল আর হেডফোন বা ইয়ারবাড।','বিক্রেতা তাড়াহুড়া করলে বা টেস্ট করতে না দিলে সেটাই একটা সংকেত।'],issue:'রসিদ বা বক্স নেই'},
 en:{t:'Box, receipt and seller',why:'Proof of ownership sharply lowers the chance of buying a stolen or locked Mac.',how:['Ask for the original receipt or invoice, the box, or the purchase email.','Photograph the serial number on the box; you\'ll match it to the Mac later.','Bring your phone (for a hotspot), a USB-C cable and headphones or earbuds.','A seller who rushes you or won\'t let you test is a warning sign in itself.'],issue:'No receipt or box'}},
@@ -302,7 +348,78 @@ en:{t:'Heat and performance',why:'Overheating or random restarts point to troubl
 bn:{t:'আপনার সামনে রিসেট করান',why:'সবচেয়ে নিশ্চিত টেস্ট। রিসেটের পর আগের মালিকের পাসওয়ার্ড চাইলে বা Remote Management স্ক্রিন এলে ম্যাকটা লক করা।',how:['বাকি সব টেস্ট শেষে, টাকা দেওয়ার ঠিক আগে করান।','macOS Ventura বা নতুন: <code>System Settings → General → Transfer or Reset → Erase All Content and Settings</code>।','macOS Monterey: System Preferences খুলে উপরের মেনুবারে <code>System Preferences → Erase All Content and Settings</code>।','রিস্টার্টের পর সেটআপ স্ক্রিনে Wi-Fi কানেক্ট করুন। "Activation Lock" বা "Remote Management" স্ক্রিন এলে কিনবেন না।','T2 ছাড়া পুরনো Intel ম্যাকে এই অপশন নেই। সেখানে বিক্রেতা আগেই রিসেট করে আনলে শুধু সেটআপ স্ক্রিনটা দেখে নিন।'],issue:'রিসেটের পর লক বা Remote Management স্ক্রিন আসে'},
 en:{t:'Have it erased in front of you',why:'The surest test. If, after a reset, it asks for the previous owner\'s password or shows a Remote Management screen, the Mac is locked.',how:['Do this last, just before you pay.','macOS Ventura or later: <code>System Settings → General → Transfer or Reset → Erase All Content and Settings</code>.','macOS Monterey: open System Preferences, then in the menu bar <code>System Preferences → Erase All Content and Settings</code>.','After the restart, join Wi-Fi in setup. If an "Activation Lock" or "Remote Management" screen appears, don\'t buy.','Older Intel Macs without T2 lack this option; if the seller reset it beforehand, just check the setup screens.'],issue:'Lock or Remote Management screen after reset'}}
 ];
-const N=C.length;
+const CI=[
+{id:'papers',g:'papers',z:'back',w:1,
+bn:{t:'বক্স, রসিদ আর বিক্রেতা',why:'মালিকানার প্রমাণ থাকলে চুরি করা বা লক করা ফোন কেনার ঝুঁকি অনেক কমে যায়।',how:['আসল রসিদ আর বক্স আছে কিনা জিজ্ঞেস করুন।','বক্সের গায়ের IMEI-এর ছবি তুলে রাখুন, পরে মেলাবেন।','বিক্রেতা তাড়াহুড়া করলে বা টেস্ট করতে না দিলে সেটাই একটা সংকেত।'],issue:'রসিদ বা বক্স নেই'},
+en:{t:'Box, receipt and seller',why:'Proof of ownership sharply lowers the chance of buying a stolen or locked phone.',how:['Ask for the original receipt and the box.','Photograph the IMEI on the box; you\'ll match it later.','A seller who rushes you or won\'t let you test is a warning sign in itself.'],issue:'No receipt or box'}},
+{id:'about',g:'lock',z:'screen',w:2,link:1,
+bn:{t:'মডেল আর স্টোরেজ',why:'বিজ্ঞাপনে যা লেখা, ফোনটা তার চেয়ে পুরনো বা কম স্টোরেজের হতে পারে। নকল iPhone-ও বিক্রি হয়।',how:['<code>Settings → General → About</code> খুলে Model Name আর Capacity বিজ্ঞাপনের সাথে মেলান।','Model Number-এর প্রথম অক্ষর দেখুন: M মানে সাধারণ নতুন বিক্রি, F রিফার্বিশড, N রিপ্লেসমেন্ট, P নাম খোদাই করা।','App Store খুলে দেখুন। আসল iPhone-এ Apple-এর App Store খুলবে, Play Store না।','Serial Number নিচের লিংকে দিলে মডেল আর ওয়ারেন্টি দেখা যায়।'],issue:'মডেল বা স্টোরেজ বিজ্ঞাপনের সাথে মেলে না'},
+en:{t:'Model and storage',why:'The phone may be older or have less storage than the listing says. Fake iPhones are sold too.',how:['Open <code>Settings → General → About</code> and compare Model Name and Capacity with the listing.','Look at the first letter of the Model Number: M is a normal retail unit, F refurbished, N a replacement, P personalised with engraving.','Open the App Store. A real iPhone opens Apple\'s App Store, not the Play Store.','Enter the Serial Number at the link below to see the model and warranty.'],issue:'Model or storage doesn\'t match the listing'}},
+{id:'imei',g:'lock',z:'screen',w:3,crit:1,tool:'imei',
+bn:{t:'IMEI মিলিয়ে দেখুন',why:'IMEI না মিললে বোঝা যায় বোর্ড বদলানো হয়েছে বা বক্সটা অন্য ফোনের।',how:['<code>Settings → General → About</code>-এ নিচে স্ক্রল করে IMEI দেখুন।','Phone অ্যাপে <code>*#06#</code> চাপুন। একই IMEI আসার কথা।','বক্স থাকলে সেখানকার IMEI-ও মেলান। কিছু মডেলে SIM ট্রে-তেও IMEI লেখা থাকে।'],issue:'IMEI মেলে না'},
+en:{t:'Match the IMEI',why:'A mismatch means the board was swapped or the box belongs to another phone.',how:['Scroll down in <code>Settings → General → About</code> to find the IMEI.','Dial <code>*#06#</code> in the Phone app. It should show the same IMEI.','If there\'s a box, match that IMEI too. Some models also print it on the SIM tray.'],issue:'IMEI doesn\'t match'}},
+{id:'neir',g:'lock',z:'none',w:3,crit:1,url:'https://neir.btrc.gov.bd',
+bn:{t:'ফোনটা ব্লক বা অবৈধ কিনা',why:'চুরি হওয়া বা রেজিস্ট্রেশন ছাড়া ফোনের নেটওয়ার্ক বন্ধ হয়ে যেতে পারে। তখন SIM চলবে না।',how:['বাংলাদেশে: মেসেজে লিখুন <code>KYD</code>, স্পেস, তারপর ১৫ সংখ্যার IMEI। পাঠান <code>16002</code> নম্বরে।','ফোনটা বিক্রেতার নামে রেজিস্টার করা থাকলে তাকে আগে ছাড়িয়ে (de-register) দিতে বলুন। <code>*16161#</code> ডায়াল করে বা নিচের NEIR সাইটে নিয়ম দেখা যায়।','অন্য দেশে: সেখানকার মোবাইল অপারেটর বা সরকারি IMEI চেক ব্যবহার করুন।','উত্তরে অবৈধ, ব্লক বা চুরি হওয়া দেখালে কিনবেন না।'],issue:'IMEI ব্লক করা বা রেজিস্টার করা না'},
+en:{t:'Blocked or unregistered phone',why:'A stolen or unregistered phone can be cut off from mobile networks, so no SIM will work in it.',how:['In Bangladesh: text <code>KYD</code>, a space and the 15-digit IMEI to <code>16002</code>.','If the phone is registered to the seller, ask them to de-register it first. Dial <code>*16161#</code> or see the NEIR site below.','Elsewhere: use your mobile operator\'s or the official IMEI check.','If the answer says illegal, blocked or stolen, don\'t buy.'],issue:'IMEI is blocked or not registered'}},
+{id:'sim',g:'lock',z:'side',w:3,crit:1,
+bn:{t:'SIM লক (Carrier Lock)',why:'বিদেশি অপারেটরের লক করা ফোনে আপনার SIM চলবে না।',how:['<code>Settings → General → About</code>-এ <code>Carrier Lock</code> খুঁজুন।','"No SIM restrictions" লেখা থাকলে ঠিক আছে। অন্য কিছু থাকলে ফোনটা লক করা।','নিজের SIM লাগিয়ে একটা কল করে নিশ্চিত হন। "SIM Not Supported" এলে কিনবেন না।'],issue:'ফোনটা অপারেটর-লক করা'},
+en:{t:'SIM lock (Carrier Lock)',why:'Your SIM won\'t work in a phone locked to another carrier.',how:['Find <code>Carrier Lock</code> in <code>Settings → General → About</code>.','"No SIM restrictions" is what you want. Anything else means it\'s locked.','Insert your own SIM and make a call to be sure. If it says "SIM Not Supported", don\'t buy.'],issue:'Locked to a carrier'}},
+{id:'findmy',g:'lock',z:'screen',w:3,crit:1,
+bn:{t:'iCloud আর Find My বন্ধ (Activation Lock)',why:'Find My চালু থাকলে রিসেটের পর আগের মালিকের পাসওয়ার্ড ছাড়া ফোন চালু হবে না।',how:['<code>Settings</code> খুলে একদম উপরে কারো নাম আছে কিনা দেখুন।','নাম থাকলে বিক্রেতাকে আপনার সামনেই Sign Out করতে বলুন: নাম → নিচে <code>Sign Out</code>। এতে তার পাসওয়ার্ড লাগবে।','Sign Out হলে উপরে সাইন ইন করার অপশন দেখাবে। এটাই দেখতে চান।','"পাসওয়ার্ড ভুলে গেছি" বা "পরে খুলে দেব" শুনলে কিনবেন না।'],issue:'বিক্রেতা iCloud থেকে Sign Out করেনি'},
+en:{t:'iCloud and Find My are off (Activation Lock)',why:'While Find My is on, the phone won\'t start after a reset without the previous owner\'s password.',how:['Open <code>Settings</code> and look for a person\'s name at the very top.','If there is one, ask the seller to sign out in front of you: name → <code>Sign Out</code> at the bottom. It needs their password.','Once signed out, the top shows an option to sign in. That\'s what you want.','If you hear "I forgot the password" or "I\'ll unlock it later", don\'t buy.'],issue:'Seller did not sign out of iCloud'}},
+{id:'mdm',g:'lock',z:'screen',w:3,crit:1,
+bn:{t:'অফিস বা স্কুলের ম্যানেজমেন্ট',why:'প্রতিষ্ঠানের ফোন হলে তারা দূর থেকে লক করতে পারে, রিসেটের পরও।',how:['<code>Settings</code>-এর উপরে "This iPhone is supervised" ধরনের লেখা আছে কিনা দেখুন।','<code>Settings → General → VPN & Device Management</code> খুলুন। কোনো প্রতিষ্ঠানের প্রোফাইল থাকলে সেটা লাল সংকেত।'],issue:'প্রতিষ্ঠানের ম্যানেজমেন্ট প্রোফাইল আছে'},
+en:{t:'No company or school management',why:'An organisation can lock its phone remotely, even after a reset.',how:['Look for a line like "This iPhone is supervised" at the top of <code>Settings</code>.','Open <code>Settings → General → VPN & Device Management</code>. An organisation\'s profile there is a red flag.'],issue:'Organisation management profile present'}},
+{id:'health',g:'bat',z:'screen',w:2,tool:'cap',
+bn:{t:'ব্যাটারি হেলথ',why:'ব্যাটারি বদলানোর খরচ আছে, তাই দাম ঠিক করার আগে এটা জানা দরকার।',how:['<code>Settings → Battery → Battery Health</code> খুলে Maximum Capacity দেখুন।','iPhone 15 বা নতুন মডেলে Cycle Count-ও দেখা যায়। iPhone 14 পর্যন্ত ব্যাটারি ৫০০ সাইকেলে, iPhone 15 থেকে ১০০০ সাইকেলে প্রায় ৮০% থাকার মতো করে বানানো।','"Service" বা "Unable to verify" ধরনের বার্তা থাকলে নিচে চিহ্নিত করুন।','পুরনো ফোনে ১০০% দেখালে ব্যাটারি বদলানো হয়েছে কিনা জিজ্ঞেস করুন।'],issue:'ব্যাটারি দুর্বল'},
+en:{t:'Battery health',why:'A new battery costs money, so know this before you agree a price.',how:['Open <code>Settings → Battery → Battery Health</code> and note Maximum Capacity.','iPhone 15 and later also show Cycle Count. Batteries up to iPhone 14 are designed to keep about 80% at 500 cycles, from iPhone 15 at 1000.','If you see "Service" or "Unable to verify", mark it below.','If an old phone shows 100%, ask whether the battery was replaced.'],issue:'Weak battery'}},
+{id:'charge',g:'bat',z:'port',w:1,
+bn:{t:'চার্জিং',why:'ঢিলা বা নষ্ট চার্জিং পোর্ট খুব সাধারণ সমস্যা।',how:['কেবল লাগিয়ে দেখুন চার্জের চিহ্ন আসছে কিনা। কেবল হালকা নাড়লে চার্জ কেটে যাওয়া উচিত না।','পোর্টের ভেতরে ময়লা, মরিচা বা বাঁকা পিন আছে কিনা টর্চ দিয়ে দেখুন।','ওয়্যারলেস চার্জার থাকলে সেটাও দেখুন।'],issue:'চার্জিং বা পোর্টে সমস্যা'},
+en:{t:'Charging',why:'A loose or damaged charging port is a very common fault.',how:['Plug in a cable and look for the charging symbol. Charging shouldn\'t cut out when you nudge the cable.','Shine a torch into the port and look for dirt, corrosion or bent pins.','Try a wireless charger too if there is one.'],issue:'Charging or port problem'}},
+{id:'parts',g:'body',z:'back',w:2,
+bn:{t:'বদলানো পার্টস',why:'নকল স্ক্রিন বা ব্যাটারি লাগানো ফোনের দাম অনেক কম হওয়া উচিত।',how:['<code>Settings → General → About</code>-এ <code>Parts and Service History</code> আছে কিনা দেখুন। এটা না থাকলে সাধারণত কোনো বদলানো পার্টস ধরা পড়েনি।','"Genuine" মানে আসল পার্টস। "Unknown" মানে নকল, বা পার্টসটা ঠিকমতো কাজ করছে না।','iPhone XR/XS বা নতুন মডেলে ব্যাটারি আর iPhone 11 বা নতুন মডেলে স্ক্রিনের তথ্য আসে (SE-তে স্ক্রিনেরটা আসে না)। পুরনো মডেলে বিক্রেতাকে জিজ্ঞেস করুন।'],issue:'নকল বা অজানা পার্টস লাগানো'},
+en:{t:'Replaced parts',why:'A phone with a copy screen or battery should cost much less.',how:['Look for <code>Parts and Service History</code> in <code>Settings → General → About</code>. If it isn\'t there, usually no replaced part was detected.','"Genuine" means an original part. "Unknown" means a non-genuine part or one that isn\'t working as expected.','Battery history shows on iPhone XR/XS and later, screen history on iPhone 11 and later (not on SE). On older models, ask the seller.'],issue:'Non-genuine or unknown parts'}},
+{id:'pixels',g:'test',z:'screen',w:2,tool:'color',
+bn:{t:'স্ক্রিনের রঙ আর দাগ',why:'স্ক্রিন সবচেয়ে দামি পার্টস। সবুজ লাইন, পোড়া দাগ বা মরা পিক্সেল শুধু একরঙা স্ক্রিনে ধরা পড়ে।',how:['Brightness পুরো বাড়িয়ে নিচের টেস্ট চালান, প্রতিটা রঙ ভালো করে দেখুন।','লাইন, স্থির বিন্দু, হলদেটে ছোপ বা কিবোর্ডের ছায়ার মতো দাগ খুঁজুন।'],issue:'স্ক্রিনে দাগ, লাইন বা মরা পিক্সেল'},
+en:{t:'Screen colours and marks',why:'The screen is the most expensive part. Green lines, burn-in and dead pixels only show on a plain colour.',how:['Turn brightness all the way up, run the test below and look closely at each colour.','Look for lines, stuck dots, yellow patches or a faint shadow of the keyboard.'],issue:'Marks, lines or dead pixels on the screen'}},
+{id:'touch',g:'test',z:'screen',w:3,tool:'touch',
+bn:{t:'টাচ',why:'স্ক্রিনের কোনো অংশ টাচ না নিলে ফোন ব্যবহার করা কঠিন, আর ঠিক করতে পুরো স্ক্রিন বদলাতে হয়।',how:['নিচের টেস্ট চালিয়ে আঙুল দিয়ে সব ঘর সবুজ করুন, কোণাগুলোও।','Safari-র বারের নিচের অংশ টেস্টে আসে না। হোম স্ক্রিনে একটা অ্যাপ চেপে ধরে পুরো স্ক্রিনে, একদম উপরে আর নিচে ঘুরিয়ে দেখুন।','ছুঁইনি, তবু নিজে নিজে টাচ হলে "সমস্যা" দিন।'],issue:'টাচ কোথাও কাজ করে না'},
+en:{t:'Touch',why:'A dead area makes the phone hard to use, and the fix is a new screen.',how:['Run the test below and turn every square green with your finger, corners too.','The test can\'t reach the area under Safari\'s bars. On the home screen, hold an app and drag it all over, right to the top and bottom.','If the screen taps by itself, mark it a Problem.'],issue:'Touch doesn\'t work everywhere'}},
+{id:'glass',g:'test',z:'screen',w:2,
+bn:{t:'গ্লাস আর True Tone',why:'ফাটা গ্লাস বা সস্তা বদলানো স্ক্রিন দামে বড় পার্থক্য করে।',how:['স্ক্রিন বন্ধ করে আলোর নিচে কাত করে আঁচড় আর ফাটল দেখুন।','Control Center-এ Brightness চেপে ধরুন। True Tone থাকার কথা (iPhone 8 বা নতুন)। না থাকলে স্ক্রিন হয়তো বদলানো।','স্ক্রিনের কিনারা উঁচু বা আলগা কিনা দেখুন।'],issue:'গ্লাস ফাটা, আঁচড় বা True Tone নেই'},
+en:{t:'Glass and True Tone',why:'Cracked glass or a cheap replacement screen makes a big difference to the price.',how:['Turn the screen off and tilt it under a light to find scratches and cracks.','Hold Brightness in Control Center. True Tone should be there (iPhone 8 and later). If not, the screen may have been replaced.','Check that the screen edges aren\'t raised or loose.'],issue:'Cracked or scratched glass, or no True Tone'}},
+{id:'faceid',g:'test',z:'top',w:3,
+bn:{t:'Face ID বা Touch ID',why:'এটা নষ্ট হলে ঠিক করা কঠিন আর দামি।',how:['<code>Settings → Face ID & Passcode</code> (বা Touch ID) খুলুন। বিক্রেতার পাসকোড লাগবে।','নিজের মুখ বা আঙুল যোগ করুন, তারপর ফোন লক করে কয়েকবার খুলে দেখুন।','"Face ID is not available" এলে সমস্যা।','শেষে নিজেরটা মুছে দিন।'],issue:'Face ID বা Touch ID কাজ করে না'},
+en:{t:'Face ID or Touch ID',why:'If it\'s broken, repair is difficult and expensive.',how:['Open <code>Settings → Face ID & Passcode</code> (or Touch ID). You\'ll need the seller\'s passcode.','Add your face or finger, then lock the phone and unlock it a few times.','"Face ID is not available" means there\'s a fault.','Remove yours again afterwards.'],issue:'Face ID or Touch ID doesn\'t work'}},
+{id:'cam',g:'test',z:'top',w:2,tool:'cams',
+bn:{t:'ক্যামেরা',why:'ক্যামেরা বদলানো দামি, আর ঝাপসা বা কাঁপা ছবি শুধু চালালেই ধরা যায়।',how:['নিচের দুই বাটনে সামনের আর পেছনের ক্যামেরা চালান, অনুমতি চাইলে Allow দিন।','এরপর Camera অ্যাপে 0.5x, 1x, 2x/3x সব লেন্সে ছবি তুলুন, কাছে আর দূরে ফোকাস দেখুন।','ভিডিও করে দেখুন ছবি কাঁপে বা ঝনঝন শব্দ হয় কিনা। ফ্ল্যাশও জ্বালান।'],issue:'ক্যামেরায় সমস্যা'},
+en:{t:'Cameras',why:'Cameras are expensive to replace, and blur or shaking only shows when you use them.',how:['Run the front and back cameras with the buttons below and choose Allow if asked.','Then take photos in the Camera app with every lens (0.5x, 1x, 2x/3x) and check near and far focus.','Record a video and watch for a shaky picture or a rattle. Try the flash too.'],issue:'Camera problem'}},
+{id:'sound',g:'test',z:'port',w:2,tool:'rec',
+bn:{t:'স্পিকার আর মাইক্রোফোন',why:'পানি বা ধুলায় স্পিকার আর মাইক আগে নষ্ট হয়।',how:['নিচের বাটনে টোন বাজান, খরখর শব্দ হয় কিনা শুনুন।','৪ সেকেন্ড কথা রেকর্ড করে শুনুন।','একটা কল করে কানের স্পিকার আর লাউডস্পিকার দুটোই দেখুন।'],issue:'স্পিকার বা মাইকে সমস্যা'},
+en:{t:'Speakers and microphone',why:'Speakers and mics are the first to suffer from water and dust.',how:['Play the tones below and listen for crackling.','Record yourself for 4 seconds and play it back.','Make a call and try both the earpiece and the loudspeaker.'],issue:'Speaker or microphone problem'}},
+{id:'sense',g:'test',z:'top',w:1,tool:'sense',
+bn:{t:'সেন্সর',why:'সেন্সর নষ্ট হলে কলের সময় গালে লেগে কল কেটে যায়, স্ক্রিন ঘোরে না।',how:['নিচের টেস্ট চালিয়ে ফোন কাত করুন।','একটা কল করে ফোন কানের কাছে ধরুন, স্ক্রিন নিভে যাওয়ার কথা।'],issue:'সেন্সরে সমস্যা'},
+en:{t:'Sensors',why:'With a bad sensor your cheek ends calls and the screen won\'t rotate.',how:['Run the test below and tilt the phone.','Make a call and hold the phone to your ear. The screen should turn off.'],issue:'Sensor problem'}},
+{id:'buttons',g:'body',z:'side',w:1,
+bn:{t:'বাটন আর ভাইব্রেশন',why:'আটকে যাওয়া বাটন অনেক সময় পড়ে যাওয়া বা পানির চিহ্ন।',how:['ভলিউম আপ-ডাউন আর পাশের বাটন কয়েকবার চাপুন।','সাইলেন্ট সুইচ বা Action button কাজ করে কিনা দেখুন, ভাইব্রেশন টের পাওয়ার কথা।','হোম বাটন থাকলে সেটাও চাপুন।'],issue:'কোনো বাটন বা ভাইব্রেশন কাজ করে না'},
+en:{t:'Buttons and vibration',why:'A sticky button often points to a fall or water.',how:['Press volume up, volume down and the side button several times.','Try the silent switch or Action button; you should feel a vibration.','If it has a Home button, press that too.'],issue:'A button or the vibration doesn\'t work'}},
+{id:'wifi',g:'body',z:'top',w:2,
+bn:{t:'নেটওয়ার্ক, Wi-Fi, Bluetooth আর GPS',why:'নেটওয়ার্ক চিপের সমস্যা ঠিক করা দামি।',how:['নিজের SIM দিয়ে কল করুন, মোবাইল ডেটা চালান।','Wi-Fi-তে কানেক্ট করে একটা ভিডিও চালান, Bluetooth-এ কিছু পেয়ার করুন।','Maps খুলে দেখুন জায়গাটা ঠিক দেখায় কিনা।'],issue:'নেটওয়ার্ক, Wi-Fi, Bluetooth বা GPS-এ সমস্যা'},
+en:{t:'Network, Wi-Fi, Bluetooth and GPS',why:'Faults in the network chips are expensive to repair.',how:['Make a call and use mobile data with your own SIM.','Join Wi-Fi and play a video, then pair something over Bluetooth.','Open Maps and check that it finds where you are.'],issue:'Network, Wi-Fi, Bluetooth or GPS problem'}},
+{id:'body',g:'body',z:'back',w:2,
+bn:{t:'বডি, পেছনের গ্লাস আর স্ক্রু',why:'বাঁকা ফ্রেম বা ঘষা স্ক্রু মানে ফোনটা পড়েছে বা খোলা হয়েছে।',how:['সমতল জায়গায় রেখে দেখুন ফোন দোলে বা বাঁকা কিনা।','পেছনের গ্লাস, ক্যামেরার কাচ আর কোণাগুলো দেখুন।','নিচের দুই স্ক্রু ঘষা বা আলাদা রকম কিনা দেখুন।'],issue:'বডিতে টোল, ফাটল বা খোলার চিহ্ন'},
+en:{t:'Body, back glass and screws',why:'A bent frame or worn screws mean it was dropped or opened.',how:['Lay it on a flat surface and see if it rocks or is bent.','Check the back glass, the camera glass and the corners.','See if the two bottom screws are worn or don\'t match.'],issue:'Dents, cracks or signs of opening'}},
+{id:'water',g:'body',z:'side',w:2,
+bn:{t:'পানির চিহ্ন',why:'পানি ঢোকা ফোন আজ চললেও পরে হঠাৎ নষ্ট হতে পারে।',how:['SIM ট্রে খুলে টর্চ দিয়ে ভেতরে দেখুন। ছোট স্টিকারটা সাদা বা রুপালি থাকার কথা, লাল হলে পানি ঢুকেছে। ট্রে ছাড়া মডেলে এটা দেখা যায় না।','ক্যামেরার কাচের ভেতরে কুয়াশা বা দাগ আছে কিনা দেখুন।'],issue:'পানি ঢোকার চিহ্ন'},
+en:{t:'Signs of water',why:'A phone that got wet may work today and fail suddenly later.',how:['Take out the SIM tray and look inside with a torch. The small sticker should be white or silver; red means water got in. Models without a tray don\'t show it.','Look for fog or marks behind the camera glass.'],issue:'Signs of water damage'}},
+{id:'panic',g:'body',z:'screen',w:2,
+bn:{t:'বারবার রিস্টার্ট হয় কিনা',why:'বোর্ড বা কোনো পার্টসে সমস্যা থাকলে ফোন নিজে নিজে রিস্টার্ট হয়, আর তার রেকর্ড থেকে যায়।',how:['<code>Settings → Privacy & Security → Analytics & Improvements → Analytics Data</code> খুলুন।','"panic-full" দিয়ে শুরু হওয়া ফাইল খুঁজুন। একটা-দুটো পুরনো থাকতে পারে, সাম্প্রতিক অনেকগুলো থাকলে সমস্যা।','তালিকা একদম ফাঁকা হলে ফোনটা হয়তো সদ্য রিসেট করা, বা এই রেকর্ড রাখা বন্ধ ছিল।'],issue:'বারবার রিস্টার্টের রেকর্ড আছে'},
+en:{t:'Repeated restarts',why:'A faulty board or part makes the phone restart by itself, and that leaves a record.',how:['Open <code>Settings → Privacy & Security → Analytics & Improvements → Analytics Data</code>.','Look for files starting with "panic-full". One or two old ones can happen; many recent ones mean trouble.','A completely empty list may mean it was just reset, or that these records were turned off.'],issue:'Record of repeated restarts'}},
+{id:'erase',g:'end',z:'screen',w:3,crit:1,tool:'xfer',
+bn:{t:'আপনার সামনে রিসেট করান',why:'সবচেয়ে নিশ্চিত টেস্ট। রিসেটের পর আগের মালিকের পাসওয়ার্ড চাইলে ফোনটা লক করা।',how:['বাকি সব টেস্ট শেষে, টাকা দেওয়ার ঠিক আগে করান।','<code>Settings → General → Transfer or Reset iPhone → Erase All Content and Settings</code>।','Hello স্ক্রিন এলে Wi-Fi কানেক্ট করে এগিয়ে যান।','"iPhone Locked to Owner" বা "Remote Management" এলে কিনবেন না। Apple Account-এ সাইন ইন করার স্ক্রিন পর্যন্ত গেলে ঠিক আছে।'],issue:'রিসেটের পর লক বা Remote Management স্ক্রিন আসে'},
+en:{t:'Have it erased in front of you',why:'The surest test. If it asks for the previous owner\'s password after a reset, the phone is locked.',how:['Do this last, just before you pay.','<code>Settings → General → Transfer or Reset iPhone → Erase All Content and Settings</code>.','At the Hello screen, join Wi-Fi and keep going.','If you see "iPhone Locked to Owner" or "Remote Management", don\'t buy. Reaching the normal Apple Account sign-in screen is fine.'],issue:'Lock or Remote Management screen after reset'}}
+];
+let D='',C=CM,N=C.length;
 const KEYS=[
 [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','delete',1.6]],
 [['Tab','tab',1.5],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\']],
@@ -316,17 +433,16 @@ const kname=k=>k[0]=='Space'?'space':/(Left|Right)$/.test(k[0])&&!/^(Arrow|Brack
 // Hardware tests only count on a Mac; an iPad also reports "Mac" but has a touch screen.
 const MAC=/Mac/.test(navigator.platform||'')&&!(navigator.maxTouchPoints>1);
 const COLORS=['#ffffff','#000000','#ff0000','#00ff00','#0000ff','#808080'];
-const KEY='mbi-v1';
 // a: answers, src: 'auto' or 'me', n: notes, t: finished tests, hk/bk: working/broken keys, hp: trackpad zones, scr: colours seen
-const fresh=lang=>({lang,i:0,a:{},src:{},n:{},t:{},hk:[],bk:[],hp:[],scr:0,cyc:'',pct:'',svc:'',mac:null,ts:0});
+const fresh=lang=>({dev:D,lang,i:0,a:{},src:{},n:{},t:{},hk:[],bk:[],hp:[],scr:0,cyc:'',pct:'',svc:'',im1:'',im2:'',tm:-1,mac:null,ts:0});
 let S=fresh('bn'),home=true;
-let hitK=new Set(),hitP=new Set(),ci=-1,ac=null,armed=0,ms=null,mt=0,mrun=0,imp=null,impErr=false;
+let hitK=new Set(),hitP=new Set(),ci=-1,ac=null,armed=0,ms=null,mt=0,mrun=0,imp=null,impErr=false,xErr=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const u=k=>U[S.lang][k];
+const u=k=>D=='ip'&&UI[S.lang][k]||U[S.lang][k];
 const L=c=>c[S.lang];
 const gl=g=>G[g][S.lang=='bn'?0:1];
-function save(){S.hk=[...hitK];S.hp=[...hitP];S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){S.hk=[...hitK];S.hp=[...hitP];S.ts=Date.now();try{D&&localStorage.setItem(keyOf(D),JSON.stringify(S))}catch(e){}}
 const whole=(v,lo,hi)=>/^\d+$/.test(v)&&+v>=lo&&+v<=hi?+v:null;
 function capRate(){const n=whole(S.pct,1,100);if(S.svc=='s')return{n,st:'f'};if(n===null)return S.svc=='n'&&!S.pct?{n,st:'p'}:null;return{n,st:n>=85?'p':n>=80?'m':'f'}}
 function setA(id,v,src){S.a[id]=v;S.src[id]=src;save();updAns()}
@@ -377,20 +493,170 @@ const macRows=m=>[[u('mModel'),m.name],[u('mChip'),m.chip],[u('mMem'),m.mem&&m.m
 const macDl=m=>`<dl>${macRows(m).map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
 const when=t=>new Date(t).toLocaleString(S.lang=='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'});
 function macOpen(t){imp=macParse(t);impErr=!imp;home=true;render()}
-function takeHash(){const x=location.hash;if(!/^#r=/.test(x))return false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}imp=macParse(x.slice(1));impErr=!imp;home=true;return true}
+function takeHash(){const x=location.hash;if(/^#s=/.test(x)){setDev('ip');setHash('ip');const y=xParse(x);if(y)imp={x:y};else xErr=true;home=true;return true}
+ if(!/^#r=/.test(x))return false;setDev('mac');setHash('mac');imp=macParse(x.slice(1));impErr=!imp;home=true;return true}
 function renderImp(){const m=imp,n=Object.keys(S.a).length,diff=macDiff(S.mac,m),old=Math.abs(Date.now()-m.t)>18e5;zones('none');$('cap').textContent=m.name||'MacBook';
  $('card').innerHTML=`<h2>${u('mT')}</h2><p class="why">${u('mTT')}</p>${old?`<div class="crit"><b>!</b><span>${u('mOld')}: ${esc(when(m.t))}</span></div>`:''}<div class="mac">${macDl(m)}</div><p class="small">${u('mTrust')}</p>${n?`<p class="small${diff?' warn':''}">${u(diff?'mDiff':'mHave')}</p>`:''}
  <div class="nav"><button class="btn" id="impno" type="button">${u('mNo')}</button>${n&&!diff?`<button class="btn" id="impnew" type="button">${u('mNew')}</button><button class="btn solid" id="impadd" type="button">${u('mAdd')}</button>`:`<button class="btn solid" id="impnew" type="button">${u('mNew')}</button>`}</div>`}
 const cmdBox=()=>`<details class="tool"${impErr||MAC?' open':''}><summary>${u('mCmdH')}</summary><p class="small">${u('mCmd1')}</p><code class="cmd">${esc(CMD)}</code><button class="btn" id="cpcmd" type="button">${u('mCopy')}</button><p class="small" style="margin-top:14px"><label for="code">${u('mCmd2')}</label></p><input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${u('mPh')}"><button class="btn" id="impgo" type="button">${u('mGo')}</button>${impErr?`<p class="small warn" role="alert">${u('mBad')}</p>`:''}</details>`;
+// ---- device, routing and storage ----
+const IPH=/iPhone/.test(navigator.userAgent||'');
+const here=()=>D=='ip'?IPH:MAC;
+const COFFEE=''; // Buy Me a Coffee link; the button stays hidden while this is empty
+const HASH={mac:'#mac',ip:'#iphone'};
+const keyOf=d=>d=='ip'?'mbi-ip-v1':'mbi-v1';
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const langNow=()=>{let l=null;try{l=localStorage.getItem('mbi-lang')}catch(e){}return l=='en'||l=='bn'?l:((read('mbi-v1')||read('mbi-ip-v1')||{}).lang=='en'?'en':'bn')};
+function load(x){S=Object.assign(fresh(S.lang),x);hitK=new Set(S.hk);hitP=new Set(S.hp)}
+function setDev(d){stopMedia();imp=null;impErr=xErr=false;home=true;D=d;C=d=='ip'?CI:CM;N=C.length;load({lang:langNow()});if(d){const x=read(keyOf(d));if(x&&x.a){const l=S.lang;load(x);S.lang=l}}}
+const route=()=>({'#mac':'mac','#iphone':'ip'}[location.hash]||'');
+const setHash=d=>{try{history.replaceState(null,'',location.pathname+location.search+HASH[d])}catch(e){}};
+// ---- iPhone tests ----
+const luhn=v=>/^\d{15}$/.test(v)&&[...v].reduce((s,c,j)=>{let n=+c;if(j%2){n*=2;if(n>9)n-=9}return s+n},0)%10==0;
+const digits=v=>String(v||'').replace(/[\s-]/g,'');
+function showIm(){const t=$('imtxt');if(!t)return;const a=digits(S.im1),b=digits(S.im2),bad=(a&&!luhn(a)&&a.length>=15)||(b&&!luhn(b)&&b.length>=15),both=luhn(a)&&luhn(b);t.classList.toggle('warn',!!bad||(both&&a!=b));t.textContent=bad?u('imErr'):both?u(a==b?'imOk':'imNo'):''}
+// Touch test: the finger must pass over every square. Cells come from the coordinates, so one long swipe is enough.
+const TC=6;let tg=null;
+function touchStart(){const ov=document.createElement('div'),R=Math.max(8,Math.round(innerHeight/(innerWidth/TC)));ov.id='tg';ov.style.gridTemplate=`repeat(${R},1fr)/repeat(${TC},1fr)`;ov.innerHTML='<i></i>'.repeat(R*TC)+`<p>${esc(u('tHow'))}</p><button class="btn solid" id="tgx" type="button">${esc(u('tEnd'))}</button>`;
+ document.body.append(ov);const cells=[...ov.querySelectorAll('i')],x=ov.querySelector('button');let left=cells.length,idle;
+ const rest=()=>{clearTimeout(idle);x.style.display='none';idle=setTimeout(()=>{x.style.display='block'},3000)};
+ const hit=e=>{if(e.target==x)return;e.preventDefault();ov.querySelector('p').style.display='none';rest();const r=ov.getBoundingClientRect();
+  for(const p of e.touches){const c=Math.floor((p.clientX-r.left)/r.width*TC),w=Math.floor((p.clientY-r.top)/r.height*R),n=cells[w*TC+c];if(c>=0&&c<TC&&n&&!n.className){n.className='on';left--}}
+  if(!left)touchEnd()};
+ ov.addEventListener('touchstart',hit,{passive:false});ov.addEventListener('touchmove',hit,{passive:false});
+ tg={end:()=>{clearTimeout(idle);ov.remove();return left}};rest()}
+function touchEnd(){if(!tg)return;const left=tg.end();tg=null;S.tm=left;if(here()){S.t.touch=left?0:1;if(!left)setA('touch','p','auto');else if(S.a.touch=='p')dropA('touch');else save()}else save();showTouch()}
+function showTouch(){const t=$('ttxt');if(!t)return;t.classList.toggle('warn',S.tm>0);t.textContent=S.tm===0?u('tDone'):S.tm>0?`${S.tm} ${u('tMiss')}`:''}
+async function recTest(){stopMedia();const run=mrun,out=$('rectxt'),b=$('recgo'),au=$('recau');if(!window.MediaRecorder){out.textContent=u('rNo');return}
+ let s;try{s=await getMedia({audio:{echoCancellation:false,noiseSuppression:false}})}catch(e){if(run==mrun)out.textContent=mErr(e,'micNo');return}
+ if(run!=mrun){s.getTracks().forEach(t=>t.stop());return}
+ ms=s;b.disabled=true;out.textContent=u('rRun');let r;const d=[];
+ try{r=new MediaRecorder(s);r.ondataavailable=e=>d.push(e.data);
+  r.onstop=()=>{if(run!=mrun)return;stopMedia();b.disabled=false;if(au.src)URL.revokeObjectURL(au.src);au.src=URL.createObjectURL(new Blob(d,{type:r.mimeType}));au.style.display='block';out.textContent=u('rPlay');au.onended=()=>{if(here())tested('sound')};au.play().catch(()=>{})};
+  r.start();setTimeout(()=>{if(run==mrun&&r.state!='inactive')r.stop()},4000)}catch(e){stopMedia();b.disabled=false;out.textContent=u('rNo')}}
+let sOff=null;
+async function senseTest(){if(sOff)sOff();const out=$('stxt'),dot=$('sdot');out.textContent=u('sTilt');
+ try{const E=window.DeviceOrientationEvent;if(E&&E.requestPermission&&await E.requestPermission()!='granted'){out.textContent=u('sNone');return}}catch(e){out.textContent=u('sNone');return}
+ let b=[999,-999],g=[999,-999],got=false;const on=e=>{if(e.beta===null||e.gamma===null||!$('sdot')){if(!$('sdot'))sOff&&sOff();return}got=true;
+  b=[Math.min(b[0],e.beta),Math.max(b[1],e.beta)];g=[Math.min(g[0],e.gamma),Math.max(g[1],e.gamma)];
+  dot.style.transform=`translate(${Math.max(-45,Math.min(45,e.gamma))}px,${Math.max(-45,Math.min(45,e.beta-30))}px)`;
+  if(b[1]-b[0]>25&&g[1]-g[0]>25){sOff();out.textContent=u('sDone');if(here())tested('sense')}};
+ const tm=setTimeout(()=>{if(!got){sOff();if($('stxt'))$('stxt').textContent=u('sNone')}},3000);
+ sOff=()=>{clearTimeout(tm);removeEventListener('deviceorientation',on);sOff=null};addEventListener('deviceorientation',on)}
+// ---- QR codes and moving an iPhone result to the buyer's own phone ----
+// QR encoder, the same one check.sh uses (byte mode, level L, up to 230 characters).
+function qr(s) {
+  var i, j, k, v;
+  var TOTAL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292], EC = [0, 7, 10, 15, 20, 26, 18, 20, 24, 30];
+  for (v = 1; v < 10; v++) if (TOTAL[v] - EC[v] * (v > 5 ? 2 : 1) - 2 >= s.length) break;
+  if (v > 9) return '';
+  var nb = v > 5 ? 2 : 1, ec = EC[v], nd = TOTAL[v] - ec * nb, bits = [];
+  function put(x, n) { while (n--) bits.push((x >> n) & 1); }
+  put(4, 4); put(s.length, 8);
+  for (i = 0; i < s.length; i++) put(s.charCodeAt(i) & 255, 8);
+  put(0, Math.min(4, nd * 8 - bits.length));
+  while (bits.length % 8) bits.push(0);
+  for (i = 0; bits.length < nd * 8; i++) put(i % 2 ? 17 : 236, 8);
+  var data = [];
+  for (i = 0; i < nd; i++) data.push(parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  function mul(a, b) { var r = 0; while (b) { if (b & 1) r ^= a; a <<= 1; if (a & 256) a ^= 285; b >>= 1; } return r; }
+  var gen = [1], root = 1;
+  for (i = 0; i < ec; i++) {
+    var g2 = gen.concat([0]);
+    for (j = 0; j < gen.length; j++) g2[j + 1] ^= mul(gen[j], root);
+    gen = g2; root = mul(root, 2);
+  }
+  var blocks = [], ecs = [], len = nd / nb;
+  for (i = 0; i < nb; i++) {
+    var b = data.slice(i * len, i * len + len), r = b.slice();
+    for (j = 0; j < ec; j++) r.push(0);
+    for (j = 0; j < len; j++) { var f = r[j]; if (f) for (k = 0; k <= ec; k++) r[j + k] ^= mul(gen[k], f); }
+    blocks.push(b); ecs.push(r.slice(len));
+  }
+  var out = [];
+  for (j = 0; j < len; j++) for (i = 0; i < nb; i++) out.push(blocks[i][j]);
+  for (j = 0; j < ec; j++) for (i = 0; i < nb; i++) out.push(ecs[i][j]);
+  var n = 17 + 4 * v, m = [], fix = [];
+  for (i = 0; i < n; i++) { m.push([]); fix.push([]); for (j = 0; j < n; j++) { m[i].push(0); fix[i].push(0); } }
+  function set(y, x, d) { if (y >= 0 && x >= 0 && y < n && x < n) { m[y][x] = d ? 1 : 0; fix[y][x] = 1; } }
+  for (i = 0; i < n; i++) { set(6, i, i % 2 == 0); set(i, 6, i % 2 == 0); }
+  [[3, 3], [3, n - 4], [n - 4, 3]].forEach(function (c) {
+    for (var y = -4; y < 5; y++) for (var x = -4; x < 5; x++) { var d = Math.max(Math.abs(y), Math.abs(x)); set(c[0] + y, c[1] + x, d != 2 && d != 4); }
+  });
+  var al = v < 2 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2, n - 7];
+  al.forEach(function (cy) { al.forEach(function (cx) {
+    if ((cy == 6 && cx == 6) || (cy == 6 && cx == n - 7) || (cy == n - 7 && cx == 6)) return;
+    for (var y = -2; y < 3; y++) for (var x = -2; x < 3; x++) set(cy + y, cx + x, Math.max(Math.abs(y), Math.abs(x)) != 1);
+  }); });
+  function bch(x, n, poly, plen) { var r = x << n; for (var i = plen; i >= 0; i--) if ((r >> (i + n)) & 1) r ^= poly << i; return (x << n) | r; }
+  function format(mask) {
+    var f = bch(8 | mask, 10, 1335, 4) ^ 21522, i;
+    function bit(i) { return (f >> i) & 1; }
+    for (i = 0; i < 6; i++) set(i, 8, bit(i));
+    set(7, 8, bit(6)); set(8, 8, bit(7)); set(8, 7, bit(8));
+    for (i = 9; i < 15; i++) set(8, 14 - i, bit(i));
+    for (i = 0; i < 8; i++) set(8, n - 1 - i, bit(i));
+    for (i = 8; i < 15; i++) set(n - 15 + i, 8, bit(i));
+    set(n - 8, 8, 1);
+  }
+  format(0);
+  if (v > 6) { var vi = bch(v, 12, 7973, 5); for (i = 0; i < 18; i++) { var q = (i / 3) | 0, w = n - 11 + i % 3; set(q, w, (vi >> i) & 1); set(w, q, (vi >> i) & 1); } }
+  k = 0;
+  for (var x = n - 1, up = 1; x > 0; x -= 2, up = !up) {
+    if (x == 6) x--;
+    for (i = 0; i < n; i++) for (j = 0; j < 2; j++) {
+      var y = up ? n - 1 - i : i;
+      if (!fix[y][x - j]) { m[y][x - j] = k < out.length * 8 ? (out[k >> 3] >> (7 - k % 8)) & 1 : 0; k++; }
+    }
+  }
+  var MASK = [
+    function (y, x) { return (y + x) % 2; }, function (y) { return y % 2; }, function (y, x) { return x % 3; },
+    function (y, x) { return (y + x) % 3; }, function (y, x) { return (((y / 2) | 0) + ((x / 3) | 0)) % 2; },
+    function (y, x) { return y * x % 2 + y * x % 3; }, function (y, x) { return (y * x % 2 + y * x % 3) % 2; },
+    function (y, x) { return ((y + x) % 2 + y * x % 3) % 2; }];
+  function flip(q) { for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!fix[y][x] && !MASK[q](y, x)) m[y][x] ^= 1; }
+  function penalty() {
+    var p = 0, dark = 0, y, x, t, lines = [];
+    for (y = 0; y < n; y++) { lines.push(m[y].join('')); lines.push(m.map(function (r) { return r[y]; }).join('')); }
+    lines.forEach(function (l) {
+      (l.match(/0{5,}|1{5,}/g) || []).forEach(function (r) { p += r.length - 2; });
+      for (t = 0; t + 11 <= n; t++) { var z = l.substr(t, 11); if (z == '10111010000' || z == '00001011101') p += 40; }
+    });
+    for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+      dark += m[y][x];
+      if (y && x && m[y][x] == m[y - 1][x] && m[y][x] == m[y][x - 1] && m[y][x] == m[y - 1][x - 1]) p += 3;
+    }
+    return p + 10 * Math.floor(Math.abs(dark * 20 / (n * n) - 10));
+  }
+  var best = 0, low = Infinity;
+  for (i = 0; i < 8; i++) { flip(i); format(i); var p = penalty(); if (p < low) { low = p; best = i; } flip(i); }
+  flip(best); format(best);
+  return m.map(function (r) { return r.join(''); }).join('\n');
+}
+function qrSvg(t){const m=qr(t).split('\n');if(m.length<21)return'';const n=m.length;let d='';m.forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='1')d+=`M${x+4} ${y+4}h1v1h-1z`}));return`<svg class="qr" viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="QR"><rect width="${n+8}" height="${n+8}" fill="#fff"/><path d="${d}" fill="#000" shape-rendering="crispEdges"/></svg>`}
+const site=()=>location.origin+location.pathname;
+const XT=['pixels','touch','cam','sound','sense'];
+function xLink(){const b=['1',CI.map(c=>S.a[c.id]||'-').join(''),CI.map(c=>S.a[c.id]?S.src[c.id]=='me'?'h':'a':'-').join(''),XT.map(k=>S.t[k]?1:0).join(''),S.pct,S.svc,luhn(digits(S.im1))?digits(S.im1):''].join('~');return site()+'#s='+b+'~'+cksum(b)}
+function xParse(t){const x=/^#s=(1~([pmfs-]{23})~([ha-]{23})~([01]{5})~(\d{0,3})~([ns]?)~(\d{15})?)~(\d+)$/.exec(t);if(!x||cksum(x[1])!=x[8])return null;
+ const o=fresh(S.lang);CI.forEach((c,j)=>{const a=x[2][j];if(a!='-'&&!(a=='m'&&c.crit)){o.a[c.id]=a;o.src[c.id]=x[3][j]=='h'?'me':'auto'}});XT.forEach((k,j)=>{if(+x[4][j])o.t[k]=1});if(o.t.pixels)o.scr=COLORS.length;o.pct=x[5];o.svc=x[6];o.im1=x[7]||'';return o}
+const xBox=()=>D=='ip'&&Object.keys(S.a).length?`<div class="mac"><h4>${u('xH')}</h4><p class="small">${u('xT')}</p>${qrSvg(xLink())}<button class="btn" id="xcopy" type="button">${u('xOpen')}</button></div>`:'';
+function renderX(){const n=Object.keys((read(keyOf('ip'))||{}).a||{}).length,k=Object.keys(imp.x.a).length;zones('none');$('cap').textContent='iPhone';
+ $('card').innerHTML=`<h2>${u('xIn')}</h2><p class="why">${u('xInT')}</p><p><b>${u('hAns')}: ${k}/${N}</b></p>${n?`<div class="crit"><b>!</b><span>${u('xHave')}</span></div>`:''}<div class="nav"><button class="btn" id="impno" type="button">${u('mNo')}</button><button class="btn solid" id="xgo" type="button">${u('xGo')}</button></div>`}
+const openBox=()=>IPH?'':`<details class="tool" open><summary>${u('openH')}</summary><p class="small">${u('openT')}</p>${qrSvg(site()+'#iphone')}</details>`;
+const coffee=()=>COFFEE?`<div class="mac cof"><h4>${u('cofH')}</h4><p class="small">${u('cofT')}</p><a class="btn mint" href="${esc(COFFEE)}" target="_blank" rel="noopener">☕ ${u('cofB')}</a></div>`:'';
+function renderPick(){const n=d=>{const x=read(keyOf(d));return x&&x.a?Object.keys(x.a).length:0};
+ const b=(d,name,t,svg)=>`<button class="pk" type="button" data-dev="${d}"><svg viewBox="0 0 80 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">${svg}</svg><span><b>${name}</b><em>${u(t)}</em>${n(d)?`<em class="go">${u('pOld')}: ${n(d)}/23</em>`:''}</span></button>`;
+ $('card').innerHTML=`<h2>${u('pH')}</h2><p class="why">${u('pT')}</p>${b('ip','iPhone','pI','<rect x="25" y="3" width="30" height="58" rx="7"/><path d="M35 9h10" stroke-linecap="round"/>')}${b('mac','MacBook','pM','<rect x="13" y="9" width="54" height="36" rx="4"/><path d="M4 53h72" stroke-linecap="round"/>')}<p class="small">${u('pFoot')}</p>${coffee()}`}
 const missing=()=>KF.filter(k=>!hitK.has(k[0]));
 const kOpen=()=>missing().filter(k=>!S.bk.includes(k[0]));
-function block(id){if(!MAC)return'';
+function block(id){if(!here())return'';
+ if(id=='touch'&&S.tm>0)return u('blkTouch');
  if(id=='keys'&&(hitK.size||S.bk.length)&&kOpen().length)return u('blkKeys');
  if(id=='pad'&&hitP.size&&hitP.size<9)return u('blkPad');
  if(id=='pixels'&&S.scr&&S.scr<COLORS.length)return u('blkPix');return''}
 function det(c){const o=[];
  if(c.id=='keys'&&S.bk.length)o.push(u('kbBad')+': '+KF.filter(k=>S.bk.includes(k[0])).map(kname).join(', '));
- if(c.id=='health'){if(whole(S.pct,1,100)!==null)o.push(S.pct+'%');if(S.svc=='s')o.push('Service Recommended')}
+ if(c.id=='health'){if(whole(S.pct,1,100)!==null)o.push(S.pct+'%');if(S.svc=='s')o.push(u('svcS'))}
  if(c.id=='cycles'&&cycRate(S.cyc))o.push(S.cyc+' '+u('cycN'));
  if(S.n[c.id])o.push(S.n[c.id]);return o.join(' · ')}
 function cycRate(v){const n=whole(v,0,3000);if(n===null)return null;const r=u('cyc');let k=0;r.forEach((x,j)=>{if(n>=x[0])k=j});return{n,k,txt:r[k][1],st:k<2?'p':k<3?'m':'f'}}
@@ -404,9 +670,10 @@ function calc(){
   if(a=='f'&&c.crit)deal.push(c);else if(a!='p')neg.push(c)});
  const done=cnt.p+cnt.m+cnt.f,sc=max?Math.round(got/max*100):0,ok=sc>=85&&!cnt.f;
  let v;if(deal.length)v='Stop';else if(done<10)v='Wait';else if(sc<60)v='Bad';else if(pend.some(c=>c.id!='erase'))v='Lock';else if(pend.length)v=ok?'Near':'NearN';else v=ok?'Good':'Neg';
- const unv=C.filter(c=>['pixels','keys','pad','sound','cam'].includes(c.id)&&S.a[c.id]=='p'&&!S.t[c.id]);
+ const unv=C.filter(c=>['pixels','keys','pad','sound','cam','touch','sense'].includes(c.id)&&S.a[c.id]=='p'&&!S.t[c.id]);
  return{sc,cnt,deal,neg,pend,v,done,unv}}
 function zones(z){
+ if(D=='ip'){['screen','top','port','side','cam'].forEach(k=>$('zi-'+k).classList.toggle('on',z==k||(z=='top'&&k=='cam')));$('zi-back').style.fill=z=='back'?'var(--mint)':'';return}
  ['screen','kb','pad','cam','portl','portr'].forEach(k=>$('z-'+k).classList.toggle('on',z==k||(z=='port'&&(k=='portl'||k=='portr'))));
  $('z-body').style.fill=z=='body'?'var(--mint)':'';
  document.querySelector('.kbk').classList.toggle('on',z=='kb');
@@ -414,20 +681,26 @@ function zones(z){
 function renderList(){
  const groups=[...new Set(C.map(c=>c.g))];
  $('list').innerHTML=`<h3>${u('all')}</h3>`+groups.map(g=>`<h3>${gl(g)}</h3><div class="chips">${C.map((c,j)=>c.g==g?`<button class="chip${!home&&j==S.i?' cur':''}" data-j="${j}" type="button"><span class="dot ${S.a[c.id]||''}"></span>${j+1}. ${esc(L(c).t)}${c.crit&&!S.a[c.id]?'<b class="cx">!</b>':''}</button>`:'').join('')}</div>`).join('')+`<h3>${u('result')}</h3><div class="chips"><button class="chip${!home&&S.i==N?' cur':''}" data-j="${N}" type="button">${u('see')}</button></div>`}
-const nm=()=>MAC?'':`<p class="small warn" style="margin:0 0 10px">${u('notMac')}</p>`;
-const Q={pixels:'qPix',pad:'qPad',sound:'qSound',cam:'qCam'};
-const ask=id=>MAC&&S.t[id]?`<div class="q"><p>${u(Q[id])}</p><div class="row"><button class="btn" data-q="p" type="button">${u('qNo')}</button><button class="btn" data-q="f" type="button">${u('qYes')}</button></div></div>`:'';
+const nm=()=>here()?'':`<p class="small warn" style="margin:0 0 10px">${u('notMac')}</p>`;
+const Q={pixels:'qPix',pad:'qPad',sound:'qSound',cam:'qCam',sense:'qSense'};
+const ask=id=>here()&&S.t[id]?`<div class="q"><p>${u(D=='ip'&&id=='sound'?'qRec':Q[id])}</p><div class="row"><button class="btn" data-q="p" type="button">${u('qNo')}</button><button class="btn" data-q="f" type="button">${u('qYes')}</button></div></div>`:'';
 function tested(id){S.t[id]=1;save();const q=$('qb');if(q&&C[S.i]&&C[S.i].id==id)q.innerHTML=ask(id)}
 const krow=(r,o)=>`<div class="kr">${r.map(k=>`<div class="k${o}${hitK.has(k[0])?' hit':''}" data-c="${k[0]}" style="flex-grow:${k[2]||1}">${esc(k[1])}</div>`).join('')}</div>`;
 function toolHTML(c){
  const q=`<div id="qb">${ask(c.id)}</div>`;
- if(c.tool=='cap')return`<div class="tool"><label class="nl" for="pct">${u('capL')}</label><input id="pct" type="number" inputmode="numeric" min="1" max="100" value="${esc(S.pct)}"><div class="small" id="captxt" style="margin-top:6px"></div><div class="small" style="margin-top:12px">${u('capS')}</div><div class="seg" style="margin-top:6px"><button class="btn" data-svc="n" aria-pressed="${S.svc=='n'}" type="button">Normal</button><button class="btn" data-svc="s" aria-pressed="${S.svc=='s'}" type="button">Service Recommended</button></div></div>`;
+ if(c.tool=='cap')return`<div class="tool"><label class="nl" for="pct">${u('capL')}</label><input id="pct" type="number" inputmode="numeric" min="1" max="100" value="${esc(S.pct)}"><div class="small" id="captxt" style="margin-top:6px"></div><div class="small" style="margin-top:12px">${u('capS')}</div><div class="seg" style="margin-top:6px"><button class="btn" data-svc="n" aria-pressed="${S.svc=='n'}" type="button">${u('svcN')}</button><button class="btn" data-svc="s" aria-pressed="${S.svc=='s'}" type="button">${u('svcS')}</button></div></div>`;
  if(c.tool=='cyc')return`<div class="tool"><label class="nl" for="cyc">${u('cycL')}</label><input id="cyc" type="number" inputmode="numeric" min="0" max="3000" value="${esc(S.cyc)}"><div class="meter"><i id="cycbar"></i></div><div class="small" id="cyctxt">${u('vs')}</div></div>`;
  if(c.tool=='color')return`<div class="tool">${nm()}<div class="row"><button class="btn mint" id="startc" type="button">${u('startColor')}</button></div><div class="small" id="ctxt" style="margin-top:8px"></div>${q}</div>`;
  if(c.tool=='keys')return`<div class="tool">${nm()}<div id="kb" tabindex="0" aria-label="${u('kbTap')}">${krow(FROW,' opt')}${KEYS.map(r=>krow(r,'')).join('')}</div><div class="row" style="margin-top:10px;align-items:center;justify-content:space-between"><span class="small"><span id="kbn">${KF.filter(k=>hitK.has(k[0])).length}</span>/${KN} ${u('kbCount')}</span><button class="btn" id="kbr" type="button">${u('kbReset')}</button></div><div id="kbm"></div><p class="small" style="margin:10px 0 0">${u('kbOpt')}</p></div>`;
  if(c.tool=='pad')return`<div class="tool">${nm()}<div class="pad">${[...Array(9)].map((_,j)=>`<button type="button" data-p="${j}" class="${hitP.has(j)?'hit':''}">${j+1}</button>`).join('')}</div><div class="small" style="margin-top:8px"><span id="padn">${hitP.size}</span>/9 ${u('padCount')}</div>${q}</div>`;
  if(c.tool=='sound')return`<div class="tool">${nm()}<div class="row"><button class="btn" data-s="-1" type="button">${u('sL')}</button><button class="btn" data-s="1" type="button">${u('sR')}</button><button class="btn" data-s="0" type="button">${u('sB')}</button><button class="btn" data-s="w" type="button">${u('sW')}</button></div><p class="small" style="margin:14px 0 8px">${u('sInfo')}</p><button class="btn mint" id="sndgo" type="button">${u('sGo')}</button><div class="meter"><i id="lvl" style="background:var(--pass)"></i></div><div class="small" id="sndtxt" role="status"></div>${q}</div>`;
  if(c.tool=='cam')return`<div class="tool">${nm()}<video id="camv" autoplay muted playsinline></video><button class="btn mint" id="camgo" type="button">${u('camGo')}</button><div class="small" id="camtxt" role="status" style="margin-top:8px"></div>${q}</div>`;
+ if(c.tool=='imei')return`<div class="tool"><label class="nl" for="im1">${u('im1')}</label><input class="im" id="im1" type="text" inputmode="numeric" autocomplete="off" maxlength="20" value="${esc(S.im1)}"><label class="nl" for="im2">${u('im2')}</label><input class="im" id="im2" type="text" inputmode="numeric" autocomplete="off" maxlength="20" value="${esc(S.im2)}"><div class="small" id="imtxt" role="status"></div></div>`;
+ if(c.tool=='touch')return`<div class="tool">${nm()}<button class="btn mint" id="tgo" type="button">${u('tGo')}</button><div class="small" id="ttxt" role="status" style="margin-top:8px"></div></div>`;
+ if(c.tool=='cams')return`<div class="tool">${nm()}<video id="camv" autoplay muted playsinline></video><div class="row"><button class="btn mint" data-cam="environment" type="button">${u('cB')}</button><button class="btn mint" data-cam="user" type="button">${u('cF')}</button></div><div class="small" id="camtxt" role="status" style="margin-top:8px"></div>${q}</div>`;
+ if(c.tool=='rec')return`<div class="tool">${nm()}<p class="small" style="margin:0 0 8px">${u('rInfo')}</p><div class="row"><button class="btn" data-s="0" type="button">${u('rTone')}</button><button class="btn" data-s="w" type="button">${u('sW')}</button><button class="btn mint" id="recgo" type="button">${u('rGo')}</button></div><div class="small" id="rectxt" role="status" style="margin-top:8px"></div><audio id="recau" controls></audio>${q}</div>`;
+ if(c.tool=='sense')return`<div class="tool">${nm()}<button class="btn mint" id="sensego" type="button">${u('sGo2')}</button><div id="sbox"><div id="sdot"></div></div><div class="small" id="stxt" role="status"></div>${q}</div>`;
+ if(c.tool=='xfer')return xBox();
  return''}
 function keysUI(){const m=$('kbm');if(!m)return;const mis=missing();$('kbn').textContent=KN-mis.length;
  m.innerHTML=!mis.length?`<p class="small" style="margin:8px 0 0">${u('kbDone')}</p>`:mis.length>15?`<p class="small" style="margin:8px 0 0">${u('kbLeft')}: ${mis.length}</p>`:`<p class="small" style="margin:8px 0 0">${u('kbDead')}</p><div class="mk">${mis.map(k=>`<button type="button" data-dead="${k[0]}" aria-pressed="${S.bk.includes(k[0])}">${esc(kname(k))}</button>`).join('')}</div>`}
@@ -442,15 +715,15 @@ async function builtIn(kind,extra){let s=await getMedia({[kind]:extra||true});if
  const B=/facetime|built-?in|macbook/i;if(B.test(s.getTracks()[0].label))return s;
  const d=(await navigator.mediaDevices.enumerateDevices()).find(d=>d.kind==kind+'input'&&B.test(d.label));
  if(d){s.getTracks().forEach(t=>t.stop());s=await getMedia({[kind]:{...extra,deviceId:{exact:d.deviceId}}})}return s}
-async function camTest(){stopMedia();const run=mrun,out=$('camtxt'),v=$('camv');out.textContent=u('camWait');
- let s;try{s=await builtIn('video')}catch(e){if(run==mrun)out.textContent=mErr(e,'camNo');return}
+async function camTest(face){stopMedia();const run=mrun,out=$('camtxt'),v=$('camv');out.textContent=u('camWait');
+ let s;try{s=face?await getMedia({video:{facingMode:face}}):await builtIn('video')}catch(e){if(run==mrun)out.textContent=mErr(e,'camNo');return}
  if(run!=mrun){s.getTracks().forEach(t=>t.stop());return}
- ms=s;v.srcObject=s;v.style.display='block';
+ ms=s;v.srcObject=s;v.style.display='block';v.style.transform=face=='environment'?'none':'';
  const cv=document.createElement('canvas');cv.width=64;cv.height=48;const x=cv.getContext('2d',{willReadFrequently:true});let last=null,k=0,dark=0,still=0;
  mt=setInterval(()=>{if(v.readyState<2)return;x.drawImage(v,0,0,64,48);const d=x.getImageData(0,0,64,48).data;let sum=0,hi=0,diff=0;
   for(let j=0;j<d.length;j+=4){const y=(d[j]+d[j+1]+d[j+2])/3;sum+=y;if(y>hi)hi=y;if(last)diff+=Math.abs(d[j]-last[j])+Math.abs(d[j+1]-last[j+1])+Math.abs(d[j+2]-last[j+2])}
   last=d;k++;if(k<=3)return;if(sum/3072<10&&hi<40)dark++;if(!diff)still++;
-  if(k==11){clearInterval(mt);const bad=dark>=6?'camBlack':still>=8?'camFrz':'';out.textContent=u(bad||'camOk')+' ('+s.getTracks()[0].label+')';if(!bad&&MAC)tested('cam')}},400)}
+  if(k==11){clearInterval(mt);const bad=dark>=6?'camBlack':still>=8?'camFrz':'';out.textContent=u(bad||'camOk')+' ('+s.getTracks()[0].label+')';if(bad||!here())return;if(!face)tested('cam');else{S.t['cam-'+face]=1;if(S.t['cam-user']&&S.t['cam-environment'])tested('cam');else{save();out.textContent+='. '+u('cLeft')}}}},400)}
 async function sndTest(){stopMedia();const run=mrun,out=$('sndtxt'),lvl=$('lvl'),b=$('sndgo');out.textContent=u('sRun');b.disabled=true;
  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();
   const s=await builtIn('audio',{echoCancellation:false,noiseSuppression:false,autoGainControl:false});
@@ -471,12 +744,13 @@ function renderStep(){
  $('card').innerHTML=`<div class="meta"><span class="tag">${u('step')} ${S.i+1}/${N}</span><span>${gl(c.g)}</span></div>
  <h2>${esc(l.t)}</h2>${c.crit?`<div class="crit"><b>!</b><span>${u('crit')}</span></div>`:''}
  <p class="why">${esc(l.why)}</p><h4>${u('how')}</h4><ol class="how">${l.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+ ${c.url?`<p style="margin:12px 0 0"><a href="${c.url}" target="_blank" rel="noopener">${c.url.replace('https://','')}</a></p>`:''}
  ${c.link?`<p style="margin:12px 0 0"><a href="https://checkcoverage.apple.com" target="_blank" rel="noopener">checkcoverage.apple.com</a></p>`:''}
  ${macNote(c.id)}${toolHTML(c)}
  <div class="ans${c.crit?' three':''}" role="group">${(c.crit?['p','f','s']:['p','m','f','s']).map(k=>`<button type="button" class="${k}" data-a="${k}" aria-pressed="${a==k}"><span class="dot ${k}"></span>${u(k)}</button>`).join('')}</div><p class="src" id="src" role="status"></p>
  <label class="nl" for="note">${u('note')}</label><textarea id="note" rows="1" placeholder="${u('notePh')}">${esc(S.n[c.id]||'')}</textarea>
  <div class="nav"><button class="btn" id="prev" type="button"${S.i?'':' disabled'}>${u('back')}</button><button class="btn solid" id="nxt" type="button">${S.i==N-1?u('see'):u('next')}</button></div>`;
- if(c.tool=='cyc')showCyc();if(c.tool=='cap')showCap();if(c.tool=='keys')keysUI();if(c.tool=='color')showScr();updSrc()}
+ if(c.tool=='cyc')showCyc();if(c.tool=='cap')showCap();if(c.tool=='keys')keysUI();if(c.tool=='color')showScr();if(c.tool=='imei')showIm();if(c.tool=='touch')showTouch();updSrc()}
 function updSrc(m){const e=$('src'),c=C[S.i];if(!e||!c)return;e.classList.toggle('warn',!!m);e.textContent=m||(S.a[c.id]?u({auto:'srcA',mac:'srcS'}[S.src[c.id]]||'srcM'):'')}
 function updAns(){const c=C[S.i];if(!c||home)return;document.querySelectorAll('.ans button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==S.a[c.id]));$('bar').style.width=Object.keys(S.a).length/N*100+'%';updSrc();renderList()}
 function showScr(){const t=$('ctxt');if(t)t.textContent=!S.scr?'':S.scr<COLORS.length?`${u('colorPart')}: ${S.scr}/${COLORS.length}`:u('colorDone')}
@@ -495,28 +769,39 @@ function renderRes(){
  ${R.unv.length?`<div><h3>${u('unvH')}</h3><div class="chips" style="margin-top:8px">${R.unv.map(c=>`<button class="chip" type="button" data-j="${C.indexOf(c)}"><span class="dot p"></span>${esc(L(c).t)}</button>`).join('')}</div></div>`:''}
  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn solid" id="copy" type="button">${u('copy')}</button><button class="btn" id="back2" type="button">${u('edit')}</button><button class="btn" id="reset" type="button">${u('again')}</button></div>
  <textarea id="copyout" readonly aria-label="${u('copy')}"></textarea>
- <div class="tips"><h3 style="margin-top:12px;font-size:18px">${u('tipsH')}</h3><ul>${u('tips').map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>`}
-function renderHome(){const n=Object.keys(S.a).length;zones('none');$('cap').textContent='MacBook';
- $('card').innerHTML=n?`<h2>${u('hOld')}</h2><p class="why">${u('hOldT')}</p><p style="margin:0 0 4px"><b>${u('hAns')}: ${n}/${N}</b></p>${S.ts?`<p class="small" style="margin:0">${u('hTs')}: ${esc(new Date(S.ts).toLocaleString(S.lang=='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'}))}</p>`:''}<div class="nav"><button class="btn" id="reset" type="button">${u('hNew')}</button><button class="btn solid" id="cont" type="button">${u('hCont')}</button></div>`+cmdBox()
- :`<h2>${u('hNew')}</h2><p class="why">${u('hNewT')}</p><ol class="how">${u('hL').map(t=>`<li>${t}</li>`).join('')}</ol><div class="nav"><button class="btn solid" id="cont" type="button">${u('hGo')}</button></div>`+cmdBox()}
+ <div class="tips"><h3 style="margin-top:12px;font-size:18px">${u('tipsH')}</h3><ul>${u('tips').map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>${coffee()}</div>`}
+function renderHome(){const n=Object.keys(S.a).length;zones('none');$('cap').textContent=D=='ip'?'iPhone':'MacBook';
+ const bad=xErr?`<div class="crit" role="alert"><b>!</b><span>${u('xBad')}</span></div>`:'';
+ $('card').innerHTML=bad+(n?`<h2>${u('hOld')}</h2><p class="why">${u('hOldT')}</p><p style="margin:0 0 4px"><b>${u('hAns')}: ${n}/${N}</b></p>${S.ts?`<p class="small" style="margin:0">${u('hTs')}: ${esc(new Date(S.ts).toLocaleString(S.lang=='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'}))}</p>`:''}<div class="nav"><button class="btn" id="reset" type="button">${u('hNew')}</button><button class="btn solid" id="cont" type="button">${u('hCont')}</button></div>`+(D=='ip'?openBox():cmdBox())
+ :`<h2>${u('hNew')}</h2><p class="why">${u('hNewT')}</p><ol class="how">${u('hL').map(t=>`<li>${t}</li>`).join('')}</ol><div class="nav"><button class="btn solid" id="cont" type="button">${u('hGo')}</button></div>`+(D=='ip'?openBox():cmdBox()))}
 function render(){
- stopMedia();
+ stopMedia();if(sOff)sOff();if(tg){tg.end();tg=null}
  document.documentElement.lang=S.lang=='bn'?'bn':'en';
- ['ttl','sub','lang','hint'].forEach(k=>$(k).textContent=u(k));
+ ['ttl','sub','lang','hint'].forEach(k=>$(k).textContent=u(!D&&k=='ttl'?'pTtl':!D&&k=='sub'?'pSub':k));$('dev').textContent='⇄ '+u('other');
+ $('svgm').style.display=D=='ip'?'none':'';$('svgi').style.display=D=='ip'?'':'none';document.body.classList.toggle('pick',!D);
  const done=Object.keys(S.a).length;$('bar').style.width=done/N*100+'%';
- document.body.classList.toggle('home',home);armed=0;imp?renderImp():home?renderHome():S.i>=N?renderRes():renderStep();renderList()}
+ document.body.classList.toggle('home',home);armed=0;!D?renderPick():imp?imp.x?renderX():renderImp():home?renderHome():S.i>=N?renderRes():renderStep();renderList()}
 function go(j){home=false;S.i=Math.max(0,Math.min(N,j));save();render();$('card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function copyText(){const R=calc(),en=S.lang=='en';const lines=[u('ttl'),...(S.mac?macRows(S.mac).map(r=>r.join(': ')).concat(''):[]),`${u('score')}: ${R.done<10?'-':R.sc} · ${u('v'+R.v)}`];
  if(R.deal.length){lines.push('',u('dealH')+':');R.deal.forEach(c=>lines.push('- '+L(c).issue+(det(c)?` (${det(c)})`:'')))}
  lines.push('',u('negH')+':');if(!R.neg.length)lines.push(u('negE'));R.neg.forEach(c=>lines.push('- '+L(c).issue+(det(c)?` (${det(c)})`:'')));if(R.pend.length){lines.push('',u('pendH')+':');R.pend.forEach(c=>lines.push('- '+L(c).t))}
- if(S.cyc&&!S.mac)lines.push('',(en?'Battery cycles: ':'ব্যাটারি সাইকেল: ')+S.cyc);return lines.join('\n')}
+ if(D=='ip'&&luhn(digits(S.im1)))lines.push('','IMEI: '+digits(S.im1));if(S.cyc&&!S.mac)lines.push('',(en?'Battery cycles: ':'ব্যাটারি সাইকেল: ')+S.cyc);return lines.join('\n')}
 function tone(pan,f1,f2,dur){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(f1,t);if(f2!=f1)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.05);g.gain.setValueAtTime(.35,t+dur-.1);g.gain.linearRampToValueAtTime(0,t+dur);let n=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p);n=p}o.connect(g);n.connect(ac.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
-function ovShow(){const ov=$('ov');if(ci>=COLORS.length){ov.style.display='none';ci=-1;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}showScr();if(S.scr>=COLORS.length)tested('pixels');else if(MAC&&S.a.pixels=='p')dropA('pixels');else save();return}S.scr=Math.max(S.scr,ci+1);ov.style.display='block';ov.style.background=COLORS[ci];$('ovp').style.display=ci==0?'block':'none'}
+function ovShow(){const ov=$('ov');if(ci>=COLORS.length){ov.style.display='none';ci=-1;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}showScr();if(S.scr>=COLORS.length)tested('pixels');else if(here()&&S.a.pixels=='p')dropA('pixels');else save();return}S.scr=Math.max(S.scr,ci+1);ov.style.display='block';ov.style.background=COLORS[ci];$('ovp').style.display=ci==0?'block':'none'}
 function ovEnd(){ci=COLORS.length;ovShow()}
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,#ov,#kb');if(!t)return;
  if(t.id=='ov'){ci++;ovShow();return}
- if(t.id=='lang'){S.lang=S.lang=='bn'?'en':'bn';save();render();return}
+ if(t.id=='tgx'){touchEnd();return}
+ if(t.dataset.dev){location.hash=HASH[t.dataset.dev];return}
+ if(t.id=='dev'){location.hash=HASH[D=='ip'?'mac':'ip'];return}
+ if(t.id=='lang'){S.lang=S.lang=='bn'?'en':'bn';try{localStorage.setItem('mbi-lang',S.lang)}catch(e){}if(imp&&imp.x)imp.x.lang=S.lang;if(Object.keys(S.a).length)save();render();return}
+ if(t.dataset.cam){camTest(t.dataset.cam);return}
+ if(t.id=='tgo'){touchStart();return}
+ if(t.id=='recgo'){recTest();return}
+ if(t.id=='sensego'){senseTest();return}
+ if(t.id=='xgo'){const x=imp.x;imp=null;load(x);const j=C.findIndex(c=>!S.a[c.id]);go(j<0?N:j);return}
+ if(t.id=='xcopy'){const l=xLink();try{navigator.clipboard.writeText(l).then(()=>{t.textContent=u('copied')},()=>prompt('',l))}catch(e){prompt('',l)}return}
  if(t.dataset.j!==undefined){go(+t.dataset.j);return}
  if(t.dataset.a){const c=C[S.i],b=t.dataset.a=='p'?block(c.id):'';if(b)updSrc(b);else setA(c.id,t.dataset.a,'me');return}
  if(t.dataset.q){setA(C[S.i].id,t.dataset.q,'auto');return}
@@ -534,13 +819,14 @@ document.addEventListener('click',e=>{
  if(t.id=='back2'){go(0);return}
  if(t.id=='startc'){ci=0;$('ovp').textContent=u('ovp');ovShow();try{const ov=$('ov');ov.requestFullscreen&&ov.requestFullscreen().catch(()=>{})}catch(e){}return}
  if(t.id=='kbr'){hitK.clear();S.bk=[];S.t.keys=0;if(S.src.keys=='auto')dropA('keys');else save();render();return}
- if(t.dataset.p!==undefined){const j=+t.dataset.p;if(e.pointerType=='touch')return;hitP.add(j);t.classList.add('hit');$('padn').textContent=hitP.size;if(MAC&&hitP.size==9)tested('pad');else if(MAC&&S.a.pad=='p')dropA('pad');else save();return}
+ if(t.dataset.p!==undefined){const j=+t.dataset.p;if(e.pointerType=='touch')return;hitP.add(j);t.classList.add('hit');$('padn').textContent=hitP.size;if(here()&&hitP.size==9)tested('pad');else if(here()&&S.a.pad=='p')dropA('pad');else save();return}
  if(t.dataset.s!==undefined){const s=t.dataset.s;s=='w'?tone(0,80,4000,4):tone(+s,440,440,1.2);return}
  if(t.id=='copy'){const txt=copyText(),out=$('copyout');const fb=()=>{out.style.display='block';out.value=txt;out.select();t.textContent=u('copyFail')};try{navigator.clipboard.writeText(txt).then(()=>{t.textContent=u('copied')},fb)}catch(err){fb()}return}
  if(t.id=='reset'){if(!armed){armed=1;t.textContent=u('againSure');return}S=fresh(S.lang);hitK.clear();hitP.clear();save();home=true;render();return}
 });
 document.addEventListener('input',e=>{
  if(e.target.id=='note'){const c=C[S.i];if(c){S.n[c.id]=e.target.value;save()}}
+ if(e.target.id=='im1'||e.target.id=='im2'){S[e.target.id]=e.target.value;const a=digits(S.im1);grade('imei',luhn(a)&&a==digits(S.im2)?'p':'');showIm()}
  if(e.target.id=='cyc'){S.cyc=e.target.validity.badInput?'x':e.target.value;const r=cycRate(S.cyc);grade('cycles',r&&r.st);showCyc()}
  if(e.target.id=='pct'){S.pct=e.target.validity.badInput?'x':e.target.value;const r=capRate();grade('health',r&&r.st);showCap()}
 });
@@ -552,9 +838,9 @@ window.addEventListener('keydown',e=>{
 // macOS reports Caps Lock as keydown when it turns on and only keyup when it turns off.
 window.addEventListener('keyup',e=>{if(e.code=='CapsLock'&&!home&&S.i<N&&C[S.i].tool=='keys'&&!hitK.has(e.code)){hitK.add(e.code);const el=document.querySelector('.k[data-c="CapsLock"]');if(el)el.classList.add('hit');keysGrade()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&ci>=0&&ci<COLORS.length)ovEnd()});
-window.addEventListener('hashchange',()=>{if(takeHash())render()});
+window.addEventListener('hashchange',()=>{if(takeHash()){render();return}if(route()!=D){setDev(route());render();scrollTo(0,0)}});
 function start(d){
- try{const x=d&&d.a?d:JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.a){S=Object.assign(S,x);hitK=new Set(S.hk);hitP=new Set(S.hp);if(d&&d.a)home=false}}catch(e){}
+ if(d&&d.a){D=d.dev=='ip'?'ip':'mac';C=D=='ip'?CI:CM;N=C.length;load(d);home=false}else setDev(route());
  takeHash();
  render()}
 const h=window.claude&&window.claude.hot;

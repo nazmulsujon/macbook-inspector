@@ -1,9 +1,11 @@
-# MacBook inspector
+# iPhone and MacBook inspector
 
-A step-by-step checklist for inspecting a used MacBook Air or MacBook Pro before you pay for it. In Bangla, with an English toggle.
+A free step-by-step checklist for inspecting a used iPhone, MacBook Air or MacBook Pro before you pay for it. In Bangla, with an English toggle. Pick the device on the first screen, or link straight to `#iphone` or `#mac`.
 
 - Each check explains why it matters and where to click in macOS
-- Built-in screen colour, keyboard, trackpad, speaker, microphone and camera tests that feed the result
+- iPhone: IMEI match, touch grid, front and back camera, record and play back, motion sensor and screen colour tests, run in Safari on the phone being bought
+- iPhone: a QR code moves the result to your own phone before the final erase
+- MacBook: built-in screen colour, keyboard, trackpad, speaker, microphone and camera tests that feed the result
 - It never says "Good to buy" while a lock or ownership check is missing
 - Answers and notes are saved only in your own browser (localStorage)
 
