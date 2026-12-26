@@ -164,10 +164,26 @@ body.home .hint,body.home .list{display:none}
 .tips{border-top:1px solid var(--line);padding-top:8px}.tips ul{padding-inline-start:1.2em;margin:8px 0}.tips li{margin:6px 0}
 #copyout{width:100%;min-height:120px;margin-top:8px;display:none;font-size:15px;font-family:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px}
 .cof .btn{margin-top:8px}
+/* floating coffee button: a short hop every few seconds, still while hovered, focused or after the bubble is closed */
+#fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:12px}
+#fab[hidden]{display:none}
+#fab .go{position:relative;width:60px;height:60px;border-radius:50%;background:#ffd23f;color:#3b2100;display:grid;place-items:center;box-shadow:0 6px 20px #0005;animation:hop 5s 1.5s infinite}
+#fab .go svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fab .st{animation:steam 2.4s infinite}#fab .st+.st{animation-delay:.5s}
+#fab .go::after{content:"";position:absolute;top:1px;right:1px;width:15px;height:15px;border-radius:50%;background:#e02f37;border:2.5px solid #fff}
+#fab .say{position:relative;background:#fff;color:#0c1f17;border-radius:14px;box-shadow:0 6px 24px #0004;display:flex;align-items:center;animation:pop .45s 3s cubic-bezier(.3,1.5,.6,1) both}
+#fab .say::after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;background:#fff;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+#fab .say a{padding:9px 0 9px 15px;text-decoration:none;line-height:1.35;font-size:15px}#fab .say b{display:block;font:700 17px/1.35 var(--head)}
+#fab .say button{border:0;background:none;width:44px;height:44px;font-size:20px;line-height:1;color:#50635a;z-index:1}
+#fab.off .say{display:none}#fab.off .go,#fab.off .st,#fab:is(:hover,:focus-within) .go{animation:none}#fab.off .go::after{display:none}
+@keyframes hop{0%,24%,100%{transform:none}5%{transform:translateY(-20px) scale(.97,1.04)}10%{transform:translateY(0) scale(1.07,.92)}14%{transform:translateY(-9px)}18%{transform:translateY(0) scale(1.03,.97)}21%{transform:translateY(-3px)}}
+@keyframes steam{0%,100%{opacity:.25;transform:translateY(1px)}50%{opacity:1;transform:translateY(-1px)}}
+@keyframes pop{from{opacity:0;transform:translateX(16px) scale(.8);visibility:hidden}}
+body:is(.home,.pick):not(.nofab) main,body.done:not(.nofab) main{padding-bottom:96px}
 /* landing */
 body.pick{--gut:max(20px,calc((100vw - 1160px)/2))}
 body.pick :is(.side,#dev,.prog,.ttls){display:none}body.pick .top{justify-content:space-between;max-width:1192px}
-body.pick main{display:block;max-width:none;padding:0}
+body.pick:not(#x) main{display:block;max-width:none;padding:0}body.pick:not(.nofab) .foot{padding-bottom:100px}
 body.pick .card{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
 .sec{padding:clamp(52px,7vw,88px) var(--gut)}
 .sec>h2{font-size:clamp(28px,4.2vw,44px);max-width:20em;margin:0 0 12px}.sec>.lead{color:var(--soft);max-width:60ch;margin:0 0 32px;font-size:18px}
@@ -210,6 +226,7 @@ body.pick .card{background:none;border:0;border-radius:0;box-shadow:none;padding
 :lang(bn) .hero h1{line-height:1.27}:lang(bn) :is(.card h2,.sec>h2,.score .v h2){line-height:1.32}
 /* Phones: the step comes first, the drawing only on the start screen, and Back/Next stay in reach. */
 @media(max-width:899px){.side{display:contents}.card{order:1}.list{order:2;margin-top:0}.hint{order:3;margin:0 2px}main{padding:12px 12px max(32px,env(safe-area-inset-bottom))}
+body.step #fab,body.step #fab .say{display:none}
 body:not(.home) .art{display:none}.top{padding:6px 14px;gap:8px}.ttls{border:0;padding:0;margin:0}.ttls p{display:none}body:not(.pick) #logo span{display:none}#lang,#dev{padding:6px 10px;font-size:14px}
 body:not(.home) .nav{position:sticky;bottom:0;z-index:2;background:var(--card);margin-bottom:-10px;padding:10px 0 max(10px,env(safe-area-inset-bottom))}.nav .btn{flex:1 1 120px}
 .hero{gap:36px}.score:not(.ph .score){justify-content:center;text-align:center}}
@@ -252,6 +269,7 @@ body:not(.home) .nav{position:sticky;bottom:0;z-index:2;background:var(--card);m
   </div>
   <section class="card" id="card"></section>
 </main>
+<aside id="fab" hidden></aside>
 <div id="ov" role="dialog" aria-label="Screen colour test"><p id="ovp"></p></div>
 
 <script>
@@ -342,7 +360,7 @@ tGo:'টাচ টেস্ট শুরু করুন',tHow:'আঙুল ন
 rTone:'টোন বাজান',rGo:'৪ সেকেন্ড রেকর্ড করুন',rRun:'রেকর্ড হচ্ছে, কথা বলুন…',rPlay:'এবার শুনুন। শেষ পর্যন্ত শুনলে প্রশ্ন আসবে।',rInfo:'সাইলেন্ট মোড বন্ধ করুন, ভলিউম বাড়ান।',rNo:'এই ব্রাউজারে রেকর্ড করা যায় না। Voice Memos অ্যাপে রেকর্ড করে শুনুন।',qRec:'শব্দ খরখরে, খুব আস্তে বা অস্পষ্ট লেগেছে?',
 cF:'সামনের ক্যামেরা',cB:'পেছনের ক্যামেরা',cLeft:'এবার অন্য ক্যামেরাটাও চালান।',
 sGo2:'সেন্সর টেস্ট শুরু করুন',sTilt:'ফোনটা ডানে-বাঁয়ে আর সামনে-পেছনে কাত করুন…',sDone:'মোশন সেন্সর কাজ করছে',sNone:'সেন্সর থেকে সাড়া আসেনি। অনুমতি দিয়ে আবার চালান।',qSense:'কলের সময় কানের কাছে ধরলে স্ক্রিন জ্বলেই থাকে?',
-cofH:'কাজে লেগেছে?',cofT:'টুলটা ফ্রি। আপনার উপকার হয়ে থাকলে চাইলে এক কাপ কফি খাওয়াতে পারেন।',cofB:'Buy me a coffee'});
+cofH:'কাজে লেগেছে?',cofT:'টুলটা ফ্রি। আপনার উপকার হয়ে থাকলে চাইলে এক কাপ কফি খাওয়াতে পারেন।',cofB:'Buy me a coffee',fabQ:'সত্যিই কি কাজে লেগেছে?',fabT:'তাহলে এক কাপ কফি খাওয়ান',fabX:'বন্ধ করুন'});
 Object.assign(U.en,{other:'iPhone',svcN:'Normal',svcS:'Service Recommended',
 pTtl:'iPhone and MacBook inspector',pSub:'Check a used device step by step before you pay',pH:'What are you buying?',pT:'Pick one and the right checks will start.',pI:'Locks, IMEI, battery, screen, cameras',pM:'Locks, battery, screen, keyboard, ports',pOld:'In progress',pFoot:'Free, no sign-in. Your answers stay in your browser. Not made or endorsed by Apple.',
 openH:'Open it on the iPhone you\'re buying',openT:'Scan this code with that iPhone\'s camera and the page opens there.',
@@ -352,7 +370,7 @@ tGo:'Start the touch test',tHow:'Rub the whole screen without lifting your finge
 rTone:'Play a tone',rGo:'Record for 4 seconds',rRun:'Recording, say something…',rPlay:'Now listen. A question appears once it has played to the end.',rInfo:'Turn silent mode off and the volume up.',rNo:'This browser can\'t record. Record and play something in the Voice Memos app instead.',qRec:'Did it sound crackly, very quiet or unclear?',
 cF:'Front camera',cB:'Back camera',cLeft:'Now run the other camera too.',
 sGo2:'Start the sensor test',sTilt:'Tilt the phone left and right, then forward and back…',sDone:'The motion sensors work',sNone:'No signal from the sensors. Allow access and try again.',qSense:'Does the screen stay on when you hold the phone to your ear in a call?',
-cofH:'Did this help?',cofT:'This tool is free. If it was useful, you can buy me a coffee.',cofB:'Buy me a coffee'});
+cofH:'Did this help?',cofT:'This tool is free. If it was useful, you can buy me a coffee.',cofB:'Buy me a coffee',fabQ:'Did this really help?',fabT:'Then buy me a coffee',fabX:'Close'});
 Object.assign(G,{test:['স্ক্রিন, ক্যামেরা, সাউন্ড','Screen, cameras and sound']});
 const CM=[
 {id:'papers',g:'papers',z:'body',w:1,
@@ -741,6 +759,11 @@ const ic=(k,s='')=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${s}>$
 const ring=(n,p,t)=>`<div class="ring" style="--p:${p}"><svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="68"/>${p?'<circle cx="74" cy="74" r="68" pathLength="100"/>':''}</svg><div class="n">${n}</div>${t?`<div class="t">${t}</div>`:''}</div>`;
 let tab='ip';
 const checks=()=>{const X=tab=='ip'?CI:CM;return`<div class="tabs" role="group">${[['ip','iPhone'],['mac','MacBook']].map(t=>`<button type="button" data-tab="${t[0]}" aria-pressed="${tab==t[0]}">${t[1]}</button>`).join('')}</div><div class="grp">${[...new Set(X.map(c=>c.g))].map(g=>`<section><h3>${gl(g,tab)}</h3><ul>${X.filter(c=>c.g==g).map(c=>`<li>${c.crit?ic('alert',' style="color:var(--red)"'):ic('check')}<span>${esc(L(c).t)}</span></li>`).join('')}</ul></section>`).join('')}</div>`};
+// The floating button is only redrawn when the language changes, so its animation doesn't restart on every tap.
+let fabOff=false;try{fabOff=localStorage.getItem('mbi-fab')=='off'}catch(e){}
+function fab(){const f=$('fab');document.body.classList.toggle('nofab',!COFFEE);document.body.classList.toggle('step',!!D&&!home&&S.i<N);document.body.classList.toggle('done',!!D&&!home&&S.i>=N);
+ f.hidden=!COFFEE;f.classList.toggle('off',fabOff);if(!COFFEE||f.dataset.l==S.lang)return;f.dataset.l=S.lang;const a=`href="${esc(COFFEE)}" target="_blank" rel="noopener"`;f.setAttribute('aria-label',u('cofB'));
+ f.innerHTML=`<div class="say"><a ${a}><b>${u('fabQ')}</b>${u('fabT')}</a><button id="fabx" type="button" aria-label="${u('fabX')}">×</button></div><a class="go" ${a} aria-label="${u('cofB')}" title="${u('cofB')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path class="st" d="M8.5 7c-1-1.2 1-2 0-3.5"/><path class="st" d="M12.5 7c-1-1.2 1-2 0-3.5"/></svg></a>`}
 function renderPick(){const n=d=>{const x=read(keyOf(d));return x&&x.a?Object.keys(x.a).length:0};
  const b=(d,name,t,svg)=>`<button class="pk" type="button" data-dev="${d}"><svg class="d" viewBox="0 0 80 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5">${svg}</svg><span><b>${name}</b><em>${u(t)}</em>${n(d)?`<em class="go">${u('pOld')}: ${n(d)}/23</em>`:''}</span>${ic('arrow')}</button>`;
  $('card').innerHTML=`<section class="hero"><div><h1>${u('hT')}</h1><p class="lead">${u('hS')}</p><h2>${u('pH')}</h2><div class="pks">${b('ip','iPhone','pI','<rect x="25" y="3" width="30" height="58" rx="7"/><path d="M35 9h10" stroke-linecap="round"/>')}${b('mac','MacBook','pM','<rect x="13" y="9" width="54" height="36" rx="4"/><path d="M4 53h72" stroke-linecap="round"/>')}</div><ul class="facts">${u('fcts').map(t=>`<li>${ic('check')}${t}</li>`).join('')}</ul></div>
@@ -884,7 +907,7 @@ function render(){
  ['ttl','sub','lang','hint'].forEach(k=>$(k).textContent=u(!D&&k=='ttl'?'pTtl':!D&&k=='sub'?'pSub':k));$('dev').textContent='⇄ '+u('other');$('card').toggleAttribute('aria-live',!!D);if(D)$('card').setAttribute('aria-live','polite');
  $('svgm').style.display=D=='ip'?'none':'';$('svgi').style.display=D=='ip'?'':'none';document.body.classList.toggle('pick',!D);
  const done=Object.keys(S.a).length;$('bar').style.width=done/N*100+'%';
- document.body.classList.toggle('home',home);armed=0;!D?renderPick():imp?imp.x?renderX():renderImp():home?renderHome():S.i>=N?renderRes():renderStep();renderList()}
+ document.body.classList.toggle('home',home);armed=0;!D?renderPick():imp?imp.x?renderX():renderImp():home?renderHome():S.i>=N?renderRes():renderStep();renderList();fab()}
 function go(j){home=false;S.i=Math.max(0,Math.min(N,j));save();render();$('card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function copyText(){const R=calc(),en=S.lang=='en';const lines=[u('ttl'),...(S.mac?macRows(S.mac).map(r=>r.join(': ')).concat(''):[]),`${u('score')}: ${R.done<10?'-':R.sc} · ${u('v'+R.v)}`];
  if(R.deal.length){lines.push('',u('dealH')+':');R.deal.forEach(c=>lines.push('- '+L(c).issue+(det(c)?` (${det(c)})`:'')))}
@@ -896,6 +919,7 @@ function ovEnd(){ci=COLORS.length;ovShow()}
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,#ov,#kb');if(!t)return;
  if(t.id=='ov'){ci++;ovShow();return}
+ if(t.id=='fabx'){fabOff=true;try{localStorage.setItem('mbi-fab','off')}catch(x){}fab();return}
  if(t.id=='tgx'){touchEnd();return}
  if(t.dataset.tab){tab=t.dataset.tab;$('checks').innerHTML=checks();$('checks').querySelector(`[data-tab=${tab}]`).focus({preventScroll:true});return}
  if(t.dataset.dev){location.hash=HASH[t.dataset.dev];return}
