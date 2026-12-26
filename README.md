@@ -3,7 +3,8 @@
 A step-by-step checklist for inspecting a used MacBook Air or MacBook Pro before you pay for it. In Bangla, with an English toggle.
 
 - Each check explains why it matters and where to click in macOS
-- Built-in screen colour, keyboard, trackpad and speaker tests
+- Built-in screen colour, keyboard, trackpad, speaker, microphone and camera tests that feed the result
+- It never says "Good to buy" while a lock or ownership check is missing
 - Answers and notes are saved only in your own browser (localStorage)
 
 ## Use it
@@ -11,6 +12,18 @@ A step-by-step checklist for inspecting a used MacBook Air or MacBook Pro before
 Open `index.html` in any modern browser. There is nothing to install and no build step.
 
 Fonts load from Google Fonts when you are online; offline, the page falls back to system fonts.
+
+## Mac check script (beta)
+
+`check.sh` reads the model, storage, battery, lock and management status from a Mac and runs a 2-minute load test. Run it in Terminal on the MacBook:
+
+```sh
+curl -fsSL https://macbook-inspector.vercel.app/check.sh | bash
+```
+
+Add `-s -- --quick` after `bash` to skip the load test. It only uses tools that ship with macOS, never asks for a password, installs nothing and sends nothing; the result is printed in the Terminal window. [Read the script](check.sh) before you run it.
+
+Results are not imported into the page yet.
 
 ## Deploy it
 
