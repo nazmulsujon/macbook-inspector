@@ -23,7 +23,7 @@ curl -fsSL https://macbook-inspector.vercel.app/check.sh | bash
 
 Add `-s -- --quick` after `bash` to skip the load test. It only uses tools that ship with macOS, never asks for a password, installs nothing and sends nothing; the result is printed in the Terminal window. [Read the script](check.sh) before you run it.
 
-Results are not imported into the page yet.
+When it finishes, scan the QR code it draws with your phone (or open the link it prints). The page then fills in the Activation Lock, management, firmware, battery health and cycle count steps, and shows the model, storage and other details next to the steps you check yourself. The result travels in the part of the link after `#`, which browsers do not send to the server. A filled-in result never replaces erasing the Mac in front of you.
 
 ## Deploy it
 

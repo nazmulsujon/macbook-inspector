@@ -99,6 +99,12 @@ input[type=number]{font:600 22px Inter,sans-serif;width:9em;max-width:100%;paddi
 .q{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.q p{margin:0 0 8px;font-weight:600}
 #camv{display:none;width:100%;max-width:420px;border-radius:12px;background:#000;transform:scaleX(-1);margin-bottom:10px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mac{margin:16px 0 4px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.mac h4{margin:0 0 6px}.mac p{margin:4px 0}
+.mac dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}.mac dt{color:var(--soft)}.mac dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+details.tool summary{cursor:pointer;font-weight:600;min-height:28px}
+.cmd{display:block;padding:10px 12px;margin:8px 0;user-select:all}
+#code{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;margin-bottom:8px}
 body.home .hint,body.home .list{display:none}
 .chip .cx{color:var(--red)}
 .score .n{font:700 clamp(64px,14vw,112px)/.9 "Space Grotesk",sans-serif}
@@ -178,7 +184,18 @@ qPix:'কোনো রঙে স্থির বিন্দু, দাগ ব�
 camGo:'ক্যামেরা চালু করুন',camWait:'ক্যামেরা দেখা হচ্ছে, সামনে একটু নড়ুন…',camOk:'ক্যামেরা চলছে, ছবি আসছে',camBlack:'ছবি পুরো কালো। লেন্স ঢাকা কিনা আর ঘরে আলো আছে কিনা দেখে আবার চালান। তারপরও কালো হলে "সমস্যা" দিন।',camFrz:'ছবি আটকে আছে। আবার চালান, একই হলে "সমস্যা" দিন।',camNo:'কোনো ক্যামেরা পাওয়া যায়নি। আবার চেষ্টা করেও না পেলে "সমস্যা" দিন।',micNo:'কোনো মাইক্রোফোন পাওয়া যায়নি। আবার চেষ্টা করেও না পেলে "সমস্যা" দিন।',deny:'ব্রাউজারে অনুমতি দেওয়া হয়নি। Allow দিয়ে আবার চালান।',busy:'চালু করা গেল না। অন্য কোনো অ্যাপ ব্যবহার করছে কিনা দেখে আবার চালান।',
 sGo:'অটো টেস্ট: স্পিকার আর মাইক',sInfo:'চুপচাপ জায়গায়, ভলিউম মাঝামাঝির উপরে রেখে চালান। হেডফোন বা ইয়ারবাড খুলে রাখুন।',sRun:'শোনা হচ্ছে, চুপ থাকুন…',sOk:'মাইক দুই স্পিকারের টোনই শুনেছে',sBad:'মাইক এই স্পিকারের টোন শোনেনি:',sTry:'ভলিউম বাড়িয়ে আবার চালান। বাটন চেপে নিজের কানেও শুনে দেখুন।',
 capL:'Maximum Capacity (%), দেখা গেলে লিখুন',capS:'Condition কী দেখায়?',capErr:'১ থেকে ১০০-র মধ্যে পূর্ণ সংখ্যা লিখুন',cycErr:'০ থেকে ৩০০০-এর মধ্যে পূর্ণ সংখ্যা লিখুন',capP:'ভালো',capM:'একটু দুর্বল, দামে হিসাব করুন',capF:'দুর্বল, ব্যাটারি বদলানোর খরচ ধরে দাম বলুন',capN:'৮৫% বা বেশি ভালো, ৮০-৮৪% মাঝারি, ৮০%-এর নিচে দুর্বল',cycN:'সাইকেল',
-hNew:'নতুন ইন্সপেকশন',hNewT:'২৩টা ধাপে ম্যাকবুকের লক, ব্যাটারি, স্ক্রিন আর বডি দেখে নিন। শেষে একটা ফলাফল আর দর কষাকষির তালিকা পাবেন।',hL:['বিক্রেতার সাথে দেখা করার সময় ফোনে এই পেজ খুলুন।','স্ক্রিন, কীবোর্ড, ট্র্যাকপ্যাড, সাউন্ড আর ক্যামেরা টেস্ট MacBook-এর ব্রাউজারে চালান।','লাল (!) ধাপগুলো বাদ দেবেন না। এগুলো শেষ না হলে অ্যাপ "কেনা যায়" বলবে না।'],hGo:'শুরু করুন',hOld:'আগের ইন্সপেকশন চালিয়ে যাবেন?',hOldT:'এই ব্রাউজারে একটা অসমাপ্ত বা পুরনো ইন্সপেকশন আছে। অন্য ম্যাক দেখলে নতুন করে শুরু করুন।',hCont:'চালিয়ে যান',hAns:'উত্তর দেওয়া',hTs:'শেষ বদল'},
+hNew:'নতুন ইন্সপেকশন',hNewT:'২৩টা ধাপে ম্যাকবুকের লক, ব্যাটারি, স্ক্রিন আর বডি দেখে নিন। শেষে একটা ফলাফল আর দর কষাকষির তালিকা পাবেন।',hL:['বিক্রেতার সাথে দেখা করার সময় ফোনে এই পেজ খুলুন।','স্ক্রিন, কীবোর্ড, ট্র্যাকপ্যাড, সাউন্ড আর ক্যামেরা টেস্ট MacBook-এর ব্রাউজারে চালান।','লাল (!) ধাপগুলো বাদ দেবেন না। এগুলো শেষ না হলে অ্যাপ "কেনা যায়" বলবে না।'],hGo:'শুরু করুন',hOld:'আগের ইন্সপেকশন চালিয়ে যাবেন?',hOldT:'এই ব্রাউজারে একটা অসমাপ্ত বা পুরনো ইন্সপেকশন আছে। অন্য ম্যাক দেখলে নতুন করে শুরু করুন।',hCont:'চালিয়ে যান',hAns:'উত্তর দেওয়া',hTs:'শেষ বদল',
+srcS:'স্ক্রিপ্ট থেকে অটো উত্তর। ভুল মনে হলে বদলাতে পারেন।',
+mH:'স্ক্রিপ্ট যা পেয়েছে',mCmdH:'অটো ফিল: স্ক্রিপ্ট দিয়ে ঘর ভরুন (ঐচ্ছিক)',mCmd1:'MacBook-এ চার্জার লাগিয়ে Terminal খুলুন, এই লাইনটা পেস্ট করে Enter দিন। প্রায় ৩ মিনিট লাগে, পাসওয়ার্ড চায় না, কিছু ইনস্টল করে না।',mCmd2:'শেষে যে QR কোড আসবে সেটা ফোনের ক্যামেরা দিয়ে স্ক্যান করুন। স্ক্যান না হলে লিংকটা এখানে পেস্ট করুন:',mCopy:'কমান্ড কপি করুন',mGo:'লিংক থেকে ভরুন',mPh:'স্ক্রিপ্টের দেওয়া লিংক',
+mBad:'কোডটা পড়া গেল না। পুরো লিংকটা কপি হয়েছে কিনা দেখুন, অথবা QR কোড আবার স্ক্যান করুন।',
+mT:'স্ক্রিপ্টের ফলাফল পাওয়া গেছে',mTT:'নিচের তথ্য দিয়ে লক আর ব্যাটারির ঘর ভরা হবে। বাকি ধাপগুলো নিজে দেখবেন।',mTrust:'স্ক্রিপ্টটা নিজের সামনে চালান। বিক্রেতার পাঠানো কোড বা লিংক বিশ্বাস করবেন না।',mOld:'কোডটা এখনকার না। এই ম্যাকে নিজের সামনে স্ক্রিপ্টটা আবার চালান। কোড তৈরির সময়',
+mDiff:'আগের ইন্সপেকশনটা অন্য ম্যাকের, তাই নতুন করে শুরু হবে। আগের উত্তর মুছে যাবে।',mHave:'এই ব্রাউজারে আগের একটা ইন্সপেকশন আছে। একই ম্যাক হলে সেটাতেই ভরুন।',mNew:'নতুন ইন্সপেকশনে ভরুন',mAdd:'চলতি ইন্সপেকশনে ভরুন',mNo:'বাদ দিন',
+mModel:'মডেল',mChip:'চিপ',mMem:'RAM',mDisk:'স্টোরেজ',mSer:'সিরিয়ালের শেষ ৪ অক্ষর',mLock:'Activation Lock',mMdm:'প্রতিষ্ঠানের ম্যানেজমেন্ট',mBat:'ব্যাটারি',mUnk:'পড়া যায়নি',mOff:'বন্ধ',mOn:'চালু',mNone:'নেই',mFound:'আছে',mNA:'এই ম্যাকে নেই',
+mAbout:'বিজ্ঞাপনের সাথে মেলান, তারপর উত্তর দিন।',mSerT:'নিচের ঢাকনার সিরিয়ালের শেষ ৪ অক্ষরের সাথে মেলান। পুরো নম্বরটাও About This Mac-এ দেখে নিন।',
+mLockOn:'Find My বা Activation Lock চালু আছে। বিক্রেতাকে সামনে Sign Out করিয়ে স্ক্রিপ্ট আবার চালান।',mLockAcc:'Activation Lock বন্ধ, কিন্তু একটা Apple Account এখনো সাইন ইন করা। Sign Out করিয়ে নিজে দেখে উত্তর দিন।',mLockOk:'Activation Lock আর Find My বন্ধ, কোনো Apple Account পাওয়া যায়নি। System Settings-এও একবার চোখে দেখে নিন।',mLockQ:'স্ক্রিপ্ট নিশ্চিত হতে পারেনি। উপরের ধাপ ধরে নিজে দেখুন।',
+mMdmOn:'এই ম্যাক কোনো প্রতিষ্ঠানের ম্যানেজমেন্টে আছে।',mMdmOk:'কোনো প্রতিষ্ঠানের ম্যানেজমেন্ট পাওয়া যায়নি।',mFw:'Apple চিপের ম্যাক, এই ধাপ লাগে না।',
+mChg:['চার্জার লাগানো ছিল না','চার্জার লাগানো, তখন চার্জ হচ্ছিল না (ব্যাটারি ফুল হলে স্বাভাবিক)','চার্জার লাগানো, চার্জ হচ্ছিল'],mCam:'ম্যাক ক্যামেরাটা চিনতে পারছে। ছবি ঠিক আছে কিনা টেস্ট করুন।',mWifi:'Wi-Fi কার্ড',mNet:'তখন Wi-Fi কানেক্ট করা ছিল',mBt:'Bluetooth',
+mLoad:'২ মিনিটের চাপের শেষে গতি, শুরুর তুলনায়',mPan:'গত ৯০ দিনে সিস্টেম ক্র্যাশ',mPan2:'সিস্টেম ক্র্যাশ পাওয়া গেছে, কারণ জিজ্ঞেস করুন।',mSmart:'স্টোরেজ নষ্ট হওয়ার সংকেত দিচ্ছে (SMART: Failing)।'},
 en:{ttl:'MacBook inspector',sub:'Check a used MacBook step by step before you pay',lang:'বাংলা',hint:'Keep this page open on your phone. For the screen, keyboard, trackpad and speaker tests, open the same link in the MacBook\'s browser too. Your answers stay in this browser and are never sent anywhere.',step:'Step',why:'Why it matters',how:'How to check',p:'Looks fine',m:'Minor issue',f:'Problem',s:'Skip',crit:'Deal-breaker: a problem here means don\'t buy this Mac.',note:'Note (optional, goes on your negotiation list)',notePh:'e.g. small dent on the left corner',back:'Back',next:'Next',see:'See result',all:'All steps',result:'Result',
 vGood:'Good to buy',vGoodT:'No major problems found. Have it erased in front of you (last step), then pay.',vNeg:'Buy, but negotiate',vNegT:'There are some issues. Show the list below and ask for a lower price.',vBad:'Better to skip',vBadT:'Too many problems. Walk away unless the price is far lower.',vStop:'Don\'t buy',vStopT:'A deal-breaker came up. However low the price, the lock or theft risk stays with you.',vWait:'More checks needed',vWaitT:'Answer at least 10 steps for a fair result.',
 score:'Condition score',cnt:['Fine','Minor','Problem','Skipped'],dealH:'Deal-breakers',negH:'Negotiation list',negE:'No issues noted.',pendH:'Important steps not done yet',copy:'Copy the list',copied:'Copied',copyFail:'Select the text below and copy it',again:'Start over',againSure:'Tap again to clear everything',edit:'Back to the steps',
@@ -200,7 +217,18 @@ qPix:'Did you see a stuck dot, mark or line on any colour?',qPad:'Is the trackpa
 camGo:'Turn on the camera',camWait:'Checking the camera, move a little in front of it…',camOk:'The camera works and sends a live picture',camBlack:'The picture is completely black. Check the lens isn\'t covered and the room is lit, then try again. If it\'s still black, mark it a Problem.',camFrz:'The picture is frozen. Try again; if it stays frozen, mark it a Problem.',camNo:'No camera found. If it still isn\'t found on a second try, mark it a Problem.',micNo:'No microphone found. If it still isn\'t found on a second try, mark it a Problem.',deny:'The browser wasn\'t given permission. Allow it and try again.',busy:'Couldn\'t start. Check no other app is using it, then try again.',
 sGo:'Auto test: speakers and mic',sInfo:'Use a quiet spot with the volume a bit above half. Disconnect headphones and earbuds.',sRun:'Listening, stay quiet…',sOk:'The mic heard both speakers',sBad:'The mic didn\'t hear this speaker:',sTry:'Turn the volume up and run it again. Also listen yourself with the buttons.',
 capL:'Maximum Capacity (%), if it\'s shown',capS:'What does Condition say?',capErr:'Enter a whole number from 1 to 100',cycErr:'Enter a whole number from 0 to 3000',capP:'Good',capM:'A little weak, factor it into the price',capF:'Weak, allow for a battery replacement in the price',capN:'85% or more is good, 80–84% is middling, below 80% is weak',cycN:'cycles',
-hNew:'New inspection',hNewT:'Check a MacBook\'s locks, battery, screen and body in 23 steps. You get a result and a negotiation list at the end.',hL:['Open this page on your phone when you meet the seller.','Run the screen, keyboard, trackpad, sound and camera tests in the MacBook\'s browser.','Don\'t skip the red (!) steps. Until they\'re done, the app won\'t say "Good to buy".'],hGo:'Start',hOld:'Continue your last inspection?',hOldT:'This browser has a saved inspection. If you\'re looking at a different Mac, start a new one.',hCont:'Continue',hAns:'Answered',hTs:'Last changed'}
+hNew:'New inspection',hNewT:'Check a MacBook\'s locks, battery, screen and body in 23 steps. You get a result and a negotiation list at the end.',hL:['Open this page on your phone when you meet the seller.','Run the screen, keyboard, trackpad, sound and camera tests in the MacBook\'s browser.','Don\'t skip the red (!) steps. Until they\'re done, the app won\'t say "Good to buy".'],hGo:'Start',hOld:'Continue your last inspection?',hOldT:'This browser has a saved inspection. If you\'re looking at a different Mac, start a new one.',hCont:'Continue',hAns:'Answered',hTs:'Last changed',
+srcS:'Filled in by the script. Change it if it looks wrong.',
+mH:'What the script found',mCmdH:'Auto fill: use the script (optional)',mCmd1:'Plug in the MacBook\'s charger, open Terminal, paste this line and press Enter. It takes about 3 minutes, never asks for a password and installs nothing.',mCmd2:'Scan the QR code it shows at the end with your phone\'s camera. If that doesn\'t work, paste the link here:',mCopy:'Copy the command',mGo:'Fill in from the link',mPh:'Link from the script',
+mBad:'Couldn\'t read that code. Check that you copied the whole link, or scan the QR code again.',
+mT:'Script result found',mTT:'This fills in the lock and battery steps. You check the remaining steps yourself.',mTrust:'Run the script yourself, in front of you. Don\'t trust a code or link the seller sends.',mOld:'This code isn\'t recent. Run the script again on this Mac in front of you. Code made',
+mDiff:'Your saved inspection is for a different Mac, so this starts a new one and clears the old answers.',mHave:'This browser has a saved inspection. If it\'s the same Mac, add the result to it.',mNew:'Start new with this',mAdd:'Add to current inspection',mNo:'Ignore',
+mModel:'Model',mChip:'Chip',mMem:'RAM',mDisk:'Storage',mSer:'Serial, last 4',mLock:'Activation Lock',mMdm:'Organisation management',mBat:'Battery',mUnk:'could not read',mOff:'off',mOn:'ON',mNone:'none',mFound:'found',mNA:'not on this Mac',
+mAbout:'Compare with the listing, then answer.',mSerT:'Match with the last 4 characters on the bottom case. Compare the full number in About This Mac too.',
+mLockOn:'Find My or Activation Lock is on. Have the seller sign out in front of you, then run the script again.',mLockAcc:'Activation Lock is off, but an Apple Account is still signed in. Have it signed out, look for yourself, then answer.',mLockOk:'Activation Lock and Find My are off and no Apple Account was found. Take a look in System Settings too.',mLockQ:'The script couldn\'t be sure. Check it yourself with the steps above.',
+mMdmOn:'This Mac is managed by an organisation.',mMdmOk:'No organisation management found.',mFw:'Apple silicon Mac, so this step doesn\'t apply.',
+mChg:['The charger wasn\'t connected','Charger connected, not charging at the time (normal when full)','Charger connected and charging'],mCam:'The Mac detects the camera. Run the test to check the picture.',mWifi:'Wi-Fi card',mNet:'Wi-Fi was connected at the time',mBt:'Bluetooth',
+mLoad:'Speed after 2 minutes of load, compared with the start',mPan:'System crashes in the last 90 days',mPan2:'System crashes were found. Ask why.',mSmart:'The storage reports that it is failing (SMART: Failing).'}
 };
 const G={papers:['কাগজ ও বিক্রেতা','Papers and seller'],lock:['পরিচয় আর লক','Identity and locks'],bat:['ব্যাটারি','Battery'],io:['স্ক্রিন, কীবোর্ড, সাউন্ড','Screen, keys and sound'],body:['বডি আর ভেতরের অবস্থা','Body and inside'],end:['শেষ ধাপ','Final step']};
 const C=[
@@ -290,9 +318,9 @@ const MAC=/Mac/.test(navigator.platform||'')&&!(navigator.maxTouchPoints>1);
 const COLORS=['#ffffff','#000000','#ff0000','#00ff00','#0000ff','#808080'];
 const KEY='mbi-v1';
 // a: answers, src: 'auto' or 'me', n: notes, t: finished tests, hk/bk: working/broken keys, hp: trackpad zones, scr: colours seen
-const fresh=lang=>({lang,i:0,a:{},src:{},n:{},t:{},hk:[],bk:[],hp:[],scr:0,cyc:'',pct:'',svc:'',ts:0});
+const fresh=lang=>({lang,i:0,a:{},src:{},n:{},t:{},hk:[],bk:[],hp:[],scr:0,cyc:'',pct:'',svc:'',mac:null,ts:0});
 let S=fresh('bn'),home=true;
-let hitK=new Set(),hitP=new Set(),ci=-1,ac=null,armed=0,ms=null,mt=0,mrun=0;
+let hitK=new Set(),hitP=new Set(),ci=-1,ac=null,armed=0,ms=null,mt=0,mrun=0,imp=null,impErr=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const u=k=>U[S.lang][k];
@@ -303,7 +331,57 @@ const whole=(v,lo,hi)=>/^\d+$/.test(v)&&+v>=lo&&+v<=hi?+v:null;
 function capRate(){const n=whole(S.pct,1,100);if(S.svc=='s')return{n,st:'f'};if(n===null)return S.svc=='n'&&!S.pct?{n,st:'p'}:null;return{n,st:n>=85?'p':n>=80?'m':'f'}}
 function setA(id,v,src){S.a[id]=v;S.src[id]=src;save();updAns()}
 function dropA(id){delete S.a[id];delete S.src[id];save();updAns()}
-function grade(id,st){if(st)setA(id,st,'auto');else if(S.src[id]=='auto')dropA(id);else save()}
+function grade(id,st){if(st)setA(id,st,'auto');else if(S.src[id]=='auto'||S.src[id]=='mac')dropA(id);else save()}
+// Result of check.sh, carried in the link after "#r=". The browser never sends that part to the server.
+const CMD='curl -fsSL https://macbook-inspector.vercel.app/check.sh | bash';
+// Same checksum as the "cksum" command on the Mac.
+function cksum(s){let c=0;const add=b=>{c^=b<<24;for(let j=0;j<8;j++)c=c<0?(c<<1)^0x04C11DB7:c<<1};for(const ch of s)add(ch.charCodeAt(0));for(let n=s.length;n;n>>>=8)add(n&255);return~c>>>0}
+function macParse(t){
+ try{t=decodeURIComponent(t)}catch(e){}
+ t=t.replace(/\s+/g,'');const x=/(?:^|r=)(1~[\w.~-]+)$/.exec(t);if(!x)return null;
+ const k=x[1].lastIndexOf('~'),body=x[1].slice(0,k),f=body.split('~');
+ if(f.length!=14||String(cksum(body))!=x[1].slice(k+1)||!/^[01nx][01][01][01x][01x][nsx][ai][1x][1x][01][01x][012][01x]$/.test(f[8]))return null;
+ const w=j=>f[j].replace(/_/g,' ').trim(),n=(j,hi)=>{const v=whole(f[j],0,hi);return v===null?'':String(v)},g=f[8];
+ let name=w(2);if(/^(Air|Pro)\b/.test(name))name='MacBook '+name;
+ return{t:+f[1]*6e4||0,name,chip:w(3),mem:w(4),disk:w(5),os:w(6),ser:w(7).slice(-4),lock:g[0],fmm:g[1],acct:g[2],dep:g[3],mdm:g[4],cond:g[5],arm:g[6]=='a',cam:g[7],wifi:g[8],net:g[9],bt:g[10],chg:+g[11],smart:g[12],cyc:n(9,3000),cap:n(10,100)=='0'?'':n(10,100),watt:n(11,999),pan:n(12,9999),load:n(13,999)}}
+const lockOn=m=>m.lock=='1'||m.fmm=='1',lockOff=m=>m.lock=='0'&&m.fmm=='0';
+const mdmSt=m=>m.dep=='1'||m.mdm=='1'?'f':m.dep=='0'&&m.mdm=='0'?'p':'';
+const macDiff=(a,b)=>!!(a&&b)&&['ser','name','chip','mem'].some(k=>a[k]&&b[k]&&a[k]!=b[k]);
+// Only steps the script can really settle are answered. A worse answer the user gave always stays.
+function macApply(m,anew){
+ if(anew){S=fresh(S.lang);hitK.clear();hitP.clear()}
+ C.forEach(c=>{if(S.src[c.id]=='mac'){delete S.a[c.id];delete S.src[c.id]}});
+ S.mac=m;const rank={s:0,p:1,m:2,f:3};
+ const put=(id,st)=>{if(!st||(S.src[id]=='me'&&rank[S.a[id]]>=rank[st]))return;S.a[id]=st;S.src[id]='mac'};
+ if(lockOff(m)&&m.acct=='0')put('findmy','p');else if(S.a.findmy=='p'&&(lockOn(m)||m.acct=='1')){delete S.a.findmy;delete S.src.findmy}
+ put('mdm',mdmSt(m));if(m.arm)put('fw','p');
+ if(m.cap||m.cond!='x'){S.pct=m.cap;S.svc=m.cond=='x'?'':m.cond;const r=capRate();put('health',r&&r.st)}
+ if(m.cyc){S.cyc=m.cyc;const r=cycRate(S.cyc);put('cycles',r&&r.st)}
+ imp=null;const j=C.findIndex(c=>!S.a[c.id]);go(j<0?N:j)}
+// Lines shown on a step: [text, warn]
+function macLines(id){const m=S.mac;if(!m)return[];const o=[],add=(t,w)=>t&&o.push([t,w]);
+ if(id=='about'){add([m.name,m.chip,m.mem&&m.mem+' GB RAM',m.disk,m.os&&'macOS '+m.os].filter(Boolean).join(' · '));add(u('mAbout'));if(m.smart=='1')add(u('mSmart'),1)}
+ if(id=='serial'&&m.ser){add(u('mSer')+': '+m.ser);add(u('mSerT'))}
+ if(id=='findmy')lockOn(m)?add(u('mLockOn'),1):!lockOff(m)?add(u('mLockQ'),1):m.acct=='1'?add(u('mLockAcc'),1):add(u('mLockOk'));
+ if(id=='mdm'){const r=mdmSt(m);r=='f'?add(u('mMdmOn'),1):r?add(u('mMdmOk')):add(u('mLockQ'),1)}
+ if(id=='fw'&&m.arm)add(u('mFw'));
+ if(id=='charge')add(u('mChg')[m.chg]+(m.chg&&m.watt?' · '+m.watt+' W':''));
+ if(id=='cam')m.cam=='1'?add(u('mCam')):add(u('mLockQ'),1);
+ if(id=='wifi'){add(u('mWifi')+': '+u(m.wifi=='1'?'mFound':'mUnk')+(m.net=='1'?' · '+u('mNet'):''));add(u('mBt')+': '+u(m.bt=='1'?'mOn':m.bt=='0'?'mOff':'mUnk'))}
+ if(id=='heat'){if(m.load)add(u('mLoad')+': '+m.load+'%');if(m.pan)add(u('mPan')+': '+m.pan);if(+m.pan)add(u('mPan2'),1)}
+ return o}
+const macNote=id=>{const o=macLines(id);return o.length?`<div class="mac"><h4>${u('mH')}</h4>${o.map(l=>`<p${l[1]?' class="warn"':''}>${esc(l[0])}</p>`).join('')}</div>`:''};
+const macRows=m=>[[u('mModel'),m.name],[u('mChip'),m.chip],[u('mMem'),m.mem&&m.mem+' GB'],[u('mDisk'),m.disk&&m.disk+(m.smart=='1'?' · SMART: Failing':'')],['macOS',m.os],[u('mSer'),m.ser],
+ [u('mLock'),lockOn(m)?u('mOn'):lockOff(m)?u('mOff'):m.lock=='n'?u('mNA'):''],[u('mMdm'),{f:u('mFound'),p:u('mNone')}[mdmSt(m)]],
+ [u('mBat'),[m.cap&&m.cap+'%',m.cyc&&m.cyc+' '+u('cycN'),{n:'Normal',s:'Service Recommended'}[m.cond]].filter(Boolean).join(' · ')]].map(r=>[r[0],r[1]||u('mUnk')]);
+const macDl=m=>`<dl>${macRows(m).map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
+const when=t=>new Date(t).toLocaleString(S.lang=='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'});
+function macOpen(t){imp=macParse(t);impErr=!imp;home=true;render()}
+function takeHash(){const x=location.hash;if(!/^#r=/.test(x))return false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}imp=macParse(x.slice(1));impErr=!imp;home=true;return true}
+function renderImp(){const m=imp,n=Object.keys(S.a).length,diff=macDiff(S.mac,m),old=Math.abs(Date.now()-m.t)>18e5;zones('none');$('cap').textContent=m.name||'MacBook';
+ $('card').innerHTML=`<h2>${u('mT')}</h2><p class="why">${u('mTT')}</p>${old?`<div class="crit"><b>!</b><span>${u('mOld')}: ${esc(when(m.t))}</span></div>`:''}<div class="mac">${macDl(m)}</div><p class="small">${u('mTrust')}</p>${n?`<p class="small${diff?' warn':''}">${u(diff?'mDiff':'mHave')}</p>`:''}
+ <div class="nav"><button class="btn" id="impno" type="button">${u('mNo')}</button>${n&&!diff?`<button class="btn" id="impnew" type="button">${u('mNew')}</button><button class="btn solid" id="impadd" type="button">${u('mAdd')}</button>`:`<button class="btn solid" id="impnew" type="button">${u('mNew')}</button>`}</div>`}
+const cmdBox=()=>`<details class="tool"${impErr||MAC?' open':''}><summary>${u('mCmdH')}</summary><p class="small">${u('mCmd1')}</p><code class="cmd">${esc(CMD)}</code><button class="btn" id="cpcmd" type="button">${u('mCopy')}</button><p class="small" style="margin-top:14px"><label for="code">${u('mCmd2')}</label></p><input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${u('mPh')}"><button class="btn" id="impgo" type="button">${u('mGo')}</button>${impErr?`<p class="small warn" role="alert">${u('mBad')}</p>`:''}</details>`;
 const missing=()=>KF.filter(k=>!hitK.has(k[0]));
 const kOpen=()=>missing().filter(k=>!S.bk.includes(k[0]));
 function block(id){if(!MAC)return'';
@@ -394,12 +472,12 @@ function renderStep(){
  <h2>${esc(l.t)}</h2>${c.crit?`<div class="crit"><b>!</b><span>${u('crit')}</span></div>`:''}
  <p class="why">${esc(l.why)}</p><h4>${u('how')}</h4><ol class="how">${l.how.map(h=>`<li>${h}</li>`).join('')}</ol>
  ${c.link?`<p style="margin:12px 0 0"><a href="https://checkcoverage.apple.com" target="_blank" rel="noopener">checkcoverage.apple.com</a></p>`:''}
- ${toolHTML(c)}
+ ${macNote(c.id)}${toolHTML(c)}
  <div class="ans${c.crit?' three':''}" role="group">${(c.crit?['p','f','s']:['p','m','f','s']).map(k=>`<button type="button" class="${k}" data-a="${k}" aria-pressed="${a==k}"><span class="dot ${k}"></span>${u(k)}</button>`).join('')}</div><p class="src" id="src" role="status"></p>
  <label class="nl" for="note">${u('note')}</label><textarea id="note" rows="1" placeholder="${u('notePh')}">${esc(S.n[c.id]||'')}</textarea>
  <div class="nav"><button class="btn" id="prev" type="button"${S.i?'':' disabled'}>${u('back')}</button><button class="btn solid" id="nxt" type="button">${S.i==N-1?u('see'):u('next')}</button></div>`;
  if(c.tool=='cyc')showCyc();if(c.tool=='cap')showCap();if(c.tool=='keys')keysUI();if(c.tool=='color')showScr();updSrc()}
-function updSrc(m){const e=$('src'),c=C[S.i];if(!e||!c)return;e.classList.toggle('warn',!!m);e.textContent=m||(S.a[c.id]?u(S.src[c.id]=='auto'?'srcA':'srcM'):'')}
+function updSrc(m){const e=$('src'),c=C[S.i];if(!e||!c)return;e.classList.toggle('warn',!!m);e.textContent=m||(S.a[c.id]?u({auto:'srcA',mac:'srcS'}[S.src[c.id]]||'srcM'):'')}
 function updAns(){const c=C[S.i];if(!c||home)return;document.querySelectorAll('.ans button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==S.a[c.id]));$('bar').style.width=Object.keys(S.a).length/N*100+'%';updSrc();renderList()}
 function showScr(){const t=$('ctxt');if(t)t.textContent=!S.scr?'':S.scr<COLORS.length?`${u('colorPart')}: ${S.scr}/${COLORS.length}`:u('colorDone')}
 function showCap(){const t=$('captxt');if(!t)return;const r=capRate(),bad=S.pct&&whole(S.pct,1,100)===null;t.classList.toggle('warn',!!bad);t.textContent=bad?u('capErr'):r&&r.n!==null?`${r.n}% · ${u('cap'+r.st.toUpperCase())}`:u('capN')}
@@ -411,6 +489,7 @@ function renderRes(){
  $('card').innerHTML=`<div class="res"><div class="score ${({Good:'',Neg:'amb',Near:'amb',NearN:'amb',Lock:'red',Bad:'red',Stop:'red',Wait:'gry'})[R.v]}"><div><div class="small" style="color:inherit">${u('score')}</div><div class="n">${R.done<10?'–':R.sc}</div></div><div class="v"><h2>${u('v'+R.v)}</h2><p>${u('v'+R.v+'T')}</p></div></div>
  <div class="counts">${['p','m','f','s'].map((k,j)=>`<div><b>${R.cnt[k]}</b><span>${u('cnt')[j]}</span></div>`).join('')}</div>${N-Object.keys(S.a).length?`<p class="small" style="margin:0">${u('left')}: ${N-Object.keys(S.a).length}</p>`:''}
  ${R.deal.length?`<div><h3>${u('dealH')}</h3><ul class="iss">${R.deal.map(c=>item(c,'f')).join('')}</ul></div>`:''}
+ ${S.mac?`<div class="mac">${macDl(S.mac)}</div>`:''}
  <div><h3>${u('negH')}</h3>${R.neg.length?`<ul class="iss">${R.neg.map(c=>item(c,S.a[c.id])).join('')}</ul>`:`<p class="small">${u('negE')}</p>`}</div>
  ${R.pend.length?`<div><h3>${u('pendH')}</h3><div class="chips" style="margin-top:8px">${R.pend.map(c=>`<button class="chip" type="button" data-j="${C.indexOf(c)}"><span class="dot"></span>${esc(L(c).t)}</button>`).join('')}</div></div>`:''}
  ${R.unv.length?`<div><h3>${u('unvH')}</h3><div class="chips" style="margin-top:8px">${R.unv.map(c=>`<button class="chip" type="button" data-j="${C.indexOf(c)}"><span class="dot p"></span>${esc(L(c).t)}</button>`).join('')}</div></div>`:''}
@@ -418,19 +497,19 @@ function renderRes(){
  <textarea id="copyout" readonly aria-label="${u('copy')}"></textarea>
  <div class="tips"><h3 style="margin-top:12px;font-size:18px">${u('tipsH')}</h3><ul>${u('tips').map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>`}
 function renderHome(){const n=Object.keys(S.a).length;zones('none');$('cap').textContent='MacBook';
- $('card').innerHTML=n?`<h2>${u('hOld')}</h2><p class="why">${u('hOldT')}</p><p style="margin:0 0 4px"><b>${u('hAns')}: ${n}/${N}</b></p>${S.ts?`<p class="small" style="margin:0">${u('hTs')}: ${esc(new Date(S.ts).toLocaleString(S.lang=='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'}))}</p>`:''}<div class="nav"><button class="btn" id="reset" type="button">${u('hNew')}</button><button class="btn solid" id="cont" type="button">${u('hCont')}</button></div>`
- :`<h2>${u('hNew')}</h2><p class="why">${u('hNewT')}</p><ol class="how">${u('hL').map(t=>`<li>${t}</li>`).join('')}</ol><div class="nav"><button class="btn solid" id="cont" type="button">${u('hGo')}</button></div>`}
+ $('card').innerHTML=n?`<h2>${u('hOld')}</h2><p class="why">${u('hOldT')}</p><p style="margin:0 0 4px"><b>${u('hAns')}: ${n}/${N}</b></p>${S.ts?`<p class="small" style="margin:0">${u('hTs')}: ${esc(new Date(S.ts).toLocaleString(S.lang=='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'}))}</p>`:''}<div class="nav"><button class="btn" id="reset" type="button">${u('hNew')}</button><button class="btn solid" id="cont" type="button">${u('hCont')}</button></div>`+cmdBox()
+ :`<h2>${u('hNew')}</h2><p class="why">${u('hNewT')}</p><ol class="how">${u('hL').map(t=>`<li>${t}</li>`).join('')}</ol><div class="nav"><button class="btn solid" id="cont" type="button">${u('hGo')}</button></div>`+cmdBox()}
 function render(){
  stopMedia();
  document.documentElement.lang=S.lang=='bn'?'bn':'en';
  ['ttl','sub','lang','hint'].forEach(k=>$(k).textContent=u(k));
  const done=Object.keys(S.a).length;$('bar').style.width=done/N*100+'%';
- document.body.classList.toggle('home',home);armed=0;home?renderHome():S.i>=N?renderRes():renderStep();renderList()}
+ document.body.classList.toggle('home',home);armed=0;imp?renderImp():home?renderHome():S.i>=N?renderRes():renderStep();renderList()}
 function go(j){home=false;S.i=Math.max(0,Math.min(N,j));save();render();$('card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-function copyText(){const R=calc(),en=S.lang=='en';const lines=[u('ttl'),`${u('score')}: ${R.done<10?'-':R.sc} · ${u('v'+R.v)}`];
+function copyText(){const R=calc(),en=S.lang=='en';const lines=[u('ttl'),...(S.mac?macRows(S.mac).map(r=>r.join(': ')).concat(''):[]),`${u('score')}: ${R.done<10?'-':R.sc} · ${u('v'+R.v)}`];
  if(R.deal.length){lines.push('',u('dealH')+':');R.deal.forEach(c=>lines.push('- '+L(c).issue+(det(c)?` (${det(c)})`:'')))}
  lines.push('',u('negH')+':');if(!R.neg.length)lines.push(u('negE'));R.neg.forEach(c=>lines.push('- '+L(c).issue+(det(c)?` (${det(c)})`:'')));if(R.pend.length){lines.push('',u('pendH')+':');R.pend.forEach(c=>lines.push('- '+L(c).t))}
- if(S.cyc)lines.push('',(en?'Battery cycles: ':'ব্যাটারি সাইকেল: ')+S.cyc);return lines.join('\n')}
+ if(S.cyc&&!S.mac)lines.push('',(en?'Battery cycles: ':'ব্যাটারি সাইকেল: ')+S.cyc);return lines.join('\n')}
 function tone(pan,f1,f2,dur){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(f1,t);if(f2!=f1)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.05);g.gain.setValueAtTime(.35,t+dur-.1);g.gain.linearRampToValueAtTime(0,t+dur);let n=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p);n=p}o.connect(g);n.connect(ac.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
 function ovShow(){const ov=$('ov');if(ci>=COLORS.length){ov.style.display='none';ci=-1;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}showScr();if(S.scr>=COLORS.length)tested('pixels');else if(MAC&&S.a.pixels=='p')dropA('pixels');else save();return}S.scr=Math.max(S.scr,ci+1);ov.style.display='block';ov.style.background=COLORS[ci];$('ovp').style.display=ci==0?'block':'none'}
 function ovEnd(){ci=COLORS.length;ovShow()}
@@ -443,7 +522,11 @@ document.addEventListener('click',e=>{
  if(t.dataset.q){setA(C[S.i].id,t.dataset.q,'auto');return}
  if(t.dataset.svc){S.svc=S.svc==t.dataset.svc?'':t.dataset.svc;document.querySelectorAll('[data-svc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.svc==S.svc));const r=capRate();grade('health',r&&r.st);showCap();return}
  if(t.dataset.dead){const k=t.dataset.dead;S.bk=S.bk.includes(k)?S.bk.filter(x=>x!=k):[...S.bk,k];keysGrade();return}
- if(t.id=='cont'){go(S.i);return}
+ if(t.id=='impnew'||t.id=='impadd'){macApply(imp,t.id=='impnew');return}
+ if(t.id=='impno'){imp=null;render();return}
+ if(t.id=='impgo'){macOpen($('code').value);return}
+ if(t.id=='cpcmd'){const sel=()=>{getSelection().selectAllChildren(document.querySelector('.cmd'));t.textContent=u('copyFail')};try{navigator.clipboard.writeText(CMD).then(()=>{t.textContent=u('copied')},sel)}catch(err){sel()}return}
+ if(t.id=='cont'){impErr=false;go(S.i);return}
  if(t.id=='camgo'){camTest();return}
  if(t.id=='sndgo'){sndTest();return}
  if(t.id=='prev'){go(S.i-1);return}
@@ -461,7 +544,6 @@ document.addEventListener('input',e=>{
  if(e.target.id=='cyc'){S.cyc=e.target.validity.badInput?'x':e.target.value;const r=cycRate(S.cyc);grade('cycles',r&&r.st);showCyc()}
  if(e.target.id=='pct'){S.pct=e.target.validity.badInput?'x':e.target.value;const r=capRate();grade('health',r&&r.st);showCap()}
 });
-document.addEventListener('change',e=>{if(e.target.id=='cyc'||e.target.id=='note')renderList()});
 window.addEventListener('keydown',e=>{
  if(ci>=0){e.preventDefault();if(e.key=='Escape')ovEnd();else if([' ','ArrowRight','Enter'].includes(e.key)){ci++;ovShow()}else if(e.key=='ArrowLeft'&&ci>0){ci--;ovShow()}return}
  if(!home&&S.i<N&&C[S.i].tool=='keys'&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){
@@ -470,8 +552,10 @@ window.addEventListener('keydown',e=>{
 // macOS reports Caps Lock as keydown when it turns on and only keyup when it turns off.
 window.addEventListener('keyup',e=>{if(e.code=='CapsLock'&&!home&&S.i<N&&C[S.i].tool=='keys'&&!hitK.has(e.code)){hitK.add(e.code);const el=document.querySelector('.k[data-c="CapsLock"]');if(el)el.classList.add('hit');keysGrade()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&ci>=0&&ci<COLORS.length)ovEnd()});
+window.addEventListener('hashchange',()=>{if(takeHash())render()});
 function start(d){
  try{const x=d&&d.a?d:JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.a){S=Object.assign(S,x);hitK=new Set(S.hk);hitP=new Set(S.hp);if(d&&d.a)home=false}}catch(e){}
+ takeHash();
  render()}
 const h=window.claude&&window.claude.hot;
 if(h&&h.snapshot)h.snapshot(()=>S);
