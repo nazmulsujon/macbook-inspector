@@ -20,7 +20,7 @@ Fonts load from Google Fonts when you are online; offline, the page falls back t
 `check.sh` reads the model, storage, battery, lock and management status from a Mac and runs a 2-minute load test. Run it in Terminal on the MacBook:
 
 ```sh
-curl -fsSL https://macbook-inspector.vercel.app/check.sh | bash
+curl -fsSL https://i-inspector.vercel.app/check.sh | bash
 ```
 
 Add `-s -- --quick` after `bash` to skip the load test. It only uses tools that ship with macOS, never asks for a password, installs nothing and sends nothing; the result is printed in the Terminal window. [Read the script](check.sh) before you run it.

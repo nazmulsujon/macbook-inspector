@@ -449,7 +449,7 @@ function setA(id,v,src){S.a[id]=v;S.src[id]=src;save();updAns()}
 function dropA(id){delete S.a[id];delete S.src[id];save();updAns()}
 function grade(id,st){if(st)setA(id,st,'auto');else if(S.src[id]=='auto'||S.src[id]=='mac')dropA(id);else save()}
 // Result of check.sh, carried in the link after "#r=". The browser never sends that part to the server.
-const CMD='curl -fsSL https://macbook-inspector.vercel.app/check.sh | bash';
+const CMD='curl -fsSL https://i-inspector.vercel.app/check.sh | bash';
 // Same checksum as the "cksum" command on the Mac.
 function cksum(s){let c=0;const add=b=>{c^=b<<24;for(let j=0;j<8;j++)c=c<0?(c<<1)^0x04C11DB7:c<<1};for(const ch of s)add(ch.charCodeAt(0));for(let n=s.length;n;n>>>=8)add(n&255);return~c>>>0}
 function macParse(t){

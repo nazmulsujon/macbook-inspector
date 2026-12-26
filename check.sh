@@ -2,8 +2,8 @@
 # MacBook inspector: read-only hardware and lock check for a used MacBook.
 # https://github.com/nazmulsujon/macbook-inspector
 #
-#   curl -fsSL https://macbook-inspector.vercel.app/check.sh | bash
-#   curl -fsSL https://macbook-inspector.vercel.app/check.sh | bash -s -- --quick   (skips the 2-minute load test)
+#   curl -fsSL https://i-inspector.vercel.app/check.sh | bash
+#   curl -fsSL https://i-inspector.vercel.app/check.sh | bash -s -- --quick   (skips the 2-minute load test)
 #
 # - Uses only tools that ship with macOS. Installs nothing and changes no settings.
 # - Never asks for a password and never uses sudo.
@@ -16,7 +16,7 @@
 # Written for the bash 3.2 that macOS includes.
 
 VERSION=0.2
-SITE='https://macbook-inspector.vercel.app/'
+SITE='https://i-inspector.vercel.app/'
 export LC_ALL=C
 
 have() { command -v "$1" >/dev/null 2>&1; }
