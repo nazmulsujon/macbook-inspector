@@ -205,9 +205,6 @@ body.pick .card{background:none;border:0;border-radius:0;box-shadow:none;padding
 .ph .iss li:nth-child(2){animation-delay:.12s}.ph .iss li:nth-child(3){animation-delay:.24s}.ph .iss li:nth-child(4){animation-delay:.36s}.ph .iss li:nth-child(5){animation-delay:.48s}
 @keyframes up{from{opacity:0;transform:translateY(8px)}}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px}.pks{grid-template-columns:1fr 1fr}.pk{padding:16px}.demo{width:350px}}
-.risk{display:grid;gap:0;border-top:1px solid var(--line)}
-.risk div{display:grid;gap:4px 40px;padding:24px 0;border-bottom:1px solid var(--line)}.risk h3{font-size:22px}.risk p{margin:0;color:var(--soft);max-width:62ch}
-@media(min-width:760px){.risk div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:baseline}}
 .alt{background:var(--card);border-block:1px solid var(--line)}
 .flow{display:grid;gap:28px;list-style:none;counter-reset:f;margin:0;padding:0}
 .flow li{counter-increment:f;border-top:3px solid var(--brand);padding-top:16px}.flow li::before{content:counter(f);font:700 40px/1 var(--head);color:var(--brand)}
@@ -224,6 +221,55 @@ body.pick .card{background:none;border:0;border-radius:0;box-shadow:none;padding
 @media(min-width:900px){.fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:56px;align-items:start}}
 /* Bangla has marks above and below the line, so large headings need more room. */
 :lang(bn) .hero h1{line-height:1.27}:lang(bn) :is(.card h2,.sec>h2,.score .v h2){line-height:1.32}
+/* ---- motion and feedback. Content is visible by default; only .fx (set by script) hides things before they scroll in. ---- */
+:root{--spring:cubic-bezier(.3,1.6,.5,1);--out:cubic-bezier(.2,.8,.2,1)}
+:where(.btn,.pk,.chip,.ans button,.tabs button,#lang,#dev):active{transform:scale(.97)}#tg button:active{transform:translate(-50%,-50%) scale(.97)}
+.ans button{transition:background .15s,border-color .15s,transform .12s}
+.ans button.pop .dot{animation:pop1 .42s var(--spring)}@keyframes pop1{0%{transform:scale(.5)}60%{transform:scale(1.25)}}
+.list .dot:not([class="dot "]){animation:none}.list .dot.new{animation:pop1 .42s var(--spring)}
+#nxt:not(.ready){background:var(--card);color:var(--ink);border-color:light-dark(#b9c8c0,#3a5146)}
+#nxt.ready{animation:rdy .4s var(--spring)}@keyframes rdy{0%{transform:scale(.96)}60%{transform:scale(1.03)}}
+#card.fwd{animation:fwd .28s var(--out)}#card.bwd{animation:bwd .28s var(--out)}@keyframes fwd{from{opacity:0;transform:translateX(10px)}}@keyframes bwd{from{opacity:0;transform:translateX(-10px)}}
+.prog i{transition:width .5s var(--out)}
+#toast{position:fixed;left:50%;top:6px;z-index:30;transform:translate(-50%,-24px);opacity:0;pointer-events:none;background:var(--deep);color:#fff;border-radius:14px;padding:10px 18px 10px 12px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;line-height:1.35;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 8px 28px #0005;transition:transform .35s var(--spring),opacity .2s;visibility:hidden}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}#toast .ic{color:#0a2c20;background:var(--mint);border-radius:50%;padding:4px;width:26px;height:26px}#toast span{color:#b9d3c6;font-weight:400;display:block}
+.relief{display:inline-flex;align-items:center;gap:8px;text-align:start;font-weight:600;margin-top:10px!important}
+.conf{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-20px;left:var(--x);width:9px;height:15px;border-radius:2px;background:var(--c);animation:fall var(--d) var(--w) cubic-bezier(.3,.2,.7,1) both}@keyframes fall{to{transform:translate(var(--s),105vh) rotate(var(--r))}}
+/* landing: reading progress (CSS only, simply absent where unsupported) */
+@supports (animation-timeline:scroll()){body.pick header::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:#ffd23f;transform-origin:0 50%;transform:scaleX(0);animation:sp linear both;animation-timeline:scroll(root)}@keyframes sp{to{transform:scaleX(1)}}}
+.fx .rv{opacity:0;transform:translateY(16px)}.fx .rv.in{opacity:1;transform:none;transition:opacity .45s var(--out) var(--dl,0s),transform .45s var(--out) var(--dl,0s)}
+.fx .grp li .ic path{stroke-dasharray:60;stroke-dashoffset:60}.fx .grp section.in li .ic path{stroke-dashoffset:0;transition:stroke-dashoffset .5s calc(var(--n)*70ms + .15s)}
+.hero mark{background:none;color:var(--mint);position:relative;white-space:nowrap}.hero mark svg{position:absolute;left:0;bottom:.2em;width:100%;height:.14em;overflow:visible;fill:none;stroke:#ffd23f;stroke-width:5;stroke-linecap:round}.hero mark path{stroke-dasharray:1;animation:draw .8s .5s var(--out) both}@keyframes draw{from{stroke-dashoffset:1}}
+.demo .ph{position:relative;overflow:hidden}.demo .ph::after{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(#0f6b4a00,#1fbf7d59);border-bottom:3px solid #1fbf7d;transform:translateY(-100px);animation:scan 1.9s .2s cubic-bezier(.5,0,.4,1) both}@keyframes scan{to{transform:translateY(560px)}}
+/* landing: the story. The phone stays put while the chapters scroll past. */
+.hook{padding-bottom:clamp(36px,5vw,64px)}.hook h2{max-width:16em}
+.story{background:#3b1214;color:#fff;transition:background-color .6s;padding:0 var(--gut);position:relative}
+.story[data-c="1"]{background:#3a2708}.story[data-c="2"]{background:#1c2b3a}.story[data-c="3"]{background:var(--deep)}
+.stage{position:sticky;top:60px;z-index:2;height:clamp(250px,43vh,400px);overflow:hidden;background:inherit;display:flex;justify-content:center;padding-top:20px;margin:0 calc(var(--gut)*-1)}
+.stage .ph{width:252px;height:520px;flex:none;position:relative;overflow:hidden;padding:12px;outline-color:#fff3}
+.stage .ph::before{width:70px;height:18px;margin:0 auto}
+.scr{position:absolute;inset:44px 14px 14px;opacity:0;transform:scale(.94);transition:opacity .3s,transform .45s var(--spring);visibility:hidden;text-align:center;font-size:14px;line-height:1.4}
+.scr.on{opacity:1;transform:none;visibility:visible}
+.scr .big{width:64px;height:64px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;background:#fde2e2;color:#b3222a}.scr .big .ic{width:34px;height:34px}.scr b{display:block;font:700 19px/1.3 var(--head)}
+.scr.on .big{animation:pop1 .5s .1s var(--spring)}
+.scr .fld{border:1px solid #dbe4df;border-radius:9px;padding:8px 10px;text-align:start;color:#7a8a82;margin-top:12px}
+.scr dl{margin:12px 0 0;text-align:start}.scr dl div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #dbe4df}.scr dt{color:#50635a}.scr dd{margin:0;font-weight:600}.scr .no{color:#b3222a}
+.scr .bt{height:30px;border:2px solid #50635a;border-radius:8px;padding:3px;margin:10px 0 6px}.scr .bt i{display:block;height:100%;border-radius:4px;background:#d98200;width:100%;transform-origin:0 50%;transform:scaleX(1)}.scr.on .bt i{transform:scaleX(.78);transition:transform 1s .25s var(--out)}
+.scr .score{padding:12px;gap:10px;flex-wrap:nowrap;text-align:start}.scr .ring{width:72px;height:72px}.scr .ring .n{font-size:27px}.scr .score b{font-size:16px}.scr .iss{margin:4px 0 0;text-align:start}.scr .iss li{padding:8px 0;align-items:center;font-size:14px}.scr .iss li:first-child{border:0}.scr .iss li .dot{margin:0}
+.ch{min-height:62vh;padding:28px 0 60px;max-width:34em;margin:0 auto}
+.say1{display:inline-block;background:#fff;color:#0c1f17;border-radius:20px 20px 20px 5px;padding:11px 17px;font-size:18px;line-height:1.45;max-width:100%}
+.who{display:block;font-size:14px;color:#ffffffc4;margin:0 0 6px 4px}.ch.me{--a:end}.ch.me .say1{background:var(--mint);border-radius:20px 20px 5px 20px}
+.fx .ch .say1{transform:scale(.7);opacity:0;transform-origin:0 100%}.fx .ch.in .say1{transform:none;opacity:1;transition:transform .45s var(--spring),opacity .2s}
+.ch h3{font-size:clamp(26px,3.6vw,40px);line-height:1.3;margin:20px 0 10px}.ch p{margin:0;color:#ffffffd9;font-size:18px;max-width:34em}.ch .btn{margin-top:22px;background:#ffd23f;border-color:#ffd23f;color:#2b1900;min-height:54px;padding-inline:26px}
+@media(min-width:900px){.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px}.stage{height:calc(100vh - 60px);margin:0;align-items:center;padding:0}.stage .ph{width:300px;height:440px;padding:16px}.scr{inset:58px 20px 20px;font-size:16px}.scr b{font-size:22px}.scr .iss li,.scr .fld{font-size:15px}.chs{grid-column:2;grid-row:1}.ch{min-height:88vh;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:40px 0}}
+/* landing: try the touch test */
+.try{display:grid;gap:28px;align-items:center}.try h2{font-size:clamp(28px,4.2vw,44px);margin:0 0 10px}.try p{margin:0;color:var(--soft);font-size:18px;max-width:34em}
+.pad2{position:relative;background:#061c14;border-radius:24px;padding:10px;max-width:520px;width:100%;justify-self:center}
+#tp{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}#tp i{aspect-ratio:1;border-radius:8px;background:#16382b;transition:background .5s}#tp i.on{background:#5fe0a2;transition:none;animation:pop1 .3s var(--spring)}
+#tpm{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#d6eade;padding:10px 8px 2px;font-size:15px;min-height:48px}#tpm span{display:flex;align-items:center;gap:8px}#tpm b{font:700 20px/1 var(--head);color:var(--mint);font-variant-numeric:tabular-nums}
+.pad2.win{animation:pop2 .5s var(--spring)}@keyframes pop2{40%{transform:scale(1.03)}}#tpr{border:1px solid #3f7260;background:none;color:#fff;border-radius:10px;min-height:44px;padding:4px 14px;font-weight:600}
+@media(min-width:900px){.try{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px}}
+body.pick .last{background:var(--deep);color:#fff}.last>h2{font-size:clamp(30px,5vw,56px)!important}.last .btn.solid{background:#ffd23f;border-color:#ffd23f;color:#2b1900}.last .btn:not(.solid){background:transparent;color:#fff;border-color:#ffffff70}
 /* Phones: the step comes first, the drawing only on the start screen, and Back/Next stay in reach. */
 @media(max-width:899px){.side{display:contents}.card{order:1}.list{order:2;margin-top:0}.hint{order:3;margin:0 2px}main{padding:12px 12px max(32px,env(safe-area-inset-bottom))}
 body.step #fab,body.step #fab .say{display:none}
@@ -270,6 +316,7 @@ body:not(.home) .nav{position:sticky;bottom:0;z-index:2;background:var(--card);m
   <section class="card" id="card"></section>
 </main>
 <aside id="fab" hidden></aside>
+<div id="toast" role="status"></div>
 <div id="ov" role="dialog" aria-label="Screen colour test"><p id="ovp"></p></div>
 
 <script>
@@ -540,7 +587,7 @@ const gl=(g,d=D)=>(d=='ip'&&g=='bat'?['ব্যাটারি আর পার
 function save(){S.hk=[...hitK];S.hp=[...hitP];S.ts=Date.now();try{D&&localStorage.setItem(keyOf(D),JSON.stringify(S))}catch(e){}}
 const whole=(v,lo,hi)=>/^\d+$/.test(v)&&+v>=lo&&+v<=hi?+v:null;
 function capRate(){const n=whole(S.pct,1,100);if(S.svc=='s')return{n,st:'f'};if(n===null)return S.svc=='n'&&!S.pct?{n,st:'p'}:null;return{n,st:n>=85?'p':n>=80?'m':'f'}}
-function setA(id,v,src){S.a[id]=v;S.src[id]=src;save();updAns()}
+function setA(id,v,src){const was=S.a[id];S.a[id]=v;S.src[id]=src;save();updAns();if(was!=v)reward(id,was)}
 function dropA(id){delete S.a[id];delete S.src[id];save();updAns()}
 function grade(id,st){if(st)setA(id,st,'auto');else if(S.src[id]=='auto'||S.src[id]=='mac')dropA(id);else save()}
 // Result of check.sh, carried in the link after "#r=". The browser never sends that part to the server.
@@ -738,18 +785,16 @@ const xBox=()=>D=='ip'&&Object.keys(S.a).length?`<div class="mac"><h4>${u('xH')}
 function renderX(){const n=Object.keys((read(keyOf('ip'))||{}).a||{}).length,k=Object.keys(imp.x.a).length;zones('none');$('cap').textContent='iPhone';
  $('card').innerHTML=`<h2>${u('xIn')}</h2><p class="why">${u('xInT')}</p><p><b>${u('hAns')}: ${k}/${N}</b></p>${n?`<div class="crit"><b>!</b><span>${u('xHave')}</span></div>`:''}<div class="nav"><button class="btn" id="impno" type="button">${u('mNo')}</button><button class="btn solid" id="xgo" type="button">${u('xGo')}</button></div>`}
 const openBox=()=>IPH?'':`<details class="tool" open><summary>${u('openH')}</summary><p class="small">${u('openT')}</p>${qrSvg(site()+'#iphone')}</details>`;
-const coffee=()=>COFFEE?`<div class="mac cof"><h4>${u('cofH')}</h4><p class="small">${u('cofT')}</p><a class="btn mint" href="${esc(COFFEE)}" target="_blank" rel="noopener">☕ ${u('cofB')}</a></div>`:'';
+const coffee=()=>COFFEE?`<div class="mac cof"><h4>${u('cofH')}</h4><p class="small">${u('cofT')}</p><a class="btn mint" href="${esc(COFFEE)}" target="_blank" rel="noopener">${ic('cup')} ${u('cofB')}</a></div>`:'';
 // ---- landing page ----
-Object.assign(U.bn,{hT:'পুরনো iPhone বা MacBook কিনছেন? আগে যাচাই করুন, তারপর টাকা দিন।',hS:'লক, চুরি, নকল পার্টস আর দুর্বল ব্যাটারি ধরার ধাপে ধাপে গাইড। শেষে পাবেন পরিষ্কার সিদ্ধান্ত: কিনবেন, দাম কমাবেন, নাকি ছাড়বেন।',fcts:['ফ্রি','সাইন ইন লাগে না','উত্তর আপনার ফোনেই থাকে'],
+Object.assign(U.bn,{hS:'লক, চুরি, নকল পার্টস আর দুর্বল ব্যাটারি ধরার ধাপে ধাপে গাইড। শেষে পাবেন পরিষ্কার সিদ্ধান্ত: কিনবেন, দাম কমাবেন, নাকি ছাড়বেন।',fcts:['ফ্রি','সাইন ইন লাগে না','উত্তর আপনার ফোনেই থাকে'],
 dCap:'নমুনা ফলাফল',dRows:[['p','iCloud লক','বন্ধ'],['p','IMEI','মিলেছে'],['f','ব্যাটারি','৭৮%'],['m','গ্লাস','হালকা আঁচড়'],['p','টাচ','সব ঠিক']],
-rkH:'বাইরে থেকে ঠিক, ভেতরে সমস্যা',rkS:'হাতে নিয়ে দেখলে যে তিনটা জিনিস সবচেয়ে সহজে চোখ এড়িয়ে যায়।',rk:[['আগের মালিকের iCloud লক','রিসেটের পর আগের মালিকের পাসওয়ার্ড ছাড়া ডিভাইস চালুই হয় না। তখন সেটা শুধু পার্টসের দামে বিক্রি করা যায়।'],['ব্লক করা বা রেজিস্ট্রেশন ছাড়া IMEI','ফোন চলবে, ক্যামেরাও ভালো, কিন্তু SIM কাজ করবে না। কেনার আগে একটা SMS পাঠালেই জানা যায়।'],['বদলানো স্ক্রিন আর ব্যাটারি','নকল পার্টস লাগানো ডিভাইসের দাম অনেক কম হওয়া উচিত। কোথায় দেখলে ধরা পড়ে, সেটা দেখিয়ে দিই।']],
 fwH:'তিন ধাপে সিদ্ধান্ত',fw:[['ডিভাইস বেছে নিন','বিক্রেতার সামনে বসেই শুরু করুন। কিছু ইনস্টল করতে হয় না।'],['ধাপ ধরে দেখুন','কোথায় চাপতে হবে লেখা আছে। টাচ, স্ক্রিন, ক্যামেরা আর সাউন্ডের টেস্ট পেজেই চলে।'],['ফলাফল নিয়ে কথা বলুন','স্কোর, সমস্যার তালিকা আর সিদ্ধান্ত একসাথে। তালিকাটা দেখিয়ে দাম কমাতে বলুন।']],
 ckH:'প্রতিটা ডিভাইসে ২৩টা চেক',ckS:'লাল চিহ্নের জরুরি চেকগুলো শেষ না হলে "কেনা যায়" দেখাবে না।',
 fqH:'যা জানতে চাইতে পারেন',fq:[['আমার তথ্য কি কোথাও পাঠানো হয়?','না। উত্তর, নোট আর IMEI শুধু আপনার ব্রাউজারে থাকে। আমাদের কোনো অ্যাকাউন্ট বা ডেটাবেস নেই।'],['কতক্ষণ লাগে?','সেটা ডিভাইস আর আপনার অভিজ্ঞতার উপর নির্ভর করে। তাড়াহুড়া না করে সময় হাতে নিয়ে যান। মাঝপথে থামলে একই ব্রাউজারে পরে চালিয়ে যাওয়া যায়।'],['MacBook-এর স্ক্রিপ্টটা কি নিরাপদ?','এটা শুধু তথ্য পড়ে। কিছু ইনস্টল বা বদল করে না, পাসওয়ার্ডও চায় না। পুরো কোড GitHub-এ খোলা আছে। স্ক্রিপ্ট ছাড়াও সব চেক করা যায়।'],['iPhone-এ সব অটো হয় না কেন?','Apple কোনো ওয়েবসাইটকে ব্যাটারি, IMEI বা লকের তথ্য পড়তে দেয় না। তাই ওগুলো Settings-এ কোথায় আছে দেখিয়ে দিই, আপনি মিলিয়ে নেন।'],['ফলাফল ভালো এলে কি নিশ্চিন্তে কেনা যায়?','ঝুঁকি অনেক কমে, কিন্তু এটা গ্যারান্টি না। ভেতরের সব সমস্যা বাইরে থেকে ধরা যায় না। টাকা দেওয়ার আগে নিজের সামনে রিসেট করিয়ে নিন।']],
 laH:'দেখা করতে যাওয়ার আগে লিংকটা সেভ করে রাখুন',laS:'বিক্রেতার সামনে গিয়ে ডিভাইস বেছে নিলেই চেক শুরু।',laB:'চেক শুরু করুন',src:'GitHub-এ কোড দেখুন'});
-Object.assign(U.en,{hT:'Buying a used iPhone or MacBook? Check it before you pay.',hS:'A step-by-step guide to spotting locks, theft, fake parts and weak batteries. It ends with a clear answer: buy, negotiate or walk away.',fcts:['Free','No sign-in','Answers stay on your phone'],
+Object.assign(U.en,{hS:'A step-by-step guide to spotting locks, theft, fake parts and weak batteries. It ends with a clear answer: buy, negotiate or walk away.',fcts:['Free','No sign-in','Answers stay on your phone'],
 dCap:'Sample result',dRows:[['p','iCloud lock','Off'],['p','IMEI','Matches'],['f','Battery','78%'],['m','Glass','Light scratches'],['p','Touch','All good']],
-rkH:'Fine on the outside, trouble inside',rkS:'The three things that are easiest to miss when you only hold it in your hand.',rk:[['The last owner\'s iCloud lock','After a reset the device won\'t start without the previous owner\'s password. It\'s then only worth its parts.'],['A blocked or unregistered IMEI','The phone runs and the camera is great, but no SIM works. In Bangladesh one text message tells you before you buy.'],['Replaced screens and batteries','A device with copy parts should cost much less. We show you where to look to catch them.']],
 fwH:'Three steps to a decision',fw:[['Pick the device','Start right in front of the seller. There\'s nothing to install.'],['Follow the steps','Each one says where to tap. Touch, screen, camera and sound tests run on the page.'],['Talk with the result in hand','A score, a list of problems and a verdict in one place. Show the list and ask for a lower price.']],
 ckH:'23 checks for each device',ckS:'It won\'t say "Good to buy" until the essential checks, marked in red, are done.',
 fqH:'Questions you may have',fq:[['Is my data sent anywhere?','No. Your answers, notes and IMEI stay in your browser. There are no accounts and no database.'],['How long does it take?','That depends on the device and your experience, so go with time to spare. If you stop halfway, you can carry on later in the same browser.'],['Is the MacBook script safe?','It only reads information. It installs and changes nothing and never asks for a password. All of the code is open on GitHub. You can also do every check without it.'],['Why isn\'t everything automatic on iPhone?','Apple doesn\'t let websites read the battery, IMEI or lock status. We show you where each one is in Settings and you compare.'],['Is it safe to buy if the result is good?','The risk is much lower, but it isn\'t a guarantee. Some faults can\'t be seen from outside. Always have the device erased in front of you before you pay.']],
@@ -757,8 +802,45 @@ laH:'Save this link before you meet the seller',laS:'Pick the device when you\'r
 const IC={check:'<path d="M20 6 9 17l-5-5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/>'};
 const ic=(k,s='')=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${s}>${IC[k]}</svg>`;
 const ring=(n,p,t)=>`<div class="ring" style="--p:${p}"><svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="68"/>${p?'<circle cx="74" cy="74" r="68" pathLength="100"/>':''}</svg><div class="n">${n}</div>${t?`<div class="t">${t}</div>`:''}</div>`;
+Object.assign(U.bn,{hT1:'পুরনো iPhone বা MacBook কিনছেন?',hT2:'আগে যাচাই করুন,',hT3:'তারপর টাকা দিন।',
+rkH:'"একদম ফ্রেশ, কোনো সমস্যা নাই।"',rkS:'এই কথাটা সবাই শুনেছি। অনেক সময় সত্যি, অনেক সময় না। স্ক্রল করে দেখুন, না দেখে কিনলে কী হতে পারে।',sel:'বিক্রেতা',you:'আপনি',
+st:[['iCloud? ওটা পরে খুলে দেব, চিন্তা নাই।','বাসায় গিয়ে রিসেট দিলেন, ফোন আর চালু হলো না','আগের মালিকের পাসওয়ার্ড ছাড়া এই স্ক্রিন পার হওয়া যায় না। অথচ কেনার আগে Settings-এর একদম উপরে তাকালেই বোঝা যেত।'],['SIM লাগালেই চলবে, অফিসিয়াল সেট।','ফোন চমৎকার, শুধু নেটওয়ার্ক নেই','IMEI ব্লক করা বা রেজিস্ট্রেশন ছাড়া হলে SIM কাজ নাও করতে পারে। একটা SMS পাঠালেই সেটা আগে জানা যায়।'],['ব্যাটারি নতুনের মতো, কিছু বদলানো হয়নি।','দুপুরের আগেই চার্জ শেষ','Battery Health আর Parts and Service History খুললেই আসল অবস্থা দেখা যায়। তখন দামটাও সেই হিসেবে বলতে পারবেন।'],['ভাই, এই তালিকাটা একটু দেখেন।','এবার কথা বলবেন আপনি','কী ঠিক আছে আর কী নেই, সব এক জায়গায়। দাম কমান, নয়তো নিশ্চিন্তে ফিরে আসুন।']],
+s1:'iPhone লক করা',s1t:'আগের মালিকের Apple Account দিয়ে সাইন ইন করুন',s1f:'পাসওয়ার্ড',s2:'নেটওয়ার্ক নেই',s2r:[['SIM','কাজ করছে না'],['IMEI','ব্লক করা']],s3:'ব্যাটারি ৭৮%',s3r:[['অবস্থা','Service'],['ব্যাটারি','Unknown Part']],
+tyH:'নিজেই ঘষে দেখুন',tyS:'iPhone-এর আসল টাচ টেস্ট এভাবেই চলে, পুরো স্ক্রিন জুড়ে। যে ঘর সবুজ হয় না, সেখানে টাচ নষ্ট।',tyG:'আঙুল বা মাউস পাশাপাশি ঘষুন',tyD:'সব ঘর সবুজ, টাচ একদম ঠিক!',tyR:'আবার',
+tsG:'শেষ',tsL:'টা ধাপ বাকি',tsA:'সব ধাপ শেষ, এবার ফলাফল দেখুন',relB:'টাকা দেওয়ার আগেই ধরা পড়েছে। এটাই দরকার ছিল।',relG:'দারুণ, আপনি সব দেখে তারপর কিনছেন।'});
+Object.assign(U.en,{hT1:'Buying a used iPhone or MacBook?',hT2:'Check it first,',hT3:'then pay.',
+rkH:'"It\'s like new, no problems at all."',rkS:'We\'ve all heard that one. Often it\'s true, sometimes it isn\'t. Scroll to see what can happen when you buy without checking.',sel:'Seller',you:'You',
+st:[['iCloud? I\'ll remove it later, don\'t worry.','You reset it at home and it never starts again','Nobody gets past this screen without the last owner\'s password. One look at the top of Settings would have told you.'],['Just put your SIM in, it\'s an official set.','A lovely phone with no network','If the IMEI is blocked or unregistered, your SIM may not work. In Bangladesh one text message tells you beforehand.'],['Battery\'s like new, nothing was replaced.','Out of charge before lunch','Battery Health and Parts and Service History show the real condition, so you can name a price that fits.'],['Have a look at this list, please.','Now you do the talking','What works and what doesn\'t, all in one place. Bring the price down, or walk away with an easy mind.']],
+s1:'iPhone locked',s1t:'Sign in with the previous owner\'s Apple Account',s1f:'Password',s2:'No network',s2r:[['SIM','Not working'],['IMEI','Blocked']],s3:'Battery 78%',s3r:[['Condition','Service'],['Battery','Unknown Part']],
+tyH:'Go on, rub it',tyS:'The real iPhone touch test works just like this, across the whole screen. A square that won\'t turn green is a dead spot.',tyG:'Rub sideways with a finger or mouse',tyD:'All green, touch works perfectly!',tyR:'Again',
+tsG:'done',tsL:' steps left',tsA:'Every step done. See your result',relB:'You caught it before paying. That\'s exactly the point.',relG:'Great, you checked everything before buying.'});
+IC.lock='<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';IC.nosim='<path d="M4 20h2v-4M10 20v-8M15 20v-5M20 20V5M3 3l18 18"/>';IC.shield='<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/>';IC.cup='<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8.500 3v3M12.500 3v3"/>';
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const rows=()=>`<ul class="iss">${u('dRows').map(r=>`<li><span class="dot ${r[0]}"></span><span>${r[1]}</span><em>${r[2]}</em></li>`).join('')}</ul>`;
+const story=()=>{const dl=r=>`<dl>${r.map(x=>`<div><dt>${x[0]}</dt><dd class="no">${x[1]}</dd></div>`).join('')}</dl>`;
+ const scr=[`<div class="big">${ic('lock')}</div><b>${u('s1')}</b>${u('s1t')}<div class="fld">${u('s1f')}</div>`,`<div class="big">${ic('nosim')}</div><b>${u('s2')}</b>${dl(u('s2r'))}`,`<div class="bt"><i></i></div><b>${u('s3')}</b>${dl(u('s3r'))}`,`<div class="score amb">${ring(94,94)}<b>${u('vNeg')}</b></div>${rows()}`];
+ return`<section class="story" id="story" data-c="0"><div class="stage" aria-hidden="true"><div class="ph">${scr.map((h,j)=>`<div class="scr${j?'':' on'}">${h}</div>`).join('')}</div></div><div class="chs">${u('st').map((c,j)=>`<article class="ch${j==3?' me':''}" data-ch="${j}"><div><span class="who">${u(j==3?'you':'sel')}</span><span class="say1">${c[0]}</span></div><h3>${c[1]}</h3><p>${c[2]}</p>${j==3?`<button class="btn" type="button" data-dev="ip">${u('laB')}</button>`:''}</article>`).join('')}</div></section>`};
+// Scroll effects for the landing page. Without IntersectionObserver, or with reduced motion, everything is simply shown.
+let fxOff=null;
+function landingFx(){if(fxOff)fxOff();fxOff=null;const root=$('card');root.classList.remove('fx');if(D||!window.IntersectionObserver)return;const obs=[];
+ const st=$('story'),scr=[...st.querySelectorAll('.scr')];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target.dataset.ch;st.dataset.c=c;scr.forEach((x,j)=>x.classList.toggle('on',j==c))}}),{rootMargin:'-62% 0px -37% 0px'});
+ st.querySelectorAll('.ch').forEach(e=>so.observe(e));obs.push(so);
+ if(!calm.matches){root.classList.add('fx');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});root.querySelectorAll('.rv,.ch').forEach(e=>io.observe(e));obs.push(io)}
+ tryPad();fxOff=()=>obs.forEach(o=>o.disconnect())}
+function tryPad(){const g=$('tp'),m=$('tpm');g.innerHTML='<i></i>'.repeat(32);const c=[...g.children];let n=0;const show=()=>{m.innerHTML=n<32?`<span>${u('tyG')}</span><b>${n}/32</b>`:`<span>${ic('check')} ${u('tyD')}</span><button id="tpr" type="button">${u('tyR')}</button>`};show();g.parentNode.classList.remove('win');
+ const at=(x,y)=>{const e=document.elementFromPoint(x,y);if(e&&e.parentNode==g&&!e.className){e.className='on';n++;show();if(n==32){g.parentNode.classList.add('win');buzz([12,40,20])}}};let px,py;
+ const mv=e=>{const k=px===undefined?1:Math.ceil(Math.hypot(e.clientX-px,e.clientY-py)/18)||1;for(let j=1;j<=k;j++)at(px===undefined?e.clientX:px+(e.clientX-px)*j/k,py===undefined?e.clientY:py+(e.clientY-py)*j/k);px=e.clientX;py=e.clientY};
+ g.onpointerdown=e=>{if(g.hasPointerCapture&&g.hasPointerCapture(e.pointerId))g.releasePointerCapture(e.pointerId);px=py=undefined;mv(e)};g.onpointermove=mv;g.onpointerleave=g.onpointercancel=()=>{px=py=undefined}}
+// Small rewards while answering
+const buzz=p=>{try{navigator.vibrate&&!calm.matches&&navigator.vibrate(p)}catch(e){}};
+let tT=0;function toast(a,b){const t=$('toast');t.innerHTML=`${ic('check')}<div>${esc(a)}<span>${esc(b)}</span></div>`;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2400)}
+function reward(id,was){const c=C.find(x=>x.id==id),b=document.querySelector(`.ans [data-a="${S.a[id]}"]`);if(b&&C[S.i]==c){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+ const d=document.querySelector(`#list [data-j="${C.indexOf(c)}"] .dot`);if(d)d.classList.add('new');buzz(12);if(was)return;const left=C.filter(x=>!S.a[x.id]).length;
+ if(!left)toast(`${N}/${N}`,u('tsA'));else if(C.filter(x=>x.g==c.g).every(x=>S.a[x.id]))toast(`${gl(c.g)}: ${u('tsG')}`,left+u('tsL'))}
+function celebrate(v,sc){if(calm.matches)return;const n=document.querySelector('.score .n');if(n&&sc){const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900);n.textContent=Math.round(sc*(1-Math.pow(1-k,3)));if(k<1&&n.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ if(v!='Good')return;const x=document.createElement('div');x.className='conf';x.setAttribute('aria-hidden','true');x.innerHTML=[...Array(36)].map((_,j)=>`<i style="--x:${j*2.8}%;--c:${['#5fe0a2','#ffd23f','#0f6b4a','#ff7378'][j%4]};--d:${1.8+(j*7%10)/8}s;--w:${(j*5%9)/12}s;--s:${(j*13%80)-40}px;--r:${j*97%720}deg"></i>`).join('');document.body.append(x);setTimeout(()=>x.remove(),4200)}
 let tab='ip';
-const checks=()=>{const X=tab=='ip'?CI:CM;return`<div class="tabs" role="group">${[['ip','iPhone'],['mac','MacBook']].map(t=>`<button type="button" data-tab="${t[0]}" aria-pressed="${tab==t[0]}">${t[1]}</button>`).join('')}</div><div class="grp">${[...new Set(X.map(c=>c.g))].map(g=>`<section><h3>${gl(g,tab)}</h3><ul>${X.filter(c=>c.g==g).map(c=>`<li>${c.crit?ic('alert',' style="color:var(--red)"'):ic('check')}<span>${esc(L(c).t)}</span></li>`).join('')}</ul></section>`).join('')}</div>`};
+const checks=()=>{const X=tab=='ip'?CI:CM;return`<div class="tabs" role="group">${[['ip','iPhone'],['mac','MacBook']].map(t=>`<button type="button" data-tab="${t[0]}" aria-pressed="${tab==t[0]}">${t[1]}</button>`).join('')}</div><div class="grp">${[...new Set(X.map(c=>c.g))].map(g=>`<section class="rv in"><h3>${gl(g,tab)}</h3><ul>${X.filter(c=>c.g==g).map((c,j)=>`<li style="--n:${j}">${c.crit?ic('alert',' style="color:var(--red)"'):ic('check')}<span>${esc(L(c).t)}</span></li>`).join('')}</ul></section>`).join('')}</div>`};
 // The floating button is only redrawn when the language changes, so its animation doesn't restart on every tap.
 let fabOff=false;try{fabOff=localStorage.getItem('mbi-fab')=='off'}catch(e){}
 function fab(){const f=$('fab');document.body.classList.toggle('nofab',!COFFEE);document.body.classList.toggle('step',!!D&&!home&&S.i<N);document.body.classList.toggle('done',!!D&&!home&&S.i>=N);
@@ -766,13 +848,15 @@ function fab(){const f=$('fab');document.body.classList.toggle('nofab',!COFFEE);
  f.innerHTML=`<div class="say"><a ${a}><b>${u('fabQ')}</b>${u('fabT')}</a><button id="fabx" type="button" aria-label="${u('fabX')}">×</button></div><a class="go" ${a} aria-label="${u('cofB')}" title="${u('cofB')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path class="st" d="M8.5 7c-1-1.2 1-2 0-3.5"/><path class="st" d="M12.5 7c-1-1.2 1-2 0-3.5"/></svg></a>`}
 function renderPick(){const n=d=>{const x=read(keyOf(d));return x&&x.a?Object.keys(x.a).length:0};
  const b=(d,name,t,svg)=>`<button class="pk" type="button" data-dev="${d}"><svg class="d" viewBox="0 0 80 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5">${svg}</svg><span><b>${name}</b><em>${u(t)}</em>${n(d)?`<em class="go">${u('pOld')}: ${n(d)}/23</em>`:''}</span>${ic('arrow')}</button>`;
- $('card').innerHTML=`<section class="hero"><div><h1>${u('hT')}</h1><p class="lead">${u('hS')}</p><h2>${u('pH')}</h2><div class="pks">${b('ip','iPhone','pI','<rect x="25" y="3" width="30" height="58" rx="7"/><path d="M35 9h10" stroke-linecap="round"/>')}${b('mac','MacBook','pM','<rect x="13" y="9" width="54" height="36" rx="4"/><path d="M4 53h72" stroke-linecap="round"/>')}</div><ul class="facts">${u('fcts').map(t=>`<li>${ic('check')}${t}</li>`).join('')}</ul></div>
- <figure class="demo"><div class="ph"><div class="score amb">${ring(94,94)}<b>${u('vNeg')}</b></div><ul class="iss">${u('dRows').map(r=>`<li><span class="dot ${r[0]}"></span><span>${r[1]}</span><em>${r[2]}</em></li>`).join('')}</ul></div><figcaption>${u('dCap')}</figcaption></figure></section>
- <section class="sec"><h2>${u('rkH')}</h2><p class="lead">${u('rkS')}</p><div class="risk">${u('rk').map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div></section>
- <section class="sec alt"><h2>${u('fwH')}</h2><ol class="flow" style="margin-top:32px">${u('fw').map(r=>`<li><h3>${r[0]}</h3><p>${r[1]}</p></li>`).join('')}</ol></section>
- <section class="sec"><h2>${u('ckH')}</h2><p class="lead">${u('ckS')}</p><div id="checks">${checks()}</div></section>
+ $('card').innerHTML=`<section class="hero"><div><h1>${u('hT1')} <mark>${u('hT2')}<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C50 2 140 2 197 7"/></svg></mark> ${u('hT3')}</h1><p class="lead">${u('hS')}</p><h2>${u('pH')}</h2><div class="pks">${b('ip','iPhone','pI','<rect x="25" y="3" width="30" height="58" rx="7"/><path d="M35 9h10" stroke-linecap="round"/>')}${b('mac','MacBook','pM','<rect x="13" y="9" width="54" height="36" rx="4"/><path d="M4 53h72" stroke-linecap="round"/>')}</div><ul class="facts">${u('fcts').map(t=>`<li>${ic('check')}${t}</li>`).join('')}</ul></div>
+ <figure class="demo"><div class="ph"><div class="score amb">${ring(94,94)}<b>${u('vNeg')}</b></div>${rows()}</div><figcaption>${u('dCap')}</figcaption></figure></section>
+ <section class="sec hook"><h2 class="rv">${u('rkH')}</h2><p class="lead rv" style="margin:0;--dl:.1s">${u('rkS')}</p></section>
+ ${story()}
+ <section class="sec try"><div class="rv"><h2>${u('tyH')}</h2><p>${u('tyS')}</p></div><div class="pad2 rv"><div id="tp" aria-hidden="true"></div><div id="tpm" role="status"></div></div></section>
+ <section class="sec alt"><h2>${u('fwH')}</h2><ol class="flow" style="margin-top:32px">${u('fw').map((r,j)=>`<li class="rv" style="--dl:${j*.12}s"><h3>${r[0]}</h3><p>${r[1]}</p></li>`).join('')}</ol></section>
+ <section class="sec"><h2>${u('ckH')}</h2><p class="lead">${u('ckS')}</p><div id="checks">${checks().replace(/class="rv in"/g,'class="rv"')}</div></section>
  <section class="sec alt fq"><h2>${u('fqH')}</h2><div class="faq">${u('fq').map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('')}</div></section>
- <section class="sec last"><h2>${u('laH')}</h2><p style="margin:0">${u('laS')}</p><div class="row"><button class="btn solid" type="button" data-dev="ip">iPhone: ${u('laB')}</button><button class="btn" type="button" data-dev="mac">MacBook: ${u('laB')}</button></div></section>
+ <section class="sec last"><h2 class="rv">${u('laH')}</h2><p style="margin:0">${u('laS')}</p><div class="row"><button class="btn solid" type="button" data-dev="ip">iPhone: ${u('laB')}</button><button class="btn" type="button" data-dev="mac">MacBook: ${u('laB')}</button></div></section>
  <footer class="foot"><div><p class="small">${u('pFoot')}</p><p class="small"><a href="https://github.com/nazmulsujon/macbook-inspector" target="_blank" rel="noopener">${u('src')}</a></p></div>${coffee()}</footer>`}
 const missing=()=>KF.filter(k=>!hitK.has(k[0]));
 const kOpen=()=>missing().filter(k=>!S.bk.includes(k[0]));
@@ -876,10 +960,10 @@ function renderStep(){
  ${macNote(c.id)}${toolHTML(c)}
  <div class="ans${c.crit?' three':''}" role="group">${(c.crit?['p','f','s']:['p','m','f','s']).map(k=>`<button type="button" class="${k}" data-a="${k}" aria-pressed="${a==k}"><span class="dot ${k}"></span>${u(k)}</button>`).join('')}</div><p class="src" id="src" role="status"></p>
  <label class="nl" for="note">${u('note')}</label><textarea id="note" rows="1" placeholder="${u('notePh')}">${esc(S.n[c.id]||'')}</textarea>
- <div class="nav"><button class="btn" id="prev" type="button"${S.i?'':' disabled'}>${u('back')}</button><button class="btn solid" id="nxt" type="button">${S.i==N-1?u('see'):u('next')}</button></div>`;
+ <div class="nav"><button class="btn" id="prev" type="button"${S.i?'':' disabled'}>${u('back')}</button><button class="btn solid${a?' ready':''}" id="nxt" type="button">${S.i==N-1?u('see'):u('next')}</button></div>`;
  if(c.tool=='cyc')showCyc();if(c.tool=='cap')showCap();if(c.tool=='keys')keysUI();if(c.tool=='color')showScr();if(c.tool=='imei')showIm();if(c.tool=='touch')showTouch();updSrc()}
 function updSrc(m){const e=$('src'),c=C[S.i];if(!e||!c)return;e.classList.toggle('warn',!!m);e.textContent=m||(S.a[c.id]?u({auto:'srcA',mac:'srcS'}[S.src[c.id]]||'srcM'):'')}
-function updAns(){const c=C[S.i];if(!c||home)return;document.querySelectorAll('.ans button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==S.a[c.id]));$('bar').style.width=Object.keys(S.a).length/N*100+'%';updSrc();renderList()}
+function updAns(){const c=C[S.i];if(!c||home)return;document.querySelectorAll('.ans button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==S.a[c.id]));$('bar').style.width=Object.keys(S.a).length/N*100+'%';$('nxt').classList.toggle('ready',!!S.a[c.id]);updSrc();renderList()}
 function showScr(){const t=$('ctxt');if(t)t.textContent=!S.scr?'':S.scr<COLORS.length?`${u('colorPart')}: ${S.scr}/${COLORS.length}`:u('colorDone')}
 function showCap(){const t=$('captxt');if(!t)return;const r=capRate(),bad=S.pct&&whole(S.pct,1,100)===null;t.classList.toggle('warn',!!bad);t.textContent=bad?u('capErr'):r&&r.n!==null?`${r.n}% · ${u('cap'+r.st.toUpperCase())}`:u('capN')}
 function showCyc(){const r=cycRate(S.cyc),bar=$('cycbar'),t=$('cyctxt');if(!bar)return;t.classList.toggle('warn',!r&&!!S.cyc);if(!r){bar.style.width='0';t.textContent=u(S.cyc?'cycErr':'vs');return}
@@ -887,7 +971,7 @@ function showCyc(){const r=cycRate(S.cyc),bar=$('cycbar'),t=$('cyctxt');if(!bar)
 function renderRes(){
  const R=calc();zones('none');$('cap').textContent=u('result');
  const item=(c,cls)=>`<li><span class="dot ${cls}"></span><span>${esc(L(c).issue)}${det(c)?`<em>${esc(det(c))}</em>`:''}</span></li>`;
- $('card').innerHTML=`<div class="res"><div class="score ${({Good:'',Neg:'amb',Near:'amb',NearN:'amb',Lock:'red',Bad:'red',Stop:'red',Wait:'gry'})[R.v]}">${ring(R.done<10?'–':R.sc,R.done<10?0:R.sc,u('score'))}<div class="v"><h2>${u('v'+R.v)}</h2><p>${u('v'+R.v+'T')}</p></div></div>
+ $('card').innerHTML=`<div class="res"><div class="score ${({Good:'',Neg:'amb',Near:'amb',NearN:'amb',Lock:'red',Bad:'red',Stop:'red',Wait:'gry'})[R.v]}">${ring(R.done<10?'–':R.sc,R.done<10?0:R.sc,u('score'))}<div class="v"><h2>${u('v'+R.v)}</h2><p>${u('v'+R.v+'T')}</p>${/Stop|Bad|Good/.test(R.v)?`<p class="relief">${ic('shield')}<span>${u(R.v=='Good'?'relG':'relB')}</span></p>`:''}</div></div>
  <div class="counts">${['p','m','f','s'].map((k,j)=>`<div><b>${R.cnt[k]}</b><span>${u('cnt')[j]}</span></div>`).join('')}</div>${N-Object.keys(S.a).length?`<p class="small" style="margin:0">${u('left')}: ${N-Object.keys(S.a).length}</p>`:''}
  ${R.deal.length?`<div><h3>${u('dealH')}</h3><ul class="iss">${R.deal.map(c=>item(c,'f')).join('')}</ul></div>`:''}
  ${S.mac?`<div class="mac">${macDl(S.mac)}</div>`:''}
@@ -907,8 +991,8 @@ function render(){
  ['ttl','sub','lang','hint'].forEach(k=>$(k).textContent=u(!D&&k=='ttl'?'pTtl':!D&&k=='sub'?'pSub':k));$('dev').textContent='⇄ '+u('other');$('card').toggleAttribute('aria-live',!!D);if(D)$('card').setAttribute('aria-live','polite');
  $('svgm').style.display=D=='ip'?'none':'';$('svgi').style.display=D=='ip'?'':'none';document.body.classList.toggle('pick',!D);
  const done=Object.keys(S.a).length;$('bar').style.width=done/N*100+'%';
- document.body.classList.toggle('home',home);armed=0;!D?renderPick():imp?imp.x?renderX():renderImp():home?renderHome():S.i>=N?renderRes():renderStep();renderList();fab()}
-function go(j){home=false;S.i=Math.max(0,Math.min(N,j));save();render();$('card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ document.body.classList.toggle('home',home);armed=0;!D?renderPick():imp?imp.x?renderX():renderImp():home?renderHome():S.i>=N?renderRes():renderStep();renderList();fab();landingFx()}
+function go(j){const from=home?-1:S.i;$('toast').classList.remove('on');home=false;S.i=Math.max(0,Math.min(N,j));save();render();const k=$('card');k.classList.remove('fwd','bwd');void k.offsetWidth;k.classList.add(S.i<from?'bwd':'fwd');if(S.i>=N){const R=calc();celebrate(R.v,R.done<10?0:R.sc)}$('card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function copyText(){const R=calc(),en=S.lang=='en';const lines=[u('ttl'),...(S.mac?macRows(S.mac).map(r=>r.join(': ')).concat(''):[]),`${u('score')}: ${R.done<10?'-':R.sc} · ${u('v'+R.v)}`];
  if(R.deal.length){lines.push('',u('dealH')+':');R.deal.forEach(c=>lines.push('- '+L(c).issue+(det(c)?` (${det(c)})`:'')))}
  lines.push('',u('negH')+':');if(!R.neg.length)lines.push(u('negE'));R.neg.forEach(c=>lines.push('- '+L(c).issue+(det(c)?` (${det(c)})`:'')));if(R.pend.length){lines.push('',u('pendH')+':');R.pend.forEach(c=>lines.push('- '+L(c).t))}
@@ -919,6 +1003,7 @@ function ovEnd(){ci=COLORS.length;ovShow()}
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,#ov,#kb');if(!t)return;
  if(t.id=='ov'){ci++;ovShow();return}
+ if(t.id=='tpr'){tryPad();return}
  if(t.id=='fabx'){fabOff=true;try{localStorage.setItem('mbi-fab','off')}catch(x){}fab();return}
  if(t.id=='tgx'){touchEnd();return}
  if(t.dataset.tab){tab=t.dataset.tab;$('checks').innerHTML=checks();$('checks').querySelector(`[data-tab=${tab}]`).focus({preventScroll:true});return}
