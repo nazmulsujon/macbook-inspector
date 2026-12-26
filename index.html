@@ -3,147 +3,224 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>iPhone and MacBook inspector</title>
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#101a15">
+<title>i-inspector: check a used iPhone or MacBook before you pay</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%230f6b4a%22%2F%3E%3Ccircle%20cx%3D%2214.5%22%20cy%3D%2214.5%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22m20.6%2020.6%205%205%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14.5%2014v4.2%22%20stroke%3D%22%23b8f5d0%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2214.5%22%20cy%3D%2210.6%22%20r%3D%221.6%22%20fill%3D%22%23b8f5d0%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://i-inspector.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://i-inspector.vercel.app/">
+<meta property="og:title" content="পুরনো iPhone বা MacBook কেনার আগে যাচাই করুন">
+<meta property="og:description" content="লক, IMEI, ব্যাটারি, স্ক্রিন: ধাপে ধাপে ২৩টা চেক। ফ্রি, সাইন ইন লাগে না।">
+<meta property="og:image" content="https://i-inspector.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="A free step-by-step checklist for checking a used iPhone or MacBook before you pay. পুরনো iPhone বা MacBook কেনার আগে ধাপে ধাপে চেক করুন।">
 <meta name="claude:search" content="A step-by-step checklist that helps a buyer inspect a used iPhone, MacBook Air or MacBook Pro before paying, in Bangla with an English toggle. Each check explains where to click in macOS, has built-in screen colour, keyboard, trackpad and speaker tests, and takes a pass, minor issue, fail or skip answer. It ends with a condition score, a buy, negotiate or walk away verdict and a copyable list of issues. Also called a used laptop buying checklist or second-hand Mac inspection guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#0b0b0b,#f4f4f4);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e3e3e3,#262626);--card:light-dark(#ffffff,#0d0d0d);--mint:#b8f5d0;--mintink:light-dark(#0b0b0b,#b8f5d0);--field:light-dark(#b8f5d0,#0f2a1c);--fieldink:light-dark(#0b0b0b,#b8f5d0);--amber:#f2a516;--red:#e5484d;--pass:light-dark(#17803d,#7fe3a6)}
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f4,#09110d);--card:light-dark(#ffffff,#101a15);--ink:light-dark(#0c1f17,#e9f3ed);--soft:light-dark(#50635a,#9fb3a8);--line:light-dark(#dbe4df,#23342b);
+--brand:light-dark(#0f6b4a,#62dfa3);--onbrand:light-dark(#ffffff,#06261a);--deep:#0a2c20;--mint:#b8f5d0;--mintink:var(--brand);
+--field:light-dark(#e2f3e9,#143126);--fieldink:light-dark(#0b3d2b,#b8f5d0);--amber:light-dark(#c77700,#f2a516);--red:light-dark(#cf2f36,#ff7378);--pass:light-dark(#15803d,#62dfa3);
+--warnbg:light-dark(#fdeeee,#2c1214);--warnink:light-dark(#8f1d21,#ffb3b5);--r:16px;--sh:0 1px 2px light-dark(#0c1f1712,#0000),0 8px 24px light-dark(#0c1f170d,#0000);
+--head:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;--body:"Hind Siliguri",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
-:lang(bn) body,body:lang(bn){font-family:"Hind Siliguri",Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:"Space Grotesk","Hind Siliguri",system-ui,sans-serif;line-height:1.1;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.2;margin:0;font-weight:700;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,#kb:focus-visible{outline:3px solid var(--mintink);outline-offset:2px}
-a{color:inherit}
-code{font:600 .92em/1.4 Inter,"Hind Siliguri",sans-serif;background:light-dark(#f0f0f0,#1c1c1c);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
-header{background:#000;color:#fff;padding:14px max(4vw,16px) 0}
-.top{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
-.top h1{font-size:clamp(24px,4.5vw,36px);flex:1 1 220px}
-.top p{margin:2px 0 0;color:#bdbdbd;font-size:14px}
-#lang,#dev{background:transparent;border:1.5px solid #fff;border-radius:999px;padding:8px 16px;min-height:44px;color:#fff;font-weight:600}
-.prog{max-width:1240px;margin:12px auto 0;height:6px;background:#2a2a2a;border-radius:3px 3px 0 0;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
-main{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.side{position:sticky;top:12px}}
-.art{background:var(--field);color:var(--fieldink);border-radius:18px;padding:16px 16px 12px}
-.art svg{display:block;width:100%;max-height:34vh;margin:0 auto}
-.art .cap{font-size:14px;margin:4px 0 0;text-align:center;font-weight:600}
-.lap .b{fill:light-dark(#f7f7f7,#1a1a1a);stroke:currentColor;stroke-width:2.5}
-.lap .z{fill:light-dark(#ffffff,#000000);stroke:currentColor;stroke-width:2;transition:fill .25s}
-.lap .z.on{fill:light-dark(#0b0b0b,#b8f5d0)}
-.lap .kbk{fill:none;stroke:light-dark(#9a9a9a,#555);stroke-width:1}
-.lap .z.on + .kbk,.lap .kbk.on{stroke:light-dark(#b8f5d0,#0b0b0b)}
-.hint{font-size:14px;color:var(--soft);margin:12px 2px 0}
-.list{margin-top:16px}
-.list h3{font-size:14px;color:var(--soft);font-family:inherit;font-weight:600;margin:14px 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;min-height:40px;font-size:14px;text-align:start}
-.chip.cur{border-color:var(--ink)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
-.dot.p{background:var(--pass)}.dot.m{background:var(--amber)}.dot.f{background:var(--red)}.dot.s{background:transparent;border:2px solid var(--soft)}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
-.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--soft);margin-bottom:8px}
-.tag{background:var(--field);color:var(--fieldink);border-radius:999px;padding:2px 10px;font-weight:600}
-.card h2{font-size:clamp(26px,4vw,38px);margin:4px 0 10px}
-.crit{display:flex;gap:8px;align-items:flex-start;background:light-dark(#fff0f0,#2a0f10);color:light-dark(#8f1d21,#ffb3b5);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px;margin:10px 0}
-.crit b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
-.why{color:var(--soft);margin:0 0 14px;max-width:68ch}
-.card h4{margin:16px 0 6px;font-size:15px}
-ol.how{margin:0;padding-inline-start:1.4em;max-width:68ch}
-ol.how li{margin:6px 0;padding-inline-start:4px}
-.tool{margin:18px 0 4px;border:1.5px dashed var(--line);border-radius:14px;padding:14px}
-.tool .row{display:flex;flex-wrap:wrap;gap:8px}
-.btn{border:1.5px solid var(--ink);background:transparent;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn.mint{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}
-.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0 12px}
-@media(min-width:600px){.ans{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.ans button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 8px;min-height:56px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
-.ans button[aria-pressed=true].p{border-color:var(--pass);background:light-dark(#e6f9ee,#0f2a1c)}
-.ans button[aria-pressed=true].m{border-color:var(--amber);background:light-dark(#fff5e0,#2b2008)}
-.ans button[aria-pressed=true].f{border-color:var(--red);background:light-dark(#fff0f0,#2a0f10)}
-.ans button[aria-pressed=true].s{border-color:var(--soft)}
-label.nl{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
-#note{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;resize:vertical}
-.nav{display:flex;gap:8px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
-.nav .btn{flex:1 1 140px}
-input[type=number]{font:600 22px Inter,sans-serif;width:9em;max-width:100%;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink);min-height:48px}
-.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 6px}
-.meter i{display:block;height:100%;width:0;border-radius:6px}
-.small{font-size:14px;color:var(--soft)}
-#kb{outline:none;border-radius:12px;padding:8px;background:light-dark(#f3f3f3,#141414);overflow-x:auto}
-.kr{display:flex;gap:4px;margin-bottom:4px;min-width:500px}
-.k{flex:1 1 0;height:38px;border-radius:7px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600}
-.k.hit{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}
-.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px;aspect-ratio:16/10}
-.pad button{border:1.5px solid var(--line);border-radius:10px;background:var(--card);min-height:44px;font-weight:600}
-.pad button.hit{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}
-#ov{position:fixed;inset:0;z-index:9999;display:none;cursor:pointer}
-#ov p{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;margin:0;white-space:nowrap}
-.res{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.score{background:var(--field);color:var(--fieldink);border-radius:18px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
-.score.amb{background:light-dark(#ffe2a8,#33260a);color:light-dark(#0b0b0b,#ffd98a)}
-.score.red{background:light-dark(#ffd3d4,#3a1214);color:light-dark(#5e0f12,#ffb3b5)}
-.score.gry{background:light-dark(#ececec,#1c1c1c);color:var(--ink)}
-.ans.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.src{font-size:14px;color:var(--soft);margin:0 0 12px;min-height:1.4em}
-.src.warn,.warn{color:light-dark(#8f1d21,#ffb3b5);font-weight:600}
-.k.opt{border-style:dashed;color:var(--soft)}
-.mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.mk button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;min-width:44px;padding:6px 12px;font-weight:600}
-.mk button[aria-pressed=true]{border-color:var(--red);background:light-dark(#fff0f0,#2a0f10)}
-.q{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.q p{margin:0 0 8px;font-weight:600}
-#camv{display:none;width:100%;max-width:420px;border-radius:12px;background:#000;transform:scaleX(-1);margin-bottom:10px}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.pk{display:flex;align-items:center;gap:16px;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:18px 16px;margin:0 0 12px}.pk:hover{border-color:var(--ink)}.pk svg{width:80px;height:64px;flex:none;background:var(--field);color:var(--fieldink);border-radius:12px;padding:6px}.pk b{font:700 24px/1.2 "Space Grotesk",sans-serif}.pk em{display:block;font-style:normal;color:var(--soft);font-size:15px}.pk em.go{color:var(--pass);font-weight:600}
-body.pick .side,body.pick #dev,body.pick .prog i{display:none}body.pick main{grid-template-columns:minmax(0,680px);justify-content:center}
-#tg{position:fixed;inset:0;z-index:9999;display:grid;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}#tg i{border:1px solid #333}#tg i.on{background:#b8f5d0;border-color:#8fd9ae}#tg p{position:absolute;left:16px;right:16px;top:38%;margin:0;text-align:center;color:#fff;font-weight:600;font-size:20px;pointer-events:none}#tg button{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#000;border-color:#000}
-.qr{display:block;width:100%;max-width:260px;border-radius:12px;margin:12px 0}#sbox{width:140px;height:140px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;margin:12px 0}#sdot{width:24px;height:24px;border-radius:50%;background:var(--pass)}#recau{display:none;width:100%;margin-top:10px}a.btn{display:inline-block;text-decoration:none}
-.im{width:100%;max-width:340px;font:600 18px Inter,sans-serif;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink);min-height:48px;margin-bottom:12px}
-.mac{margin:16px 0 4px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
-.mac h4{margin:0 0 6px}.mac p{margin:4px 0}
-.mac dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}.mac dt{color:var(--soft)}.mac dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-details.tool summary{cursor:pointer;font-weight:600;min-height:28px}
-.cmd{display:block;padding:10px 12px;margin:8px 0;user-select:all}
-#code{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;margin-bottom:8px}
-body.home .hint,body.home .list{display:none}
-.chip .cx{color:var(--red)}
-.score .n{font:700 clamp(64px,14vw,112px)/.9 "Space Grotesk",sans-serif}
-.score .v{flex:1 1 220px}
-.score .v h2{font-size:clamp(28px,4.5vw,40px)}
-.score .v p{margin:6px 0 0}
-.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.counts div{border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.counts b{display:block;font:700 28px "Space Grotesk",sans-serif}
-.counts span{font-size:13px;color:var(--soft)}
-.iss{list-style:none;padding:0;margin:0}
-.iss li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
-.iss li .dot{margin-top:8px}
-.iss em{display:block;font-style:normal;color:var(--soft);font-size:14px}
-.tips{background:light-dark(#f5f5f5,#111);border-radius:14px;padding:4px 16px 8px}
-.tips ul{padding-inline-start:1.2em;margin:8px 0}
-#copyout{width:100%;min-height:120px;margin-top:8px;display:none;font:14px/1.4 inherit;font-family:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px}
 button,a,summary{touch-action:manipulation}
+:is(button,input,textarea,a,summary,#kb):focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+a{color:inherit}
+code{font:600 .92em/1.4 var(--body);background:light-dark(#edf2ef,#1a2821);padding:1px 7px;border-radius:6px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto;padding:8px 16px;min-height:60px}
+#logo{display:flex;align-items:center;gap:9px;font:700 21px/1 var(--head);text-decoration:none;min-height:44px}
+#logo svg{width:32px;height:32px;flex:none}
+.ttls{flex:1;border-inline-start:1px solid var(--line);padding-inline-start:12px;margin-inline-start:4px}
+.ttls h1{font-size:16px;font-weight:600}.ttls p{margin:0;color:var(--soft);font-size:13px;line-height:1.3}
+#lang,#dev{background:transparent;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap}
+#lang:hover,#dev:hover{border-color:var(--brand)}
+.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+/* app layout */
+main{max-width:1200px;margin:0 auto;padding:24px 16px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start;gap:28px}.side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;scrollbar-width:thin}}
+.art{background:var(--field);color:var(--fieldink);border-radius:var(--r);padding:14px 14px 10px}
+.art svg{display:block;width:100%;max-height:22vh;margin:0 auto}
+.art .cap{font-size:14px;margin:6px 0 0;text-align:center;font-weight:600}
+.lap .b{fill:light-dark(#f7faf8,#16231c);stroke:currentColor;stroke-width:2.5}
+.lap .z{fill:light-dark(#fff,#0b1510);stroke:currentColor;stroke-width:2;transition:fill .25s}
+.lap .z.on{fill:light-dark(#0f6b4a,#62dfa3)}
+.lap .kbk{fill:none;stroke:light-dark(#94a59c,#4b6157);stroke-width:1}
+.lap .z.on + .kbk,.lap .kbk.on{stroke:light-dark(#b8f5d0,#0a2c20)}
+.hint{font-size:14px;color:var(--soft);margin:12px 2px 0}
+.list{margin-top:14px}
+.list h3{font-size:14px;color:var(--soft);font-weight:600;margin:16px 2px 6px}
+.list>h3:first-child{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px 7px 9px;min-height:44px;font-size:15px;line-height:1.35;text-align:start}
+.chip:hover{border-color:var(--brand)}
+.chip.cur{border-color:var(--brand);background:var(--field);color:var(--fieldink);font-weight:600}
+.chip .cx{color:var(--red)}
+@media(min-width:900px){.list .chips{flex-direction:column;gap:2px}.list .chip{width:100%;border-color:transparent;background:transparent;min-height:38px;padding-block:5px}.list .chip:hover{background:var(--card)}.list .chip.cur{background:var(--field)}.chip .cx{margin-inline-start:auto}}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font:700 12px/1 system-ui,sans-serif;color:light-dark(#fff,#09110d)}
+.dot.p{background:var(--pass);border-color:var(--pass)}.dot.p::after{content:"✓"}
+.dot.m{background:var(--amber);border-color:var(--amber)}.dot.m::after{content:"!"}
+.dot.f{background:var(--red);border-color:var(--red)}.dot.f::after{content:"✕"}
+.dot.s{border-color:var(--soft);color:var(--soft)}.dot.s::after{content:"–"}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,36px);box-shadow:var(--sh)}
+.card{scroll-margin-top:76px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--soft);margin-bottom:10px}
+.tag{background:var(--field);color:var(--fieldink);border-radius:8px;padding:2px 10px;font-weight:600}
+.card h2{font-size:clamp(27px,4vw,38px);margin:4px 0 10px}
+.crit{display:flex;gap:10px;align-items:flex-start;background:var(--warnbg);color:var(--warnink);border-radius:12px;padding:11px 14px;font-weight:600;font-size:15px;margin:12px 0}
+.crit b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:light-dark(#fff,#2c1214);display:grid;place-items:center;font-size:14px}
+.why{color:var(--soft);margin:0 0 16px;max-width:66ch}
+.card h4{margin:20px 0 8px;font-size:17px}
+ol.how{list-style:none;counter-reset:h;margin:0;padding:0;max-width:70ch}
+ol.how li{counter-increment:h;position:relative;padding:0 0 12px 40px}
+ol.how li::before{content:counter(h);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--field);color:var(--fieldink);display:grid;place-items:center;font:700 14px/1 var(--head)}
+ol.how li:not(:last-child)::after{content:"";position:absolute;left:13px;top:31px;bottom:4px;width:1px;background:var(--line)}
+.tool,.mac{margin:18px 0 4px;border:1px solid var(--line);border-radius:var(--r);padding:16px;background:light-dark(#f8faf9,#0c1510)}
+.tool .row{display:flex;flex-wrap:wrap;gap:8px}
+.mac h4{margin:0 0 6px}.mac p{margin:4px 0}
+.mac dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}.mac dt{color:var(--soft)}.mac dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+details.tool summary{cursor:pointer;font-weight:600;min-height:28px}
+.cmd{display:block;padding:12px 14px;margin:8px 0;user-select:all;background:var(--deep);color:var(--mint);border-radius:10px}
+.btn{border:1px solid light-dark(#b9c8c0,#3a5146);background:var(--card);border-radius:12px;padding:10px 18px;min-height:48px;font-weight:600;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--brand)}.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.btn.solid,.btn.mint{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+:is(.btn.solid,.btn.mint):hover{background:light-dark(#0a5439,#86ebba)}
+a.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 12px}
+@media(min-width:600px){.ans{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ans.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ans button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 6px;min-height:80px;font-weight:600;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s}
+.ans button .dot{width:26px;height:26px;font-size:15px}
+.ans button.p:is(:hover,[aria-pressed=true]){border-color:var(--pass)}.ans button.m:is(:hover,[aria-pressed=true]){border-color:var(--amber)}.ans button.f:is(:hover,[aria-pressed=true]){border-color:var(--red)}.ans button.s:is(:hover,[aria-pressed=true]){border-color:var(--soft)}
+.ans button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px currentColor}
+.ans button[aria-pressed=true].p{background:light-dark(#e5f6ec,#12301f);color:light-dark(#0e5c2c,#a5f0c8)}
+.ans button[aria-pressed=true].m{background:light-dark(#fff3df,#2e2309);color:light-dark(#7a4900,#ffd98a)}
+.ans button[aria-pressed=true].f{background:var(--warnbg);color:var(--warnink)}
+.ans button[aria-pressed=true].s{background:var(--bg)}
+label.nl{display:block;font-size:15px;color:var(--soft);margin-bottom:5px}
+:is(#note,#code,.im,input[type=number]){color:var(--ink);background:var(--card);border:1px solid light-dark(#b9c8c0,#3a5146);border-radius:12px;padding:10px 14px;min-height:48px;font-family:inherit}
+#note,#code{width:100%;font-size:16px;line-height:1.4}#note{resize:vertical}#code{margin-bottom:8px}
+.im{width:100%;max-width:340px;font-size:18px;font-weight:600;margin-bottom:12px;font-variant-numeric:tabular-nums}
+input[type=number]{font-size:22px;font-weight:600;width:9em;max-width:100%}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+.nav .btn{flex:1 1 140px}
+.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 6px}.meter i{display:block;height:100%;width:0;border-radius:6px}
+.small{font-size:15px;color:var(--soft)}
+#kb{outline:none;border-radius:12px;padding:8px;background:light-dark(#e9efec,#16231c);overflow-x:auto}
+.kr{display:flex;gap:4px;margin-bottom:4px;min-width:500px}
+.k{flex:1 1 0;height:40px;border-radius:7px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600}
+.k.opt{border-style:dashed;color:var(--soft)}
+.k.hit,.pad button.hit{background:var(--mint);color:#0a2c20;border-color:#8fd9ae}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px;aspect-ratio:16/10}
+.pad button{border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px;font-weight:600}
+#ov{position:fixed;inset:0;z-index:9999;display:none;cursor:pointer}
+#ov p{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:10px;font-size:15px;margin:0;white-space:nowrap}
+#tg{position:fixed;inset:0;z-index:9999;display:grid;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}#tg i{border:1px solid #333}#tg i.on{background:#b8f5d0;border-color:#8fd9ae}
+#tg p{position:absolute;left:16px;right:16px;top:38%;margin:0;text-align:center;color:#fff;font-weight:600;font-size:20px;pointer-events:none}
+#tg button{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#000;border-color:#000}
+.qr{display:block;width:100%;max-width:240px;border-radius:12px;border:1px solid var(--line);margin:12px 0}
+#sbox{width:140px;height:140px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;margin:12px 0}#sdot{width:24px;height:24px;border-radius:50%;background:var(--pass)}
+#recau{display:none;width:100%;margin-top:10px}
+#camv{display:none;width:100%;max-width:420px;border-radius:12px;background:#000;transform:scaleX(-1);margin-bottom:10px}
+.src{font-size:15px;color:var(--soft);margin:0 0 12px;min-height:1.5em}
+.src.warn,.warn{color:var(--warnink);font-weight:600}
+.mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mk button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;min-width:44px;padding:6px 12px;font-weight:600}
+.mk button[aria-pressed=true]{border-color:var(--red);background:var(--warnbg)}
+.q{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.q p{margin:0 0 10px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+body.home .hint,body.home .list{display:none}
+/* result */
+.res{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.score{background:var(--field);color:var(--fieldink);border-radius:var(--r);padding:24px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.score.amb{background:light-dark(#ffedc9,#2f240a);color:light-dark(#5c3700,#ffd98a)}
+.score.red{background:light-dark(#fde2e2,#381315);color:light-dark(#7a1519,#ffb3b5)}
+.score.gry{background:light-dark(#e8eeeb,#1a2821);color:var(--ink)}
+.ring{position:relative;width:148px;height:148px;flex:none;display:grid;place-content:center;text-align:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.ring circle{fill:none;stroke:currentColor;stroke-width:9;opacity:.16}
+.ring circle+circle{opacity:1;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p));animation:ring .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes ring{from{stroke-dashoffset:100}}
+.ring .n{font:700 52px/1 var(--head);font-variant-numeric:tabular-nums}.ring .t{font-size:13px;line-height:1.2;margin-top:2px}
+.score .v{flex:1 1 230px}.score .v h2{font-size:clamp(28px,4.5vw,40px);margin:0}.score .v p{margin:8px 0 0}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.counts div{background:var(--card);padding:12px 4px;text-align:center}
+.counts b{display:block;font:700 28px/1.1 var(--head)}.counts span{font-size:14px;color:var(--soft);line-height:1.2;display:block}
+.iss{list-style:none;padding:0;margin:8px 0 0}
+.iss li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.iss li .dot{margin-top:3px}
+.iss em{display:block;font-style:normal;color:var(--soft);font-size:15px}
+.tips{border-top:1px solid var(--line);padding-top:8px}.tips ul{padding-inline-start:1.2em;margin:8px 0}.tips li{margin:6px 0}
+#copyout{width:100%;min-height:120px;margin-top:8px;display:none;font-size:15px;font-family:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px}
+.cof .btn{margin-top:8px}
+/* landing */
+body.pick{--gut:max(20px,calc((100vw - 1160px)/2))}
+body.pick :is(.side,#dev,.prog,.ttls){display:none}body.pick .top{justify-content:space-between;max-width:1192px}
+body.pick main{display:block;max-width:none;padding:0}
+body.pick .card{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+.sec{padding:clamp(52px,7vw,88px) var(--gut)}
+.sec>h2{font-size:clamp(28px,4.2vw,44px);max-width:20em;margin:0 0 12px}.sec>.lead{color:var(--soft);max-width:60ch;margin:0 0 32px;font-size:18px}
+.hero{background:var(--deep);color:#eef8f2;padding:clamp(24px,5vw,80px) var(--gut) clamp(40px,6vw,88px);display:grid;gap:40px;align-items:center}
+.hero h1{font-size:clamp(30px,5.2vw,58px);line-height:1.14;letter-spacing:-.01em}
+.hero .lead{color:#b9d3c6;font-size:clamp(16px,1.7vw,20px);line-height:1.5;margin:10px 0 18px;max-width:34em}
+.hero h2{font-size:17px;font-weight:600;margin:0 0 10px;color:var(--mint)}
+.pks{display:grid;gap:10px}
+.pk{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:#fff;color:#0c1f17;border:0;border-radius:16px;padding:12px 16px 12px 12px;transition:transform .18s,background .18s}
+.pk:hover{background:var(--mint);transform:translateY(-2px)}.pk:focus-visible,.hero a:focus-visible{outline-color:var(--mint)}
+.pk svg.d{width:60px;height:56px;flex:none;background:#e2f3e9;color:#0b3d2b;border-radius:10px;padding:5px}
+.pk>span{flex:1}.pk b{display:block;font:700 22px/1.2 var(--head)}.pk em{display:block;font-style:normal;color:#50635a;font-size:15px;line-height:1.35}.pk em.go{color:#0f6b4a;font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;padding:0;margin:18px 0 0;color:#b9d3c6;font-size:15px}.facts li{display:flex;align-items:center;gap:7px}.facts .ic{color:var(--mint)}
+.demo{margin:0;justify-self:center;width:min(100%,330px)}
+.demo figcaption{text-align:center;color:#b9d3c6;font-size:14px;margin-top:12px}
+.ph{background:#fff;color:#0c1f17;border:8px solid #061c14;outline:1px solid #2d5a47;border-radius:42px;padding:16px 16px 20px;--line:#dbe4df;--soft:#50635a;color-scheme:light}
+.ph::before{content:"";display:block;width:84px;height:22px;border-radius:12px;background:#061c14;margin:-4px auto 14px}
+.ph .score{padding:16px;gap:14px;flex-wrap:nowrap}.ph .ring{width:84px;height:84px}.ph .ring .n{font-size:32px}.ph .score b{font:700 20px/1.2 var(--head)}.ph .iss{margin:6px 0 0}.ph .iss li{font-size:15px;line-height:1.35;padding:9px 0;align-items:center;animation:up .45s both}.ph .iss li:first-child{border:0}.ph .iss li .dot{margin:0}.ph .iss li>span:nth-child(2){flex:1}.ph .iss li em{font-size:14px;white-space:nowrap}
+.ph .iss li:nth-child(2){animation-delay:.12s}.ph .iss li:nth-child(3){animation-delay:.24s}.ph .iss li:nth-child(4){animation-delay:.36s}.ph .iss li:nth-child(5){animation-delay:.48s}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px}.pks{grid-template-columns:1fr 1fr}.pk{padding:16px}.demo{width:350px}}
+.risk{display:grid;gap:0;border-top:1px solid var(--line)}
+.risk div{display:grid;gap:4px 40px;padding:24px 0;border-bottom:1px solid var(--line)}.risk h3{font-size:22px}.risk p{margin:0;color:var(--soft);max-width:62ch}
+@media(min-width:760px){.risk div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:baseline}}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.flow{display:grid;gap:28px;list-style:none;counter-reset:f;margin:0;padding:0}
+.flow li{counter-increment:f;border-top:3px solid var(--brand);padding-top:16px}.flow li::before{content:counter(f);font:700 40px/1 var(--head);color:var(--brand)}
+.flow h3{font-size:22px;margin:8px 0 6px}.flow p{margin:0;color:var(--soft)}
+@media(min-width:760px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+.tabs{display:inline-flex;background:light-dark(#e3eae6,#16231c);border-radius:12px;padding:4px;margin:0 0 24px}
+.tabs button{border:0;background:none;border-radius:9px;min-height:44px;padding:6px 22px;font-weight:600}.tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0003}
+.grp{columns:1;column-gap:40px}@media(min-width:700px){.grp{columns:2}}@media(min-width:1040px){.grp{columns:3}}
+.grp section{break-inside:avoid;padding-bottom:26px}.grp h3{font-size:18px;margin-bottom:8px}.grp ul{list-style:none;margin:0;padding:0}.grp li{display:flex;gap:10px;padding:5px 0;line-height:1.45}.grp li .ic{color:var(--brand);margin-top:.12em}
+.faq{max-width:780px}.faq details{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font:600 19px/1.35 var(--head)}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font:400 28px/1 system-ui;color:var(--brand)}.faq details[open] summary::after{content:"−"}.faq p{margin:0 0 20px;color:var(--soft);max-width:66ch}
+.last{background:var(--field);color:var(--fieldink)}.last .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.last .btn{min-height:54px;padding-inline:26px;font-size:18px}
+.foot{padding:36px var(--gut) max(36px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center}
+.foot .small{margin:0;max-width:56ch}.foot .cof{margin:0;border:0;padding:0;background:none}.foot .cof p{max-width:40ch}
+@media(min-width:900px){.fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:56px;align-items:start}}
+/* Bangla has marks above and below the line, so large headings need more room. */
+:lang(bn) .hero h1{line-height:1.27}:lang(bn) :is(.card h2,.sec>h2,.score .v h2){line-height:1.32}
 /* Phones: the step comes first, the drawing only on the start screen, and Back/Next stay in reach. */
-@media(max-width:899px){.side{display:contents}.card{order:1}.list{order:2;margin-top:0}.hint{order:3;margin:0 2px}main{padding-top:12px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
-body:not(.home) .art{display:none}.art svg{max-height:20vh}.top h1{font-size:22px;flex-basis:auto}.top p{font-size:13px}#lang,#dev{padding:8px 12px}
-body:not(.home) .nav{position:sticky;bottom:0;z-index:2;background:var(--card);margin-bottom:-8px;padding:10px 0 max(10px,env(safe-area-inset-bottom))}.nav .btn{flex:1 1 120px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:899px){.side{display:contents}.card{order:1}.list{order:2;margin-top:0}.hint{order:3;margin:0 2px}main{padding:12px 12px max(32px,env(safe-area-inset-bottom))}
+body:not(.home) .art{display:none}.top{padding:6px 14px;gap:8px}.ttls{border:0;padding:0;margin:0}.ttls p{display:none}body:not(.pick) #logo span{display:none}#lang,#dev{padding:6px 10px;font-size:14px}
+body:not(.home) .nav{position:sticky;bottom:0;z-index:2;background:var(--card);margin-bottom:-10px;padding:10px 0 max(10px,env(safe-area-inset-bottom))}.nav .btn{flex:1 1 120px}
+.hero{gap:36px}.score:not(.ph .score){justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <div style="flex:1 1 220px">
-      <h1 id="ttl">ম্যাকবুক ইন্সপেক্টর</h1>
-      <p id="sub">পুরনো MacBook কেনার আগে ধাপে ধাপে চেক করুন</p>
-    </div>
+    <a id="logo" href="#" aria-label="i-inspector"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f6b4a"/><circle cx="14.5" cy="14.5" r="8" fill="none" stroke="#fff" stroke-width="2.6"/><path d="m20.6 20.6 5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M14.5 14v4.2" stroke="#b8f5d0" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="10.6" r="1.6" fill="#b8f5d0"/></svg><span>i-inspector</span></a>
+    <div class="ttls"><h1 id="ttl"></h1><p id="sub"></p></div>
     <button id="dev" type="button"></button>
     <button id="lang" type="button">English</button>
   </div>
@@ -173,7 +250,7 @@ body:not(.home) .nav{position:sticky;bottom:0;z-index:2;background:var(--card);m
     <p class="hint" id="hint"></p>
     <div class="list" id="list"></div>
   </div>
-  <section class="card" id="card" aria-live="polite"></section>
+  <section class="card" id="card"></section>
 </main>
 <div id="ov" role="dialog" aria-label="Screen colour test"><p id="ovp"></p></div>
 
@@ -376,7 +453,7 @@ en:{t:'Battery health',why:'A new battery costs money, so know this before you a
 {id:'charge',g:'bat',z:'port',w:1,
 bn:{t:'চার্জিং',why:'ঢিলা বা নষ্ট চার্জিং পোর্ট খুব সাধারণ সমস্যা।',how:['কেবল লাগিয়ে দেখুন চার্জের চিহ্ন আসছে কিনা। কেবল হালকা নাড়লে চার্জ কেটে যাওয়া উচিত না।','পোর্টের ভেতরে ময়লা, মরিচা বা বাঁকা পিন আছে কিনা টর্চ দিয়ে দেখুন।','ওয়্যারলেস চার্জার থাকলে সেটাও দেখুন।'],issue:'চার্জিং বা পোর্টে সমস্যা'},
 en:{t:'Charging',why:'A loose or damaged charging port is a very common fault.',how:['Plug in a cable and look for the charging symbol. Charging shouldn\'t cut out when you nudge the cable.','Shine a torch into the port and look for dirt, corrosion or bent pins.','Try a wireless charger too if there is one.'],issue:'Charging or port problem'}},
-{id:'parts',g:'body',z:'back',w:2,
+{id:'parts',g:'bat',z:'back',w:2,
 bn:{t:'বদলানো পার্টস',why:'নকল স্ক্রিন বা ব্যাটারি লাগানো ফোনের দাম অনেক কম হওয়া উচিত।',how:['<code>Settings → General → About</code>-এ <code>Parts and Service History</code> আছে কিনা দেখুন। এটা না থাকলে সাধারণত কোনো বদলানো পার্টস ধরা পড়েনি।','"Genuine" মানে আসল পার্টস। "Unknown" মানে নকল, বা পার্টসটা ঠিকমতো কাজ করছে না।','iPhone XR/XS বা নতুন মডেলে ব্যাটারি আর iPhone 11 বা নতুন মডেলে স্ক্রিনের তথ্য আসে (SE-তে স্ক্রিনেরটা আসে না)। পুরনো মডেলে বিক্রেতাকে জিজ্ঞেস করুন।'],issue:'নকল বা অজানা পার্টস লাগানো'},
 en:{t:'Replaced parts',why:'A phone with a copy screen or battery should cost much less.',how:['Look for <code>Parts and Service History</code> in <code>Settings → General → About</code>. If it isn\'t there, usually no replaced part was detected.','"Genuine" means an original part. "Unknown" means a non-genuine part or one that isn\'t working as expected.','Battery history shows on iPhone XR/XS and later, screen history on iPhone 11 and later (not on SE). On older models, ask the seller.'],issue:'Non-genuine or unknown parts'}},
 {id:'pixels',g:'test',z:'screen',w:2,tool:'color',
@@ -441,7 +518,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const u=k=>D=='ip'&&UI[S.lang][k]||U[S.lang][k];
 const L=c=>c[S.lang];
-const gl=g=>G[g][S.lang=='bn'?0:1];
+const gl=(g,d=D)=>(d=='ip'&&g=='bat'?['ব্যাটারি আর পার্টস','Battery and parts']:G[g])[S.lang=='bn'?0:1];
 function save(){S.hk=[...hitK];S.hp=[...hitP];S.ts=Date.now();try{D&&localStorage.setItem(keyOf(D),JSON.stringify(S))}catch(e){}}
 const whole=(v,lo,hi)=>/^\d+$/.test(v)&&+v>=lo&&+v<=hi?+v:null;
 function capRate(){const n=whole(S.pct,1,100);if(S.svc=='s')return{n,st:'f'};if(n===null)return S.svc=='n'&&!S.pct?{n,st:'p'}:null;return{n,st:n>=85?'p':n>=80?'m':'f'}}
@@ -644,9 +721,36 @@ function renderX(){const n=Object.keys((read(keyOf('ip'))||{}).a||{}).length,k=O
  $('card').innerHTML=`<h2>${u('xIn')}</h2><p class="why">${u('xInT')}</p><p><b>${u('hAns')}: ${k}/${N}</b></p>${n?`<div class="crit"><b>!</b><span>${u('xHave')}</span></div>`:''}<div class="nav"><button class="btn" id="impno" type="button">${u('mNo')}</button><button class="btn solid" id="xgo" type="button">${u('xGo')}</button></div>`}
 const openBox=()=>IPH?'':`<details class="tool" open><summary>${u('openH')}</summary><p class="small">${u('openT')}</p>${qrSvg(site()+'#iphone')}</details>`;
 const coffee=()=>COFFEE?`<div class="mac cof"><h4>${u('cofH')}</h4><p class="small">${u('cofT')}</p><a class="btn mint" href="${esc(COFFEE)}" target="_blank" rel="noopener">☕ ${u('cofB')}</a></div>`:'';
+// ---- landing page ----
+Object.assign(U.bn,{hT:'পুরনো iPhone বা MacBook কিনছেন? আগে যাচাই করুন, তারপর টাকা দিন।',hS:'লক, চুরি, নকল পার্টস আর দুর্বল ব্যাটারি ধরার ধাপে ধাপে গাইড। শেষে পাবেন পরিষ্কার সিদ্ধান্ত: কিনবেন, দাম কমাবেন, নাকি ছাড়বেন।',fcts:['ফ্রি','সাইন ইন লাগে না','উত্তর আপনার ফোনেই থাকে'],
+dCap:'নমুনা ফলাফল',dRows:[['p','iCloud লক','বন্ধ'],['p','IMEI','মিলেছে'],['f','ব্যাটারি','৭৮%'],['m','গ্লাস','হালকা আঁচড়'],['p','টাচ','সব ঠিক']],
+rkH:'বাইরে থেকে ঠিক, ভেতরে সমস্যা',rkS:'হাতে নিয়ে দেখলে যে তিনটা জিনিস সবচেয়ে সহজে চোখ এড়িয়ে যায়।',rk:[['আগের মালিকের iCloud লক','রিসেটের পর আগের মালিকের পাসওয়ার্ড ছাড়া ডিভাইস চালুই হয় না। তখন সেটা শুধু পার্টসের দামে বিক্রি করা যায়।'],['ব্লক করা বা রেজিস্ট্রেশন ছাড়া IMEI','ফোন চলবে, ক্যামেরাও ভালো, কিন্তু SIM কাজ করবে না। কেনার আগে একটা SMS পাঠালেই জানা যায়।'],['বদলানো স্ক্রিন আর ব্যাটারি','নকল পার্টস লাগানো ডিভাইসের দাম অনেক কম হওয়া উচিত। কোথায় দেখলে ধরা পড়ে, সেটা দেখিয়ে দিই।']],
+fwH:'তিন ধাপে সিদ্ধান্ত',fw:[['ডিভাইস বেছে নিন','বিক্রেতার সামনে বসেই শুরু করুন। কিছু ইনস্টল করতে হয় না।'],['ধাপ ধরে দেখুন','কোথায় চাপতে হবে লেখা আছে। টাচ, স্ক্রিন, ক্যামেরা আর সাউন্ডের টেস্ট পেজেই চলে।'],['ফলাফল নিয়ে কথা বলুন','স্কোর, সমস্যার তালিকা আর সিদ্ধান্ত একসাথে। তালিকাটা দেখিয়ে দাম কমাতে বলুন।']],
+ckH:'প্রতিটা ডিভাইসে ২৩টা চেক',ckS:'লাল চিহ্নের জরুরি চেকগুলো শেষ না হলে "কেনা যায়" দেখাবে না।',
+fqH:'যা জানতে চাইতে পারেন',fq:[['আমার তথ্য কি কোথাও পাঠানো হয়?','না। উত্তর, নোট আর IMEI শুধু আপনার ব্রাউজারে থাকে। আমাদের কোনো অ্যাকাউন্ট বা ডেটাবেস নেই।'],['কতক্ষণ লাগে?','সেটা ডিভাইস আর আপনার অভিজ্ঞতার উপর নির্ভর করে। তাড়াহুড়া না করে সময় হাতে নিয়ে যান। মাঝপথে থামলে একই ব্রাউজারে পরে চালিয়ে যাওয়া যায়।'],['MacBook-এর স্ক্রিপ্টটা কি নিরাপদ?','এটা শুধু তথ্য পড়ে। কিছু ইনস্টল বা বদল করে না, পাসওয়ার্ডও চায় না। পুরো কোড GitHub-এ খোলা আছে। স্ক্রিপ্ট ছাড়াও সব চেক করা যায়।'],['iPhone-এ সব অটো হয় না কেন?','Apple কোনো ওয়েবসাইটকে ব্যাটারি, IMEI বা লকের তথ্য পড়তে দেয় না। তাই ওগুলো Settings-এ কোথায় আছে দেখিয়ে দিই, আপনি মিলিয়ে নেন।'],['ফলাফল ভালো এলে কি নিশ্চিন্তে কেনা যায়?','ঝুঁকি অনেক কমে, কিন্তু এটা গ্যারান্টি না। ভেতরের সব সমস্যা বাইরে থেকে ধরা যায় না। টাকা দেওয়ার আগে নিজের সামনে রিসেট করিয়ে নিন।']],
+laH:'দেখা করতে যাওয়ার আগে লিংকটা সেভ করে রাখুন',laS:'বিক্রেতার সামনে গিয়ে ডিভাইস বেছে নিলেই চেক শুরু।',laB:'চেক শুরু করুন',src:'GitHub-এ কোড দেখুন'});
+Object.assign(U.en,{hT:'Buying a used iPhone or MacBook? Check it before you pay.',hS:'A step-by-step guide to spotting locks, theft, fake parts and weak batteries. It ends with a clear answer: buy, negotiate or walk away.',fcts:['Free','No sign-in','Answers stay on your phone'],
+dCap:'Sample result',dRows:[['p','iCloud lock','Off'],['p','IMEI','Matches'],['f','Battery','78%'],['m','Glass','Light scratches'],['p','Touch','All good']],
+rkH:'Fine on the outside, trouble inside',rkS:'The three things that are easiest to miss when you only hold it in your hand.',rk:[['The last owner\'s iCloud lock','After a reset the device won\'t start without the previous owner\'s password. It\'s then only worth its parts.'],['A blocked or unregistered IMEI','The phone runs and the camera is great, but no SIM works. In Bangladesh one text message tells you before you buy.'],['Replaced screens and batteries','A device with copy parts should cost much less. We show you where to look to catch them.']],
+fwH:'Three steps to a decision',fw:[['Pick the device','Start right in front of the seller. There\'s nothing to install.'],['Follow the steps','Each one says where to tap. Touch, screen, camera and sound tests run on the page.'],['Talk with the result in hand','A score, a list of problems and a verdict in one place. Show the list and ask for a lower price.']],
+ckH:'23 checks for each device',ckS:'It won\'t say "Good to buy" until the essential checks, marked in red, are done.',
+fqH:'Questions you may have',fq:[['Is my data sent anywhere?','No. Your answers, notes and IMEI stay in your browser. There are no accounts and no database.'],['How long does it take?','That depends on the device and your experience, so go with time to spare. If you stop halfway, you can carry on later in the same browser.'],['Is the MacBook script safe?','It only reads information. It installs and changes nothing and never asks for a password. All of the code is open on GitHub. You can also do every check without it.'],['Why isn\'t everything automatic on iPhone?','Apple doesn\'t let websites read the battery, IMEI or lock status. We show you where each one is in Settings and you compare.'],['Is it safe to buy if the result is good?','The risk is much lower, but it isn\'t a guarantee. Some faults can\'t be seen from outside. Always have the device erased in front of you before you pay.']],
+laH:'Save this link before you meet the seller',laS:'Pick the device when you\'re there and the checks begin.',laB:'Start checking',src:'See the code on GitHub'});
+const IC={check:'<path d="M20 6 9 17l-5-5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/>'};
+const ic=(k,s='')=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${s}>${IC[k]}</svg>`;
+const ring=(n,p,t)=>`<div class="ring" style="--p:${p}"><svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="68"/>${p?'<circle cx="74" cy="74" r="68" pathLength="100"/>':''}</svg><div class="n">${n}</div>${t?`<div class="t">${t}</div>`:''}</div>`;
+let tab='ip';
+const checks=()=>{const X=tab=='ip'?CI:CM;return`<div class="tabs" role="group">${[['ip','iPhone'],['mac','MacBook']].map(t=>`<button type="button" data-tab="${t[0]}" aria-pressed="${tab==t[0]}">${t[1]}</button>`).join('')}</div><div class="grp">${[...new Set(X.map(c=>c.g))].map(g=>`<section><h3>${gl(g,tab)}</h3><ul>${X.filter(c=>c.g==g).map(c=>`<li>${c.crit?ic('alert',' style="color:var(--red)"'):ic('check')}<span>${esc(L(c).t)}</span></li>`).join('')}</ul></section>`).join('')}</div>`};
 function renderPick(){const n=d=>{const x=read(keyOf(d));return x&&x.a?Object.keys(x.a).length:0};
- const b=(d,name,t,svg)=>`<button class="pk" type="button" data-dev="${d}"><svg viewBox="0 0 80 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">${svg}</svg><span><b>${name}</b><em>${u(t)}</em>${n(d)?`<em class="go">${u('pOld')}: ${n(d)}/23</em>`:''}</span></button>`;
- $('card').innerHTML=`<h2>${u('pH')}</h2><p class="why">${u('pT')}</p>${b('ip','iPhone','pI','<rect x="25" y="3" width="30" height="58" rx="7"/><path d="M35 9h10" stroke-linecap="round"/>')}${b('mac','MacBook','pM','<rect x="13" y="9" width="54" height="36" rx="4"/><path d="M4 53h72" stroke-linecap="round"/>')}<p class="small">${u('pFoot')}</p>${coffee()}`}
+ const b=(d,name,t,svg)=>`<button class="pk" type="button" data-dev="${d}"><svg class="d" viewBox="0 0 80 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5">${svg}</svg><span><b>${name}</b><em>${u(t)}</em>${n(d)?`<em class="go">${u('pOld')}: ${n(d)}/23</em>`:''}</span>${ic('arrow')}</button>`;
+ $('card').innerHTML=`<section class="hero"><div><h1>${u('hT')}</h1><p class="lead">${u('hS')}</p><h2>${u('pH')}</h2><div class="pks">${b('ip','iPhone','pI','<rect x="25" y="3" width="30" height="58" rx="7"/><path d="M35 9h10" stroke-linecap="round"/>')}${b('mac','MacBook','pM','<rect x="13" y="9" width="54" height="36" rx="4"/><path d="M4 53h72" stroke-linecap="round"/>')}</div><ul class="facts">${u('fcts').map(t=>`<li>${ic('check')}${t}</li>`).join('')}</ul></div>
+ <figure class="demo"><div class="ph"><div class="score amb">${ring(94,94)}<b>${u('vNeg')}</b></div><ul class="iss">${u('dRows').map(r=>`<li><span class="dot ${r[0]}"></span><span>${r[1]}</span><em>${r[2]}</em></li>`).join('')}</ul></div><figcaption>${u('dCap')}</figcaption></figure></section>
+ <section class="sec"><h2>${u('rkH')}</h2><p class="lead">${u('rkS')}</p><div class="risk">${u('rk').map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div></section>
+ <section class="sec alt"><h2>${u('fwH')}</h2><ol class="flow" style="margin-top:32px">${u('fw').map(r=>`<li><h3>${r[0]}</h3><p>${r[1]}</p></li>`).join('')}</ol></section>
+ <section class="sec"><h2>${u('ckH')}</h2><p class="lead">${u('ckS')}</p><div id="checks">${checks()}</div></section>
+ <section class="sec alt fq"><h2>${u('fqH')}</h2><div class="faq">${u('fq').map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('')}</div></section>
+ <section class="sec last"><h2>${u('laH')}</h2><p style="margin:0">${u('laS')}</p><div class="row"><button class="btn solid" type="button" data-dev="ip">iPhone: ${u('laB')}</button><button class="btn" type="button" data-dev="mac">MacBook: ${u('laB')}</button></div></section>
+ <footer class="foot"><div><p class="small">${u('pFoot')}</p><p class="small"><a href="https://github.com/nazmulsujon/macbook-inspector" target="_blank" rel="noopener">${u('src')}</a></p></div>${coffee()}</footer>`}
 const missing=()=>KF.filter(k=>!hitK.has(k[0]));
 const kOpen=()=>missing().filter(k=>!S.bk.includes(k[0]));
 function block(id){if(!here())return'';
@@ -760,7 +864,7 @@ function showCyc(){const r=cycRate(S.cyc),bar=$('cycbar'),t=$('cyctxt');if(!bar)
 function renderRes(){
  const R=calc();zones('none');$('cap').textContent=u('result');
  const item=(c,cls)=>`<li><span class="dot ${cls}"></span><span>${esc(L(c).issue)}${det(c)?`<em>${esc(det(c))}</em>`:''}</span></li>`;
- $('card').innerHTML=`<div class="res"><div class="score ${({Good:'',Neg:'amb',Near:'amb',NearN:'amb',Lock:'red',Bad:'red',Stop:'red',Wait:'gry'})[R.v]}"><div><div class="small" style="color:inherit">${u('score')}</div><div class="n">${R.done<10?'–':R.sc}</div></div><div class="v"><h2>${u('v'+R.v)}</h2><p>${u('v'+R.v+'T')}</p></div></div>
+ $('card').innerHTML=`<div class="res"><div class="score ${({Good:'',Neg:'amb',Near:'amb',NearN:'amb',Lock:'red',Bad:'red',Stop:'red',Wait:'gry'})[R.v]}">${ring(R.done<10?'–':R.sc,R.done<10?0:R.sc,u('score'))}<div class="v"><h2>${u('v'+R.v)}</h2><p>${u('v'+R.v+'T')}</p></div></div>
  <div class="counts">${['p','m','f','s'].map((k,j)=>`<div><b>${R.cnt[k]}</b><span>${u('cnt')[j]}</span></div>`).join('')}</div>${N-Object.keys(S.a).length?`<p class="small" style="margin:0">${u('left')}: ${N-Object.keys(S.a).length}</p>`:''}
  ${R.deal.length?`<div><h3>${u('dealH')}</h3><ul class="iss">${R.deal.map(c=>item(c,'f')).join('')}</ul></div>`:''}
  ${S.mac?`<div class="mac">${macDl(S.mac)}</div>`:''}
@@ -777,7 +881,7 @@ function renderHome(){const n=Object.keys(S.a).length;zones('none');$('cap').tex
 function render(){
  stopMedia();if(sOff)sOff();if(tg){tg.end();tg=null}
  document.documentElement.lang=S.lang=='bn'?'bn':'en';
- ['ttl','sub','lang','hint'].forEach(k=>$(k).textContent=u(!D&&k=='ttl'?'pTtl':!D&&k=='sub'?'pSub':k));$('dev').textContent='⇄ '+u('other');
+ ['ttl','sub','lang','hint'].forEach(k=>$(k).textContent=u(!D&&k=='ttl'?'pTtl':!D&&k=='sub'?'pSub':k));$('dev').textContent='⇄ '+u('other');$('card').toggleAttribute('aria-live',!!D);if(D)$('card').setAttribute('aria-live','polite');
  $('svgm').style.display=D=='ip'?'none':'';$('svgi').style.display=D=='ip'?'':'none';document.body.classList.toggle('pick',!D);
  const done=Object.keys(S.a).length;$('bar').style.width=done/N*100+'%';
  document.body.classList.toggle('home',home);armed=0;!D?renderPick():imp?imp.x?renderX():renderImp():home?renderHome():S.i>=N?renderRes():renderStep();renderList()}
@@ -793,6 +897,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,#ov,#kb');if(!t)return;
  if(t.id=='ov'){ci++;ovShow();return}
  if(t.id=='tgx'){touchEnd();return}
+ if(t.dataset.tab){tab=t.dataset.tab;$('checks').innerHTML=checks();$('checks').querySelector(`[data-tab=${tab}]`).focus({preventScroll:true});return}
  if(t.dataset.dev){location.hash=HASH[t.dataset.dev];return}
  if(t.id=='dev'){location.hash=HASH[D=='ip'?'mac':'ip'];return}
  if(t.id=='lang'){S.lang=S.lang=='bn'?'en':'bn';try{localStorage.setItem('mbi-lang',S.lang)}catch(e){}if(imp&&imp.x)imp.x.lang=S.lang;if(Object.keys(S.a).length)save();render();return}
